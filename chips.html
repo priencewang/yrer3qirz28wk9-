@@ -511,15 +511,16 @@ $('note').innerHTML = `• 資料來源：證交所「三大法人買賣超日�
   • 「散戶動向」與點開股票的融資／借券／當沖／集保：三大法人只佔成交約一半，這些補「其他人」的動向。融資＝散戶借錢買、融券＝放空；借券賣出＝法人借股票來賣（三大法人買賣超看不到）；當沖％高的爆量多半是短線在洗；集保大戶＝持股400張以上的人佔總股數％（每週五資料，週末公布）。融資、借券晚上9點多才公布，17:30看到的是前一天，21:30會再更新一次。${ED.dtmk && ED.dtmk.twse ? `${md(ED.dt)} 上市當沖佔成交張數 ${ED.dtmk.twse[0]}%、上櫃 ${ED.dtmk.tpex ? ED.dtmk.tpex[0] : '—'}%。` : ''}<br>
   • 「八大行庫」＝新聞整理的官股券商分點買賣超，不是官方統計；每天晚上AI上網搜當天新聞，找不到就留空。<br>
   • 「全市場前5」＝上市上櫃全部個股（4碼、不含ETF／權證／特別股），張數跟金額排出來的名單不一樣（低價股張數容易很大）。`;
+// 2026/12/01 RAY：1/4/5/9/7改前5；加張數／金額切換(預設金額)
 // 2026/11/27 RAY要求：入場出場速覽第5個分頁「籌碼集中」＝從14格挑幾格的前幾名(只看買方、我的股票、張數、只看個股)
 const FOCUS = [
-  {id:'both_buy', lim:3, sh:'1 同買', title:'1．同買（今日前3）'},
-  {id:'trust', lim:3, buy:1, sh:'4 投信', title:'4．投信買超（今日前3）', desc:'只看投信，今天買超最多的3檔。'},
-  {id:'foreign', lim:3, buy:1, sh:'5 外資', title:'5．外資買超（今日前3）', desc:'只看外資（不含外資自營商），今天買超最多的3檔。'},
-  {id:'flow', lim:3, buy:1, sh:'9 資金流入', title:'9．資金流向（今日淨流入前3）', desc:'三大法人（外資＋投信＋自營商）今天買賣超金額合計，淨流入最多的3檔。'},
+  {id:'both_buy', lim:5, sh:'1 同買', title:'1．同買（今日前5）'},
+  {id:'trust', lim:5, buy:1, sh:'4 投信', title:'4．投信買超（今日前5）', desc:'只看投信，今天買超最多的5檔。'},
+  {id:'foreign', lim:5, buy:1, sh:'5 外資', title:'5．外資買超（今日前5）', desc:'只看外資（不含外資自營商），今天買超最多的5檔。'},
+  {id:'flow', lim:5, buy:1, sh:'9 資金流入', title:'9．資金流向（今日淨流入前5）', desc:'三大法人（外資＋投信＋自營商）今天買賣超金額合計，淨流入最多的5檔。'},
   {id:'retail', lim:5, sh:'13 籌碼集中', title:'13．散戶動向・籌碼集中（今日前5）', desc:'外資＋投信今天買超、融資卻減少（籌碼往法人集中），依融資減少最多排。上面一條「法人」、下面一條「融資」。'},
   {id:'f_streak', sv:3, lim:3, buy:1, sh:'6 外資連買', title:'6．外資連續買超（連3日↑ 前3）', desc:'外資連續買超3天以上（今天也要買），連買最久的3檔。'},
-  {id:'t_streak', sv:3, lim:3, buy:1, sh:'7 投信連買', title:'7．投信連續買超（連3日↑ 前3）', desc:'投信連續買超3天以上（今天也要買），連買最久的3檔。'},
+  {id:'t_streak', sv:3, lim:5, buy:1, sh:'7 投信連買', title:'7．投信連續買超（連3日↑ 前5）', desc:'投信連續買超3天以上（今天也要買），連買最久的5檔。'},
   {id:'sync', sv:3, lim:3, buy:1, sh:'8 土洋連買', title:'8．土洋同步連買（連3日↑ 前3）', desc:'外資、投信同一天都買超，連續3天以上，最久的3檔。'},
   {id:'ai', lim:5, sh:'10 AI前五', title:'10．AI 籌碼前五名'},
   {id:'big', sv:10, lim:5, sh:'11 大量10日', title:'11．大量買超區（10日內最大 前5）', desc:'外資或投信今天的買超金額是最近10個交易日內最大，依金額取前5。'},
@@ -535,19 +536,21 @@ function renderFocus(){
   const btns = `<div class="subt fsel">${FOCUS.map((x, i) => { const n = fCount(x);
     return `<button data-i="${i}" class="${i === FSEL ? 'on' : ''}"${n ? '' : ' style="opacity:.45"'}>${x.sh}<small style="margin-left:3px;opacity:.7">${n}</small></button>`; }).join('')}</div>`;
   FOC = f; KEYP = 'f' + FSEL + '_';
-  $('focus').innerHTML = btns + `<div class="panel" style="--lw:${lw};margin-top:8px">${buildPanel(CATS.find(x => x.id === f.id), f.sv)}</div>`;
+  const ub = `<div class="subt" id="fu" style="margin-top:8px">單位：${[['amt', '金額'], ['lot', '張數']].map(([v, t]) => `<button data-u="${v}" class="${U === v ? 'on' : ''}">${t}</button>`).join('')}</div>`;
+  $('focus').innerHTML = btns + ub + `<div class="panel" style="--lw:${lw};margin-top:8px">${buildPanel(CATS.find(x => x.id === f.id), f.sv)}</div>`;
   FOC = null; KEYP = '';
   $('focus').querySelectorAll('.fsel button').forEach(b => b.onclick = () => { FSEL = +b.dataset.i; st('chip_focus_sel', FSEL); openCode = null; renderFocus(); });
+  $('focus').querySelectorAll('#fu button').forEach(b => b.onclick = () => { U = b.dataset.u; st('chip_focus_unit', U); renderFocus(); });
   bindRows($('focus'), renderFocus);
 }
 let rz; window.addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => renderPanel(), 200); });
 if (FOCUS_MODE) {
   // 固定：我的股票、張數、只看個股、今日(不讀也不寫localStorage，不影響持股籌碼頁本身的設定)
-  P = '1'; U = 'lot'; scope = 'mine'; withEtf = false;
+  P = '1'; U = st('chip_focus_unit') === 'lot' ? 'lot' : 'amt'; scope = 'mine'; withEtf = false;
   document.querySelectorAll('.wrap > :not(#focus-wrap)').forEach(e => e.style.display = 'none');
   $('focus-wrap').style.display = '';
   document.querySelector('.wrap').style.padding = '0 2px 8px'; document.body.style.background = 'transparent';
-  $('focus-sub').innerHTML = `籌碼日期 <b>${DATA.date}</b>（前一個交易日傍晚公布的三大法人日報）｜範圍：我的持股＋長線標的＋鎖股觀察（不含ETF）｜只列買方｜點股票看近10天`;
+  $('focus-sub').innerHTML = `籌碼日期 <b>${DATA.date}</b>（前一個交易日傍晚公布的三大法人日報）｜範圍：我的持股＋長線標的＋鎖股觀察（不含ETF）｜只列買方｜點股票看近10天｜張數跟金額排出來的名單不一樣（低價股張數容易很大）`;
   renderFocus();
   // 高度回報給外層(入場出場速覽)，讓iframe跟著內容長高、不用在框框裡面捲
   const postH = () => { try { parent.postMessage({chipsFocusH: Math.ceil($('focus-wrap').getBoundingClientRect().bottom + window.scrollY + 12)}, '*'); } catch (e) {} };
