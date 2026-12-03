@@ -2975,8 +2975,10 @@
 <div class="tab-panel" id="panel-chips">
 <!-- 2026/11/27 RAY要求：持股籌碼14格裡挑1/4/5/6/7/8/9/10/11/13的前幾名。內容在網站chips.html(17:30更新)，
      這裡用iframe嵌入，高度由chips頁回報(postMessage)自動調整 -->
-<iframe id="chips-frame" src="https://priencewang.github.io/yrer3qirz28wk9-/chips.html?view=focus" title="籌碼集中"></iframe>
+<iframe id="chips-frame" title="籌碼集中"></iframe>
 <script>
+// 2026/12/04：網址加時間參數，每次打開都抓最新的chips.html(不然手機會用快取的舊版最多10分鐘)
+document.getElementById('chips-frame').src = 'https://priencewang.github.io/yrer3qirz28wk9-/chips.html?view=focus&t=' + Date.now();
 window.addEventListener('message', function (e) {
   if (e.data && e.data.chipsFocusH) document.getElementById('chips-frame').style.height = (e.data.chipsFocusH + 10) + 'px';
 });
@@ -2986,7 +2988,7 @@ window.addEventListener('message', function (e) {
 <script>
 /* 2026/11/04：自動換成最新版(publish_entry_report.py 上傳時補的) */
 (function () {
-  var V = '20261203-131935';
+  var V = '20261204-004030';
   function check() {
     fetch('entry-version.json?t=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { return r.json(); })
