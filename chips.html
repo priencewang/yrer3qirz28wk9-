@@ -422,12 +422,14 @@ function buildPanel(c, sv){
       html += axisHtml(-m, m, '張', lw) + [['買超', 'b', G.b], ['賣超', 's', G.s]].map(([h, k, list]) => `<div class="gh ${k}">${h}</div>` + (list.length ? list.map(x => rowHtml(x.s, `<div class="bars">${bar(x.v, -m, m, '', U === 'amt' ? (x.v > 0 ? '+' : '−') + amtTxt(x.v) : sg(x.v) + '張')}${U === 'amt' ? `<div class="bigr">${x.v > 0 ? '買超' : '賣超'} ${nf(x.lots)} 張</div>` : ''}</div>`)).join('') : '<div class="empty">沒有</div>')).join('');
     }
   } else if (c.kind === 'ai') {
-    const A = FOC ? DATA.ai : AIX();
+    // 2026/12/04 RAY：籌碼集中分頁的AI前五可切「我的股票／全市場」(FAI)
+    const FM = FOC ? FAI === 'mkt' && MK : mkt;
+    const A = FOC ? (FM ? DATA.ai && DATA.ai.market : DATA.ai) : AIX();
     if (!A || !A.picks || !A.picks.length) html += `<div class="empty">AI還沒產出今天的分析（每天17:30抓完籌碼後跑一次）。</div>`;
     else {
-      html += `<p style="color:var(--ink2);font-size:12.5px;margin:6px 0 0">${A.date === DATA.date ? '' : '⚠️ 這份是 ' + A.date + ' 的資料分析的，'}${mkt && !FOC ? `候選 ${A.candidates || ''} 檔＝全市場各格買方前5合起來，` : ''}只根據法人籌碼（今天、近5日、連續天數），不看新聞跟基本面，請當參考。${A.summary ? '<br>' + A.summary : ''}</p>`;
+      html += `<p style="color:var(--ink2);font-size:12.5px;margin:6px 0 0">${A.date === DATA.date ? '' : '⚠️ 這份是 ' + A.date + ' 的資料分析的，'}${FM ? `候選 ${A.candidates || ''} 檔＝全市場各格買方前5合起來，` : ''}只根據法人籌碼（今天、近5日、連續天數），不看新聞跟基本面，請當參考。${A.summary ? '<br>' + A.summary : ''}</p>`;
       A.picks.slice(0, FOC ? FOC.lim : 99).forEach((p, i) => {
-        const s = (FOC ? DATA.stocks.find(x => x.code === p.code) : aiStock(p.code)) || {};
+        const s = (FOC ? (FM ? MK.stocks[p.code] : DATA.stocks.find(x => x.code === p.code)) : aiStock(p.code)) || {};
         const sk = (n, cap, w) => n ? `<span class="chip ${n > 0 ? 'b' : 's'}">${w}連${dayTxt(n, cap)}${n > 0 ? '買' : '賣'}</span>` : '';
         // 2026/11/26 RAY要求：AI前五名卡片點一下展開近10日法人買賣超(跟其他格點開個股同一個detail())
         const op = openCode === KEYP + p.code && s.code;
@@ -531,9 +533,10 @@ const FOCUS = [
   {id:'big', sv:20, lim:5, sh:'11 大量20日', title:'11．大量買超區（20日內最大 前5）', desc:'外資或投信今天的買超金額是最近20個交易日內最大，依金額取前5。'},
 ];
 // 2026/11/27 RAY：全部攤開太長、手機要一直滑 → 上面一排按鈕，一次只顯示一段(記住上次看哪段)
+let FAI = st('chip_focus_ai') === 'mkt' ? 'mkt' : 'mine';
 let FSEL = +(st('chip_focus_sel') || 0); if (!(FSEL >= 0 && FSEL < FOCUS.length)) FSEL = 0;
 const fCount = f => { FOC = f; const c = CATS.find(x => x.id === f.id);
-  const n = c.kind === 'ai' ? Math.min(f.lim, (DATA.ai && DATA.ai.picks || []).length) : (m => Array.isArray(m) ? m.length : m.s.length)(trimF(c, members(c, f.sv)));
+  const n = c.kind === 'ai' ? Math.min(f.lim, ((FAI === 'mkt' && MK && DATA.ai ? DATA.ai.market : DATA.ai) || {}).picks?.length || 0) : (m => Array.isArray(m) ? m.length : m.s.length)(trimF(c, members(c, f.sv)));
   FOC = null; return n; };
 function renderFocus(){
   const lw = LW(), f = FOCUS[FSEL];
@@ -541,9 +544,11 @@ function renderFocus(){
     return `<button data-i="${i}" class="${i === FSEL ? 'on' : ''}"${n ? '' : ' style="opacity:.45"'}>${x.sh}<small style="margin-left:3px;opacity:.7">${n}</small></button>`; }).join('')}</div>`;
   FOC = f; KEYP = 'f' + FSEL + '_';
   const ub = `<div class="subt" id="fu" style="margin-top:8px">單位：${[['amt', '金額'], ['lot', '張數']].map(([v, t]) => `<button data-u="${v}" class="${U === v ? 'on' : ''}">${t}</button>`).join('')}</div>`;
-  $('focus').innerHTML = btns + ub + `<div class="panel" style="--lw:${lw};margin-top:8px">${buildPanel(CATS.find(x => x.id === f.id), f.sv)}</div>`;
+  const ab = f.id === 'ai' && MK && DATA.ai && DATA.ai.market ? `<div class="subt" id="fai" style="margin-top:8px">範圍：${[['mine', '我的股票'], ['mkt', '全市場']].map(([v, t]) => `<button data-a="${v}" class="${FAI === v ? 'on' : ''}">${t}</button>`).join('')}</div>` : '';
+  $('focus').innerHTML = btns + ab + ub + `<div class="panel" style="--lw:${lw};margin-top:8px">${buildPanel(CATS.find(x => x.id === f.id), f.sv)}</div>`;
   FOC = null; KEYP = '';
   $('focus').querySelectorAll('.fsel button').forEach(b => b.onclick = () => { FSEL = +b.dataset.i; st('chip_focus_sel', FSEL); openCode = null; renderFocus(); });
+  $('focus').querySelectorAll('#fai button').forEach(b => b.onclick = () => { FAI = b.dataset.a; st('chip_focus_ai', FAI); openCode = null; renderFocus(); });
   $('focus').querySelectorAll('#fu button').forEach(b => b.onclick = () => { U = b.dataset.u; st('chip_focus_unit', U); renderFocus(); });
   bindRows($('focus'), renderFocus);
 }
