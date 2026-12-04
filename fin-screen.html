@@ -49,7 +49,7 @@ input[type=number]{width:64px;font-family:inherit;font-size:13px;padding:3px 6px
     <label class="ck"><input type="checkbox" id="f-rev">累計營收年增&gt;30%</label>
     <label class="ck"><input type="checkbox" id="f-vol">均量≥<input type="number" id="f-voln" min="0" step="100">張</label>
     <label class="ck"><input type="checkbox" id="f-no">排除業外佔比&gt;50%</label></div>
-  <div class="row"><span class="lb">顯示前</span><input type="number" id="topn" min="5" step="1">名<span style="font-size:11.5px;color:var(--ink3)">（篩完的候選全部一起排名，再列出前幾名）</span></div>
+  <div class="row"><span class="lb">顯示前</span><input type="number" id="topn" min="5" step="1">名<span style="font-size:11.5px;color:var(--ink3)">（每項只有前N名照名次給分，N名以後算N分；列出總分前N名）</span></div>
 </div>
 <div class="cnt" id="cnt"></div>
 <div id="list"></div>
@@ -88,10 +88,11 @@ function render(){
   if (c.vol) pool = pool.filter(s => (s.vol || 0) >= c.voln);
   if (c.no) pool = pool.filter(s => !(s.no > 50));
   const R = {eps: ranks(pool, s => s.eps, false), pe: ranks(pool, s => s.pe, true), ry: ranks(pool, s => s.ry, false), up: ranks(pool, upOf, false)};
-  const tot = s => R.eps.get(s.c) + R.pe.get(s.c) + R.ry.get(s.c) + R.up.get(s.c);
+  const CAP = Math.max(1, c.topn), sc = r => Math.min(r, CAP);  // 跟節目一樣：每項只有前N名照名次給分，N名以後(含沒資料)一律算N分
+  const tot = s => sc(R.eps.get(s.c)) + sc(R.pe.get(s.c)) + sc(R.ry.get(s.c)) + sc(R.up.get(s.c));
   const list = pool.slice().sort((a, b) => tot(a) - tot(b) || (upOf(b) ?? -1e9) - (upOf(a) ?? -1e9)).slice(0, Math.max(1, c.topn));
-  $('cnt').innerHTML = `篩完候選 <b>${pool.length}</b> 檔，列出前 <b>${list.length}</b> 名。4項各自排名（第1名得1分），加總分數越少越前面；沒有數值的那一項算最後一名。`;
-  const it = (k, v, r, n) => `<div class="it${r <= 5 ? ' top' : ''}"><div class="k">${k}</div><div class="v">${v}</div><div class="r">${r > n ? '沒有資料' : '第 ' + r + ' 名'}</div></div>`;
+  $('cnt').innerHTML = `篩完候選 <b>${pool.length}</b> 檔，列出前 <b>${list.length}</b> 名。4項各自排名（第1名得1分），每項只算前 ${CAP} 名，第 ${CAP} 名以後或沒數值一律算 ${CAP} 分；加總分數越少越前面。`;
+  const it = (k, v, r, n) => `<div class="it${r <= 5 ? ' top' : ''}"><div class="k">${k}</div><div class="v">${v}</div><div class="r">${r > n ? '沒有資料（' + CAP + '分）' : r > CAP ? '第 ' + r + ' 名（' + CAP + '分）' : '第 ' + r + ' 名'}</div></div>`;
   $('list').innerHTML = list.length ? list.map((s, i) => {
     const n = pool.length, op = open === s.c;
     const tags = (s.mine ? `<span class="tag">${s.mine === '持股' ? '持股' : s.mine === '長線標的' ? '長線' : '鎖股'}</span>` : '') + (s.no > 50 ? '<span class="tag w">業外高</span>' : '');
