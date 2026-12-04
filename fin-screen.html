@@ -46,7 +46,7 @@ input[type=number]{width:64px;font-family:inherit;font-size:13px;padding:3px 6px
   <div class="row"><span class="lb">潛在漲幅</span><div class="toggle" id="up"><button data-v="a">A 回到平常本益比</button><button data-v="b">B 回到前波高點</button></div></div>
   <div class="row"><span class="lb">篩選</span>
     <label class="ck"><input type="checkbox" id="f-eps">EPS&gt;0（虧損股排除）</label>
-    <label class="ck"><input type="checkbox" id="f-rev">累計營收年增&gt;0</label>
+    <label class="ck"><input type="checkbox" id="f-rev">累計營收年增&gt;30%</label>
     <label class="ck"><input type="checkbox" id="f-vol">均量≥<input type="number" id="f-voln" min="0" step="100">張</label>
     <label class="ck"><input type="checkbox" id="f-no">排除業外佔比&gt;50%</label></div>
   <div class="row"><span class="lb">顯示前</span><input type="number" id="topn" min="5" step="1">名<span style="font-size:11.5px;color:var(--ink3)">（篩完的候選全部一起排名，再列出前幾名）</span></div>
@@ -84,7 +84,7 @@ function render(){
   document.querySelectorAll('#up button').forEach(b => b.classList.toggle('on', b.dataset.v === UP));
   let pool = D.stocks.filter(s => scope === 'mkt' || s.mine);
   if (c.eps) pool = pool.filter(s => s.eps > 0);
-  if (c.rev) pool = pool.filter(s => s.ry > 0);
+  if (c.rev) pool = pool.filter(s => s.ry > 30);
   if (c.vol) pool = pool.filter(s => (s.vol || 0) >= c.voln);
   if (c.no) pool = pool.filter(s => !(s.no > 50));
   const R = {eps: ranks(pool, s => s.eps, false), pe: ranks(pool, s => s.pe, true), ry: ranks(pool, s => s.ry, false), up: ranks(pool, upOf, false)};
