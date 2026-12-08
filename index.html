@@ -245,13 +245,12 @@
         <div style="display:flex;flex-direction:column;align-items:flex-start;gap:4px;">
           <a class="history-link" href="history.html">查看歷史報告 ›</a>
           <a class="history-link" href="etf-cost.html">ETF真實成本 ›</a>
-          <a class="history-link" href="realized-pnl.html">已實現損益區間查詢 ›</a>
         </div>
         <div style="flex:0 0 auto;display:flex;gap:8px;flex-wrap:wrap;">
         <!-- 資產走勢入口(2026/11/04新增，RAY要求：原本首頁裡的資產走勢卡片搬到獨立頁面trend.html) -->
         <a href="trend.html" style="flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--text-primary);background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:9px 8px;">
-          <span style="font-size:14px;font-weight:700;white-space:nowrap;">資產走勢 ›</span>
-          <span style="font-size:10.5px;color:var(--text-secondary);white-space:nowrap;">市值・成本・已實現</span>
+          <span style="font-size:14px;font-weight:700;white-space:nowrap;">資產與損益 ›</span>
+          <span style="font-size:10.5px;color:var(--text-secondary);white-space:nowrap;">走勢・賣出明細</span>
         </a>
         <!-- 我的水位表入口(2026/10/23新增；同日RAY要求從頁面最下方移到右上方) -->
         <a href="water-level.html" style="flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--text-primary);background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:9px 8px;">
@@ -844,7 +843,7 @@
       if (!isMain) {
         if (acc.key === 'combined') msg = '同一檔股票好幾家都有的，股數、成本、損益直接加總；點開個股可以看各券商各有幾股。';
         if (acc.stale) msg += '<span class="warn">⚠️ ' + acc.label + '資料不是 ' + fmtD(DATA.date) + ' 的' + (acc.data_date ? '（' + fmtD(acc.data_date) + '）' : '') + '，數字可能對不上。</span>';
-        if (acc.kpi && acc.kpi.total_value_change === null) msg += (msg ? '<br>' : '') + '「較昨日」要有前一天的元大存檔才算得出來（11/04開始每天存）。';
+        if (acc.kpi && acc.kpi.total_value_change === null) msg += (msg ? '<br>' : '') + '「較昨日」要每一家券商都有前一天的存檔才算得出來（元大11/04、玉山12/08開始每天存）。';
       }
       note.innerHTML = msg;
       selectedSliceIndex = null;
