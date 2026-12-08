@@ -152,11 +152,14 @@
   #tab-filters:checked ~ #panel-filters { display: block; }
   #tab-watchlist:checked ~ #panel-watchlist { display: block; }
   /* 2026/12/02 永豐／元大切換 */
-  #acct-s:checked ~ .tab-panel .acct-y, #acct-y:checked ~ .tab-panel .acct-s { display: none; }
+  #acct-s:checked ~ .tab-panel .acct-y, #acct-s:checked ~ .tab-panel .acct-e,
+  #acct-y:checked ~ .tab-panel .acct-s, #acct-y:checked ~ .tab-panel .acct-e,
+  #acct-e:checked ~ .tab-panel .acct-s, #acct-e:checked ~ .tab-panel .acct-y { display: none; }
   .acct-bar { display: flex; gap: 6px; margin: 0 0 12px; }
   .acct-btn { flex: 1; text-align: center; padding: 8px 6px; border-radius: 999px; font-size: 13px; font-weight: bold;
     cursor: pointer; background: var(--card-bg); color: var(--muted); border: 1.5px solid rgba(128,128,128,0.35); }
-  #acct-s:checked ~ .tab-panel label[for="acct-s"], #acct-y:checked ~ .tab-panel label[for="acct-y"] {
+  #acct-s:checked ~ .tab-panel label[for="acct-s"], #acct-y:checked ~ .tab-panel label[for="acct-y"],
+  #acct-e:checked ~ .tab-panel label[for="acct-e"] {
     background: #8a5a14; color: #fff; border-color: #8a5a14; }
 
   /* 「入場區表格」分頁：欄位、每格底色完全照抄Excel，字體放大，欄位很多(15欄)手機螢幕
@@ -201,7 +204,7 @@
 </head>
 <body>
 <h1>入場出場速覽</h1>
-<div class="subtitle">資料來源: 進場訊號快篩_20261207_1315.xlsx　產出時間: 2026-12-07 13:17</div>
+<div class="subtitle">資料來源: 進場訊號快篩_20261208_1315.xlsx　產出時間: 2026-12-08 13:18</div>
 
 <input type="radio" name="tabs" id="tab-cards" class="tab-input" checked>
 <input type="radio" name="tabs" id="tab-table" class="tab-input">
@@ -210,6 +213,7 @@
 <input type="radio" name="tabs" id="tab-chips" class="tab-input">
 <input type="radio" name="acct" id="acct-s" class="tab-input" checked>
 <input type="radio" name="acct" id="acct-y" class="tab-input">
+<input type="radio" name="acct" id="acct-e" class="tab-input">
 <div class="tab-bar">
   <label for="tab-cards" class="tab-btn">持股體檢</label>
   <label for="tab-table" class="tab-btn">入場區表格</label>
@@ -218,38 +222,10 @@
   <label for="tab-chips" class="tab-btn">籌碼集中</label>
 </div>
 <div class="tab-panel" id="panel-cards">
-<div class="acct-bar"><label for="acct-s" class="acct-btn">永豐</label><label for="acct-y" class="acct-btn">元大</label></div><div class="acct-s"><div style="border:2.5px solid #E67E22;border-radius:12px;padding:4px 8px 8px;margin:10px 0 14px;background:color-mix(in srgb,#E67E22 10%,transparent);box-shadow:0 0 10px color-mix(in srgb,#E67E22 45%,transparent)"><div class="section-title" style="background:#E67E22;color:#fff;margin-top:6px">⚠️ 減碼區（1檔）</div>
-<details class="card">
-  <summary class="card-head">
-    <div class="left stack">
-      <div class="dot" style="background:#E4E4E4"></div>
-      <div class="name-block"><div class="name-row"><span>台光電</span> <span class="code">2383</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#E4E4E4;color:#1a1a1a">初陽乍現(站上十日)(短線拉回)</span></div><div class="badge-line"><span class="vol-badge" style="background:#E67E22;color:#fff">獲利減碼（跌破5日）</span></div></div>
-    </div>
-    <div style="display:flex;align-items:center;gap:8px;">
-      <div class="code" style="color:#C0392B;font-weight:bold;white-space:nowrap">+10.7%</div>
-      <div class="arrow">▶</div>
-    </div>
-  </summary>
-  <div class="card-body"><div class="reason">損益：<b style="color:#C0392B">+2,710 元（+10.66%）</b></div><div class="reason">目前價格 4035.0｜成本均價 3630.14｜股數 7</div><div class="reason">今日量對昨日倍數：0.71倍</div><div class="reason">分時大戶買賣力：淨值-11張（13）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：2</div></div>
-</details>
-</div><div style="border:2.5px solid #7D3C98;border-radius:12px;padding:4px 8px 8px;margin:10px 0 14px;background:color-mix(in srgb,#7D3C98 10%,transparent);box-shadow:0 0 10px color-mix(in srgb,#7D3C98 45%,transparent)"><div class="section-title" style="background:#7D3C98;color:#fff;margin-top:6px">⛔ 止損區（1檔）</div>
-<details class="card">
-  <summary class="card-head">
-    <div class="left stack">
-      <div class="dot" style="background:#A32020"></div>
-      <div class="name-block"><div class="name-row"><span>聯亞</span> <span class="code">3081</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#A32020;color:#ffffff">四面楚歌(首日)</span></div><div class="badge-line"><span class="vol-badge" style="background:#7D3C98;color:#fff">止損：由賺轉賠且跌破所有均線</span></div></div>
-    </div>
-    <div style="display:flex;align-items:center;gap:8px;">
-      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-2.2%</div>
-      <div class="arrow">▶</div>
-    </div>
-  </summary>
-  <div class="card-body"><div class="reason">昨天收盤損益 +2,218 元 → 現在 -574 元，已在所有均線下方</div><div class="reason">損益：<b style="color:#1E7B34">-574 元（-2.20%）</b></div><div class="reason">目前價格 1505.0｜成本均價 1532.18｜股數 17</div><div class="reason">今日量對昨日倍數：0.36倍</div><div class="reason">分時大戶買賣力：淨值-10張（-6）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：2</div></div>
-</details>
-</div><div class="section-title">🟩 虧損區（越上面越該優先處理）（32檔）</div>
+<div class="acct-bar"><label for="acct-s" class="acct-btn">永豐</label><label for="acct-y" class="acct-btn">元大</label><label for="acct-e" class="acct-btn">玉山</label></div><div class="acct-s"><div class="section-title">🟩 虧損區（越上面越該優先處理）（34檔）</div>
 <details class="zone-group" style="--c:#A32020">
   <summary>
-    <div><span class="g-name">四面楚歌</span><span class="g-meta">23檔｜-72.6% ~ -27.4%</span></div>
+    <div><span class="g-name">四面楚歌</span><span class="g-meta">29檔｜-73.0% ~ -7.1%</span></div>
     <div class="arrow">▶</div>
   </summary>
   <div class="zone-group-body">
@@ -257,427 +233,406 @@
   <summary class="card-head">
     <div class="left stack">
       <div class="dot" style="background:#A32020"></div>
-      <div class="name-block"><div class="name-row"><span>景碩</span> <span class="code">3189</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#A32020;color:#ffffff">四面楚歌(首日)，跌破爆量日低點</span></div></div>
+      <div class="name-block"><div class="name-row"><span>信昌電</span> <span class="code">6173</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#A32020;color:#ffffff">四面楚歌(首日)</span></div></div>
     </div>
     <div style="display:flex;align-items:center;gap:8px;">
-      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-46.4%</div>
+      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-57.7%</div>
       <div class="arrow">▶</div>
     </div>
   </summary>
-  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-135,139 元（-46.44%）</b></div><div class="reason">目前價格 520.0｜成本均價 966.67｜股數 301</div><div class="reason">爆量日換手驗證：凶多吉少(跌破115/11/18低點530.0)</div><div class="reason">今日量對昨日倍數：0.27倍</div><div class="reason">分時大戶買賣力：淨值-15張（-15）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：1</div></div>
+  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-9,055 元（-57.66%）</b></div><div class="reason">目前價格 159.0｜成本均價 373.9｜股數 42</div><div class="reason">今日量對昨日倍數：1.38倍</div><div class="reason">分時大戶買賣力：淨值37張（37）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：3</div></div>
 </details>
 
 <details class="card">
   <summary class="card-head">
     <div class="left stack">
       <div class="dot" style="background:#A32020"></div>
-      <div class="name-block"><div class="name-row"><span>波若威</span> <span class="code">3163</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#A32020;color:#ffffff">四面楚歌(首日)，跌破月線警訊，跌破爆量日低點</span></div></div>
+      <div class="name-block"><div class="name-row"><span>南亞科</span> <span class="code">2408</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#A32020;color:#ffffff">四面楚歌(首日)</span></div></div>
     </div>
     <div style="display:flex;align-items:center;gap:8px;">
-      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-59.1%</div>
+      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-37.2%</div>
       <div class="arrow">▶</div>
     </div>
   </summary>
-  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-64,450 元（-59.06%）</b></div><div class="reason">目前價格 374.0｜成本均價 909.45｜股數 120</div><div class="reason">爆量日換手驗證：凶多吉少(跌破115/12/01低點399.5)</div><div class="reason">今日量對昨日倍數：0.22倍</div><div class="reason">分時大戶買賣力：淨值0張（-4）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：2</div></div>
+  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-8,931 元（-37.21%）</b></div><div class="reason">目前價格 329.0｜成本均價 521.72｜股數 46</div><div class="reason">今日量對昨日倍數：0.79倍</div><div class="reason">分時大戶買賣力：淨值143張（151）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：4</div></div>
 </details>
 
 <details class="card">
   <summary class="card-head">
     <div class="left stack">
       <div class="dot" style="background:#A32020"></div>
-      <div class="name-block"><div class="name-row"><span>辛耘</span> <span class="code">3583</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#A32020;color:#ffffff">四面楚歌(首日)，跌破月線警訊，跌破爆量日低點</span></div></div>
+      <div class="name-block"><div class="name-row"><span>禾伸堂</span> <span class="code">3026</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#A32020;color:#ffffff">四面楚歌(首日)，跌破月線警訊</span></div></div>
     </div>
     <div style="display:flex;align-items:center;gap:8px;">
-      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-52.7%</div>
+      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-53.4%</div>
       <div class="arrow">▶</div>
     </div>
   </summary>
-  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-139,895 元（-52.69%）</b></div><div class="reason">目前價格 420.5｜成本均價 884.98｜股數 300</div><div class="reason">爆量日換手驗證：凶多吉少(跌破115/12/02低點447.0)</div><div class="reason">今日量對昨日倍數：0.56倍</div><div class="reason">分時大戶買賣力：淨值0張（-3）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：2</div></div>
+  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-55,812 元（-53.36%）</b></div><div class="reason">目前價格 392.0｜成本均價 836.78｜股數 125</div><div class="reason">今日量對昨日倍數：2.54倍</div><div class="reason">分時大戶買賣力：淨值98張（98）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：4</div></div>
 </details>
 
 <details class="card">
   <summary class="card-head">
     <div class="left stack">
       <div class="dot" style="background:#A32020"></div>
-      <div class="name-block"><div class="name-row"><span>前鼎</span> <span class="code">4908</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#A32020;color:#ffffff">四面楚歌(首日)，跌破爆量日低點</span></div></div>
+      <div class="name-block"><div class="name-row"><span>欣興</span> <span class="code">3037</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#A32020;color:#ffffff">四面楚歌(首日)，跌破月線警訊</span></div></div>
     </div>
     <div style="display:flex;align-items:center;gap:8px;">
-      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-48.6%</div>
+      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-33.0%</div>
       <div class="arrow">▶</div>
     </div>
   </summary>
-  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-43,881 元（-48.57%）</b></div><div class="reason">目前價格 130.0｜成本均價 251.66｜股數 359</div><div class="reason">爆量日換手驗證：凶多吉少(跌破115/11/18低點141.5)</div><div class="reason">今日量對昨日倍數：0.47倍</div><div class="reason">分時大戶買賣力：淨值0張（-5）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：2</div></div>
-</details>
-
-<details class="card">
-  <summary class="card-head">
-    <div class="left stack">
-      <div class="dot" style="background:#A32020"></div>
-      <div class="name-block"><div class="name-row"><span>環宇-KY</span> <span class="code">4991</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#A32020;color:#ffffff">四面楚歌(首日)，跌破爆量日低點</span></div></div>
-    </div>
-    <div style="display:flex;align-items:center;gap:8px;">
-      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-53.7%</div>
-      <div class="arrow">▶</div>
-    </div>
-  </summary>
-  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-29,439 元（-53.74%）</b></div><div class="reason">目前價格 254.5｜成本均價 547.77｜股數 100</div><div class="reason">爆量日換手驗證：凶多吉少(跌破115/12/02低點275.5)</div><div class="reason">今日量對昨日倍數：0.29倍</div><div class="reason">分時大戶買賣力：淨值0張（-3）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：2</div></div>
-</details>
-
-<details class="card">
-  <summary class="card-head">
-    <div class="left stack">
-      <div class="dot" style="background:#A32020"></div>
-      <div class="name-block"><div class="name-row"><span>尖點</span> <span class="code">8021</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#A32020;color:#ffffff">四面楚歌(首日)，跌破爆量日低點</span></div></div>
-    </div>
-    <div style="display:flex;align-items:center;gap:8px;">
-      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-44.4%</div>
-      <div class="arrow">▶</div>
-    </div>
-  </summary>
-  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-69,689 元（-44.40%）</b></div><div class="reason">目前價格 273.0｜成本均價 488.91｜股數 321</div><div class="reason">爆量日換手驗證：凶多吉少(跌破115/12/02低點291.0)</div><div class="reason">今日量對昨日倍數：0.31倍</div><div class="reason">分時大戶買賣力：淨值0張（-5）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：2</div></div>
-</details>
-
-<details class="card">
-  <summary class="card-head">
-    <div class="left stack">
-      <div class="dot" style="background:#A32020"></div>
-      <div class="name-block"><div class="name-row"><span>南電</span> <span class="code">8046</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#A32020;color:#ffffff">四面楚歌(首日)，跌破爆量日低點</span></div></div>
-    </div>
-    <div style="display:flex;align-items:center;gap:8px;">
-      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-41.3%</div>
-      <div class="arrow">▶</div>
-    </div>
-  </summary>
-  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-122,132 元（-41.33%）</b></div><div class="reason">目前價格 675.0｜成本均價 1145.4｜股數 258</div><div class="reason">爆量日換手驗證：凶多吉少(跌破115/11/30低點730.0)</div><div class="reason">今日量對昨日倍數：0.51倍</div><div class="reason">分時大戶買賣力：淨值-123張（-111）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：2</div></div>
-</details>
-
-<details class="card">
-  <summary class="card-head">
-    <div class="left stack">
-      <div class="dot" style="background:#A32020"></div>
-      <div class="name-block"><div class="name-row"><span>萬潤</span> <span class="code">6187</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#A32020;color:#ffffff">四面楚歌(首日)，跌破爆量日低點</span></div></div>
-    </div>
-    <div style="display:flex;align-items:center;gap:8px;">
-      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-38.8%</div>
-      <div class="arrow">▶</div>
-    </div>
-  </summary>
-  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-27,711 元（-38.76%）</b></div><div class="reason">目前價格 733.0｜成本均價 1191.68｜股數 60</div><div class="reason">爆量日換手驗證：凶多吉少(跌破115/12/02低點795.0)</div><div class="reason">今日量對昨日倍數：0.56倍</div><div class="reason">分時大戶買賣力：淨值1張（-7）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：3</div></div>
-</details>
-
-<details class="card">
-  <summary class="card-head">
-    <div class="left stack">
-      <div class="dot" style="background:#A32020"></div>
-      <div class="name-block"><div class="name-row"><span>亞翔</span> <span class="code">6139</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#A32020;color:#ffffff">四面楚歌(首日)，跌破月線警訊</span></div></div>
-    </div>
-    <div style="display:flex;align-items:center;gap:8px;">
-      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-34.4%</div>
-      <div class="arrow">▶</div>
-    </div>
-  </summary>
-  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-38,126 元（-34.43%）</b></div><div class="reason">目前價格 561.0｜成本均價 851.83｜股數 130</div><div class="reason">今日量對昨日倍數：1.17倍</div><div class="reason">分時大戶買賣力：淨值-5張（-1）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：0</div></div>
-</details>
-
-<details class="card">
-  <summary class="card-head">
-    <div class="left stack">
-      <div class="dot" style="background:#A32020"></div>
-      <div class="name-block"><div class="name-row"><span>台達電</span> <span class="code">2308</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#A32020;color:#ffffff">四面楚歌(首日)，跌破月線警訊</span></div></div>
-    </div>
-    <div style="display:flex;align-items:center;gap:8px;">
-      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-44.7%</div>
-      <div class="arrow">▶</div>
-    </div>
-  </summary>
-  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-26,023 元（-44.65%）</b></div><div class="reason">目前價格 1080.0｜成本均價 1942.73｜股數 30</div><div class="reason">今日量對昨日倍數：0.59倍</div><div class="reason">分時大戶買賣力：淨值-95張（-43）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：1</div></div>
-</details>
-
-<details class="card">
-  <summary class="card-head">
-    <div class="left stack">
-      <div class="dot" style="background:#A32020"></div>
-      <div class="name-block"><div class="name-row"><span>群益臺灣加權正2</span> <span class="code">00685L</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#A32020;color:#ffffff">四面楚歌(首日)，跌破月線警訊</span></div></div>
-    </div>
-    <div style="display:flex;align-items:center;gap:8px;">
-      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-27.4%</div>
-      <div class="arrow">▶</div>
-    </div>
-  </summary>
-  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-39,244 元（-27.39%）</b></div><div class="reason">目前價格 8.02｜成本均價 11.02｜股數 13,000</div><div class="reason">今日量對昨日倍數：1.3倍</div><div class="reason">分時大戶買賣力：淨值-4322張（-5919）</div><div class="reason">資金輪動象限：弱化區</div><div class="reason">綜合分數：2</div></div>
+  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-92,103 元（-32.96%）</b></div><div class="reason">目前價格 677.0｜成本均價 1005.32｜股數 278</div><div class="reason">今日量對昨日倍數：2.08倍</div><div class="reason">分時大戶買賣力：淨值122張（129）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：4</div></div>
 </details>
 
 <details class="card">
   <summary class="card-head">
     <div class="left stack">
       <div class="dot" style="background:#F8CBCB"></div>
-      <div class="name-block"><div class="name-row"><span>金像電</span> <span class="code">2368</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#F8CBCB;color:#1a1a1a">四面楚歌(空頭觀察，跌破第二日)，跌破爆量日低點</span></div></div>
+      <div class="name-block"><div class="name-row"><span>國巨*</span> <span class="code">2327</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#F8CBCB;color:#1a1a1a">四面楚歌(空頭觀察，跌破第二日)</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-43.8%</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-55,872 元（-43.84%）</b></div><div class="reason">目前價格 359.5｜成本均價 637.29｜股數 200</div><div class="reason">今日量對昨日倍數：0.97倍</div><div class="reason">分時大戶買賣力：淨值-22張（-27）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：1</div></div>
+</details>
+
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#F8CBCB"></div>
+      <div class="name-block"><div class="name-row"><span>正達</span> <span class="code">3149</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#F8CBCB;color:#1a1a1a">四面楚歌(空頭觀察，跌破第二日)</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-41.6%</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-12,710 元（-41.61%）</b></div><div class="reason">目前價格 59.7｜成本均價 101.81｜股數 300</div><div class="reason">今日量對昨日倍數：0.9倍</div><div class="reason">分時大戶買賣力：淨值3張（-25）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：1</div></div>
+</details>
+
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#F8CBCB"></div>
+      <div class="name-block"><div class="name-row"><span>萬潤</span> <span class="code">6187</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#F8CBCB;color:#1a1a1a">四面楚歌(空頭觀察，跌破第二日)</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-37.5%</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-26,815 元（-37.50%）</b></div><div class="reason">目前價格 748.0｜成本均價 1191.68｜股數 60</div><div class="reason">今日量對昨日倍數：1.1倍</div><div class="reason">分時大戶買賣力：淨值-10張（-2）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：1</div></div>
+</details>
+
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#F8CBCB"></div>
+      <div class="name-block"><div class="name-row"><span>金居</span> <span class="code">8358</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#F8CBCB;color:#1a1a1a">四面楚歌(空頭觀察，跌破第二日)</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-41.1%</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-24,795 元（-41.06%）</b></div><div class="reason">目前價格 293.0｜成本均價 494.95｜股數 122</div><div class="reason">今日量對昨日倍數：1.61倍</div><div class="reason">分時大戶買賣力：淨值-45張（-45）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：1</div></div>
+</details>
+
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#F8CBCB"></div>
+      <div class="name-block"><div class="name-row"><span>亞翔</span> <span class="code">6139</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#F8CBCB;color:#1a1a1a">四面楚歌(空頭觀察，跌破第二日)</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-32.2%</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-35,669 元（-32.21%）</b></div><div class="reason">目前價格 580.0｜成本均價 851.83｜股數 130</div><div class="reason">今日量對昨日倍數：0.77倍</div><div class="reason">分時大戶買賣力：淨值12張（6）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：2</div></div>
+</details>
+
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#F8CBCB"></div>
+      <div class="name-block"><div class="name-row"><span>台虹</span> <span class="code">8039</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#F8CBCB;color:#1a1a1a">四面楚歌(空頭觀察，跌破第二日)</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-54.0%</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-34,923 元（-53.98%）</b></div><div class="reason">目前價格 149.5｜成本均價 323.46｜股數 200</div><div class="reason">今日量對昨日倍數：0.71倍</div><div class="reason">分時大戶買賣力：淨值0張（0）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：2</div></div>
+</details>
+
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#F8CBCB"></div>
+      <div class="name-block"><div class="name-row"><span>辛耘</span> <span class="code">3583</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#F8CBCB;color:#1a1a1a">四面楚歌(空頭觀察，跌破第二日)</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-53.0%</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-140,793 元（-53.03%）</b></div><div class="reason">目前價格 417.5｜成本均價 884.98｜股數 300</div><div class="reason">今日量對昨日倍數：0.76倍</div><div class="reason">分時大戶買賣力：淨值0張（2）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：3</div></div>
+</details>
+
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#F8CBCB"></div>
+      <div class="name-block"><div class="name-row"><span>雷科</span> <span class="code">6207</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#F8CBCB;color:#1a1a1a">四面楚歌(空頭觀察，跌破第二日)</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-44.8%</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-25,821 元（-44.80%）</b></div><div class="reason">目前價格 79.7｜成本均價 143.74｜股數 401</div><div class="reason">今日量對昨日倍數：1.12倍</div><div class="reason">分時大戶買賣力：淨值0張（17）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：3</div></div>
+</details>
+
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#F8CBCB"></div>
+      <div class="name-block"><div class="name-row"><span>元大台灣50正2</span> <span class="code">00631L</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#F8CBCB;color:#1a1a1a">四面楚歌(空頭觀察，跌破第二日)</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-36.1%</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-41,834 元（-36.05%）</b></div><div class="reason">目前價格 24.79｜成本均價 38.68｜股數 3,000</div><div class="reason">今日量對昨日倍數：0.49倍</div><div class="reason">分時大戶買賣力：淨值2460張（1925）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：4</div></div>
+</details>
+
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#F8CBCB"></div>
+      <div class="name-block"><div class="name-row"><span>群益臺灣加權正2</span> <span class="code">00685L</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#F8CBCB;color:#1a1a1a">四面楚歌(空頭觀察，跌破第二日)</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-27.3%</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-39,114 元（-27.30%）</b></div><div class="reason">目前價格 8.03｜成本均價 11.02｜股數 13,000</div><div class="reason">今日量對昨日倍數：0.55倍</div><div class="reason">分時大戶買賣力：淨值10190張（8971）</div><div class="reason">資金輪動象限：弱化區</div><div class="reason">綜合分數：4</div></div>
+</details>
+
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#F8CBCB"></div>
+      <div class="name-block"><div class="name-row"><span>大毅</span> <span class="code">2478</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#F8CBCB;color:#1a1a1a">四面楚歌(空頭觀察，跌破第二日)</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-41.0%</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-4,096 元（-41.02%）</b></div><div class="reason">目前價格 85.7｜成本均價 144.7｜股數 69</div><div class="reason">今日量對昨日倍數：1.2倍</div><div class="reason">分時大戶買賣力：淨值0張（1）</div><div class="reason">資金輪動象限：改善區</div><div class="reason">綜合分數：4</div></div>
+</details>
+
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#F8CBCB"></div>
+      <div class="name-block"><div class="name-row"><span>日月光投控</span> <span class="code">3711</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#F8CBCB;color:#1a1a1a">四面楚歌(空頭觀察，跌破第二日)</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-7.1%</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-7,621 元（-7.14%）</b></div><div class="reason">目前價格 541.0｜成本均價 580.05｜股數 184</div><div class="reason">今日量對昨日倍數：1.04倍</div><div class="reason">分時大戶買賣力：淨值325張（197）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：4</div></div>
+</details>
+
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#F8CBCB"></div>
+      <div class="name-block"><div class="name-row"><span>眾達-KY</span> <span class="code">4977</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#F8CBCB;color:#1a1a1a">四面楚歌</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-36.0%</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-62,270 元（-35.99%）</b></div><div class="reason">目前價格 127.0｜成本均價 197.53｜股數 876</div><div class="reason">今日量對昨日倍數：1.33倍</div><div class="reason">分時大戶買賣力：淨值-37張（-32）</div><div class="reason">資金輪動象限：改善區</div><div class="reason">綜合分數：4</div></div>
+</details>
+
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#F8CBCB"></div>
+      <div class="name-block"><div class="name-row"><span>合晶</span> <span class="code">6182</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#F8CBCB;color:#1a1a1a">四面楚歌(空頭觀察，跌破第二日)</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-55.5%</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-31,432 元（-55.46%）</b></div><div class="reason">目前價格 63.4｜成本均價 141.7｜股數 400</div><div class="reason">今日量對昨日倍數：1.12倍</div><div class="reason">分時大戶買賣力：淨值50張（20）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：4</div></div>
+</details>
+
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#F8CBCB"></div>
+      <div class="name-block"><div class="name-row"><span>力成</span> <span class="code">6239</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#F8CBCB;color:#1a1a1a">四面楚歌(空頭觀察，跌破第二日)</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-40.7%</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-28,118 元（-40.73%）</b></div><div class="reason">目前價格 205.5｜成本均價 345.19｜股數 200</div><div class="reason">今日量對昨日倍數：0.87倍</div><div class="reason">分時大戶買賣力：淨值21張（25）</div><div class="reason">資金輪動象限：改善區</div><div class="reason">綜合分數：4</div></div>
+</details>
+
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#F8CBCB"></div>
+      <div class="name-block"><div class="name-row"><span>邁科</span> <span class="code">6831</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#F8CBCB;color:#1a1a1a">四面楚歌(空頭觀察，跌破第二日)</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-73.0%</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-63,650 元（-72.99%）</b></div><div class="reason">目前價格 239.0｜成本均價 880.9｜股數 99</div><div class="reason">今日量對昨日倍數：1.3倍</div><div class="reason">分時大戶買賣力：淨值0張（-1）</div><div class="reason">資金輪動象限：改善區</div><div class="reason">綜合分數：4</div></div>
+</details>
+
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#F8CBCB"></div>
+      <div class="name-block"><div class="name-row"><span>金像電</span> <span class="code">2368</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#F8CBCB;color:#1a1a1a">四面楚歌</span></div></div>
     </div>
     <div style="display:flex;align-items:center;gap:8px;">
       <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-37.4%</div>
       <div class="arrow">▶</div>
     </div>
   </summary>
-  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-126,485 元（-37.39%）</b></div><div class="reason">目前價格 782.0｜成本均價 1243.58｜股數 272</div><div class="reason">爆量日換手驗證：凶多吉少(跌破115/11/25低點827.0)</div><div class="reason">今日量對昨日倍數：0.62倍</div><div class="reason">分時大戶買賣力：淨值-17張（-17）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：2</div></div>
-</details>
-
-<details class="card">
-  <summary class="card-head">
-    <div class="left stack">
-      <div class="dot" style="background:#A32020"></div>
-      <div class="name-block"><div class="name-row"><span>大毅</span> <span class="code">2478</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#A32020;color:#ffffff">四面楚歌(首日)，跌破月線警訊</span></div></div>
-    </div>
-    <div style="display:flex;align-items:center;gap:8px;">
-      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-42.6%</div>
-      <div class="arrow">▶</div>
-    </div>
-  </summary>
-  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-4,255 元（-42.62%）</b></div><div class="reason">目前價格 83.4｜成本均價 144.7｜股數 69</div><div class="reason">今日量對昨日倍數：0.53倍</div><div class="reason">分時大戶買賣力：淨值0張（-20）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：2</div></div>
-</details>
-
-<details class="card">
-  <summary class="card-head">
-    <div class="left stack">
-      <div class="dot" style="background:#A32020"></div>
-      <div class="name-block"><div class="name-row"><span>晶技</span> <span class="code">3042</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#A32020;color:#ffffff">四面楚歌(首日)，跌破月線警訊</span></div></div>
-    </div>
-    <div style="display:flex;align-items:center;gap:8px;">
-      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-49.6%</div>
-      <div class="arrow">▶</div>
-    </div>
-  </summary>
-  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-8,405 元（-49.61%）</b></div><div class="reason">目前價格 122.5｜成本均價 242.04｜股數 70</div><div class="reason">今日量對昨日倍數：0.69倍</div><div class="reason">分時大戶買賣力：淨值-10張（0）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：2</div></div>
-</details>
-
-<details class="card">
-  <summary class="card-head">
-    <div class="left stack">
-      <div class="dot" style="background:#A32020"></div>
-      <div class="name-block"><div class="name-row"><span>頎邦</span> <span class="code">6147</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#A32020;color:#ffffff">四面楚歌(首日)</span></div></div>
-    </div>
-    <div style="display:flex;align-items:center;gap:8px;">
-      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-45.9%</div>
-      <div class="arrow">▶</div>
-    </div>
-  </summary>
-  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-45,304 元（-45.94%）</b></div><div class="reason">目前價格 127.5｜成本均價 234.81｜股數 420</div><div class="reason">今日量對昨日倍數：0.7倍</div><div class="reason">分時大戶買賣力：淨值-18張（-29）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：2</div></div>
-</details>
-
-<details class="card">
-  <summary class="card-head">
-    <div class="left stack">
-      <div class="dot" style="background:#A32020"></div>
-      <div class="name-block"><div class="name-row"><span>合晶</span> <span class="code">6182</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#A32020;color:#ffffff">四面楚歌(首日)</span></div></div>
-    </div>
-    <div style="display:flex;align-items:center;gap:8px;">
-      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-55.8%</div>
-      <div class="arrow">▶</div>
-    </div>
-  </summary>
-  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-31,628 元（-55.80%）</b></div><div class="reason">目前價格 62.9｜成本均價 141.7｜股數 400</div><div class="reason">今日量對昨日倍數：0.48倍</div><div class="reason">分時大戶買賣力：淨值-52張（-70）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：2</div></div>
-</details>
-
-<details class="card">
-  <summary class="card-head">
-    <div class="left stack">
-      <div class="dot" style="background:#A32020"></div>
-      <div class="name-block"><div class="name-row"><span>雷科</span> <span class="code">6207</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#A32020;color:#ffffff">四面楚歌(首日)</span></div></div>
-    </div>
-    <div style="display:flex;align-items:center;gap:8px;">
-      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-45.9%</div>
-      <div class="arrow">▶</div>
-    </div>
-  </summary>
-  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-26,459 元（-45.90%）</b></div><div class="reason">目前價格 78.1｜成本均價 143.74｜股數 401</div><div class="reason">今日量對昨日倍數：0.66倍</div><div class="reason">分時大戶買賣力：淨值0張（-21）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：2</div></div>
-</details>
-
-<details class="card">
-  <summary class="card-head">
-    <div class="left stack">
-      <div class="dot" style="background:#A32020"></div>
-      <div class="name-block"><div class="name-row"><span>邁科</span> <span class="code">6831</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#A32020;color:#ffffff">四面楚歌(首日)</span></div></div>
-    </div>
-    <div style="display:flex;align-items:center;gap:8px;">
-      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-72.6%</div>
-      <div class="arrow">▶</div>
-    </div>
-  </summary>
-  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-63,308 元（-72.59%）</b></div><div class="reason">目前價格 242.5｜成本均價 880.9｜股數 99</div><div class="reason">今日量對昨日倍數：0.72倍</div><div class="reason">分時大戶買賣力：查詢失敗（這段時間內沒有逐筆成交資料）</div><div class="reason">綜合分數：2</div></div>
-</details>
-
-<details class="card">
-  <summary class="card-head">
-    <div class="left stack">
-      <div class="dot" style="background:#A32020"></div>
-      <div class="name-block"><div class="name-row"><span>元大台灣50正2</span> <span class="code">00631L</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#A32020;color:#ffffff">四面楚歌(首日)，跌破月線警訊</span></div></div>
-    </div>
-    <div style="display:flex;align-items:center;gap:8px;">
-      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-35.9%</div>
-      <div class="arrow">▶</div>
-    </div>
-  </summary>
-  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-41,625 元（-35.87%）</b></div><div class="reason">目前價格 24.86｜成本均價 38.68｜股數 3,000</div><div class="reason">今日量對昨日倍數：1.41倍</div><div class="reason">分時大戶買賣力：淨值-5147張（-5956）</div><div class="reason">資金輪動象限：弱化區</div><div class="reason">綜合分數：3</div></div>
-</details>
-
-<details class="card">
-  <summary class="card-head">
-    <div class="left stack">
-      <div class="dot" style="background:#A32020"></div>
-      <div class="name-block"><div class="name-row"><span>力成</span> <span class="code">6239</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#A32020;color:#ffffff">四面楚歌(首日)，跌破月線警訊</span></div></div>
-    </div>
-    <div style="display:flex;align-items:center;gap:8px;">
-      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-42.6%</div>
-      <div class="arrow">▶</div>
-    </div>
-  </summary>
-  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-29,412 元（-42.60%）</b></div><div class="reason">目前價格 199.0｜成本均價 345.19｜股數 200</div><div class="reason">今日量對昨日倍數：1.1倍</div><div class="reason">分時大戶買賣力：淨值105張（68）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：3</div></div>
-</details>
-
-<details class="card">
-  <summary class="card-head">
-    <div class="left stack">
-      <div class="dot" style="background:#A32020"></div>
-      <div class="name-block"><div class="name-row"><span>金居</span> <span class="code">8358</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#A32020;color:#ffffff">四面楚歌(首日)，跌破月線警訊</span></div></div>
-    </div>
-    <div style="display:flex;align-items:center;gap:8px;">
-      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-42.1%</div>
-      <div class="arrow">▶</div>
-    </div>
-  </summary>
-  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-25,402 元（-42.07%）</b></div><div class="reason">目前價格 288.0｜成本均價 494.95｜股數 122</div><div class="reason">今日量對昨日倍數：0.38倍</div><div class="reason">分時大戶買賣力：淨值-18張（-22）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：3</div></div>
-</details>
-
-<details class="card">
-  <summary class="card-head">
-    <div class="left stack">
-      <div class="dot" style="background:#A32020"></div>
-      <div class="name-block"><div class="name-row"><span>台虹</span> <span class="code">8039</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#A32020;color:#ffffff">四面楚歌(首日)</span></div></div>
-    </div>
-    <div style="display:flex;align-items:center;gap:8px;">
-      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-54.1%</div>
-      <div class="arrow">▶</div>
-    </div>
-  </summary>
-  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-35,023 元（-54.14%）</b></div><div class="reason">目前價格 149.0｜成本均價 323.46｜股數 200</div><div class="reason">今日量對昨日倍數：0.43倍</div><div class="reason">分時大戶買賣力：淨值-15張（-16）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：4</div></div>
+  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-126,485 元（-37.39%）</b></div><div class="reason">目前價格 782.0｜成本均價 1243.58｜股數 272</div><div class="reason">今日量對昨日倍數：1.15倍</div><div class="reason">分時大戶買賣力：淨值73張（80）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：5</div></div>
 </details>
 
 <details class="card">
   <summary class="card-head">
     <div class="left stack">
       <div class="dot" style="background:#F8CBCB"></div>
-      <div class="name-block"><div class="name-row"><span>眾達-KY</span> <span class="code">4977</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#F8CBCB;color:#1a1a1a">四面楚歌(空頭觀察，跌破第二日)</span></div></div>
+      <div class="name-block"><div class="name-row"><span>晶技</span> <span class="code">3042</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#F8CBCB;color:#1a1a1a">四面楚歌(空頭觀察，跌破第二日)</span></div></div>
     </div>
     <div style="display:flex;align-items:center;gap:8px;">
-      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-38.0%</div>
+      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-48.2%</div>
       <div class="arrow">▶</div>
     </div>
   </summary>
-  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-65,755 元（-38.00%）</b></div><div class="reason">目前價格 123.0｜成本均價 197.53｜股數 876</div><div class="reason">今日量對昨日倍數：0.37倍</div><div class="reason">分時大戶買賣力：淨值0張（-4）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：3</div></div>
-</details>
-</div>
-</details>
-<details class="zone-group" style="--c:#F8CBCB">
-  <summary>
-    <div><span class="g-name">高檔暴跌</span><span class="g-meta">7檔｜-56.5% ~ -6.6%</span></div>
-    <div class="arrow">▶</div>
-  </summary>
-  <div class="zone-group-body">
-<details class="card">
-  <summary class="card-head">
-    <div class="left stack">
-      <div class="dot" style="background:#F8CBCB"></div>
-      <div class="name-block"><div class="name-row"><span>信昌電</span> <span class="code">6173</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#F8CBCB;color:#1a1a1a">高檔暴跌(5日10日月線全破)，跌破月線警訊，跌破爆量日低點</span></div></div>
-    </div>
-    <div style="display:flex;align-items:center;gap:8px;">
-      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-56.5%</div>
-      <div class="arrow">▶</div>
-    </div>
-  </summary>
-  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-8,866 元（-56.46%）</b></div><div class="reason">目前價格 163.5｜成本均價 373.9｜股數 42</div><div class="reason">爆量日換手驗證：凶多吉少(跌破115/12/04低點178.5)</div><div class="reason">今日量對昨日倍數：0.22倍</div><div class="reason">分時大戶買賣力：淨值0張（-5）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：1</div></div>
+  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-8,161 元（-48.17%）</b></div><div class="reason">目前價格 126.0｜成本均價 242.04｜股數 70</div><div class="reason">今日量對昨日倍數：1.34倍</div><div class="reason">分時大戶買賣力：淨值20張（10）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：5</div></div>
 </details>
 
 <details class="card">
   <summary class="card-head">
     <div class="left stack">
       <div class="dot" style="background:#F8CBCB"></div>
-      <div class="name-block"><div class="name-row"><span>泰藝</span> <span class="code">8289</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#F8CBCB;color:#1a1a1a">高檔暴跌(5日10日月線全破)，跌破季線警訊，跌破爆量日低點</span></div></div>
+      <div class="name-block"><div class="name-row"><span>前鼎</span> <span class="code">4908</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#F8CBCB;color:#1a1a1a">四面楚歌（貼近10日線0.40%，僅供參考）</span></div></div>
     </div>
     <div style="display:flex;align-items:center;gap:8px;">
-      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-45.2%</div>
+      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-45.0%</div>
       <div class="arrow">▶</div>
     </div>
   </summary>
-  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-6,698 元（-45.18%）</b></div><div class="reason">目前價格 40.8｜成本均價 74.12｜股數 200</div><div class="reason">爆量日換手驗證：凶多吉少(跌破115/12/04低點44.55)</div><div class="reason">今日量對昨日倍數：0.14倍</div><div class="reason">分時大戶買賣力：淨值0張（3）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：1</div></div>
+  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-40,664 元（-45.01%）</b></div><div class="reason">目前價格 139.0｜成本均價 251.66｜股數 359</div><div class="reason">今日量對昨日倍數：1.36倍</div><div class="reason">分時大戶買賣力：淨值0張（8）</div><div class="reason">資金輪動象限：改善區</div><div class="reason">綜合分數：5</div></div>
 </details>
 
 <details class="card">
   <summary class="card-head">
     <div class="left stack">
       <div class="dot" style="background:#F8CBCB"></div>
-      <div class="name-block"><div class="name-row"><span>華星光</span> <span class="code">4979</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#F8CBCB;color:#1a1a1a">高檔暴跌(5日10日月線全破)，跌破月線警訊，跌破爆量日低點</span></div></div>
+      <div class="name-block"><div class="name-row"><span>尖點</span> <span class="code">8021</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#F8CBCB;color:#1a1a1a">四面楚歌(空頭觀察，跌破第二日)</span></div></div>
     </div>
     <div style="display:flex;align-items:center;gap:8px;">
-      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-49.9%</div>
+      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-45.0%</div>
       <div class="arrow">▶</div>
     </div>
   </summary>
-  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-62,272 元（-49.85%）</b></div><div class="reason">目前價格 313.0｜成本均價 621.44｜股數 201</div><div class="reason">爆量日換手驗證：凶多吉少(跌破115/12/04低點336.0)</div><div class="reason">今日量對昨日倍數：0.36倍</div><div class="reason">分時大戶買賣力：淨值-22張（-19）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：3</div></div>
+  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-70,651 元（-45.02%）</b></div><div class="reason">目前價格 270.0｜成本均價 488.91｜股數 321</div><div class="reason">今日量對昨日倍數：1.61倍</div><div class="reason">分時大戶買賣力：淨值19張（11）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：5</div></div>
 </details>
 
 <details class="card">
   <summary class="card-head">
     <div class="left stack">
       <div class="dot" style="background:#F8CBCB"></div>
-      <div class="name-block"><div class="name-row"><span>正達</span> <span class="code">3149</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#F8CBCB;color:#1a1a1a">高檔暴跌(5日10日月線全破)，跌破月線警訊</span></div></div>
+      <div class="name-block"><div class="name-row"><span>南電</span> <span class="code">8046</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#F8CBCB;color:#1a1a1a">四面楚歌(空頭觀察，跌破第二日)</span></div></div>
     </div>
     <div style="display:flex;align-items:center;gap:8px;">
-      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-40.8%</div>
+      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-42.3%</div>
       <div class="arrow">▶</div>
     </div>
   </summary>
-  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-12,472 元（-40.83%）</b></div><div class="reason">目前價格 60.5｜成本均價 101.81｜股數 300</div><div class="reason">今日量對昨日倍數：0.73倍</div><div class="reason">分時大戶買賣力：淨值0張（-11）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：0</div></div>
+  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-124,954 元（-42.28%）</b></div><div class="reason">目前價格 664.0｜成本均價 1145.4｜股數 258</div><div class="reason">今日量對昨日倍數：1.38倍</div><div class="reason">分時大戶買賣力：淨值45張（49）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：5</div></div>
 </details>
 
 <details class="card">
   <summary class="card-head">
     <div class="left stack">
       <div class="dot" style="background:#F8CBCB"></div>
-      <div class="name-block"><div class="name-row"><span>國巨*</span> <span class="code">2327</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#F8CBCB;color:#1a1a1a">高檔暴跌(5日10日月線全破)，跌破月線警訊</span></div></div>
+      <div class="name-block"><div class="name-row"><span>台達電</span> <span class="code">2308</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#F8CBCB;color:#1a1a1a">四面楚歌(空頭觀察，跌破第二日)</span></div></div>
     </div>
     <div style="display:flex;align-items:center;gap:8px;">
-      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-43.6%</div>
+      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-44.7%</div>
       <div class="arrow">▶</div>
     </div>
   </summary>
-  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-55,573 元（-43.60%）</b></div><div class="reason">目前價格 361.0｜成本均價 637.29｜股數 200</div><div class="reason">今日量對昨日倍數：0.85倍</div><div class="reason">分時大戶買賣力：淨值-46張（-90）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：2</div></div>
+  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-26,023 元（-44.65%）</b></div><div class="reason">目前價格 1080.0｜成本均價 1942.73｜股數 30</div><div class="reason">今日量對昨日倍數：0.83倍</div><div class="reason">分時大戶買賣力：淨值123張（69）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：6</div></div>
 </details>
 
 <details class="card">
   <summary class="card-head">
     <div class="left stack">
       <div class="dot" style="background:#F8CBCB"></div>
-      <div class="name-block"><div class="name-row"><span>日月光投控</span> <span class="code">3711</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#F8CBCB;color:#1a1a1a">高檔暴跌(5日10日月線全破)（貼近10日線0.39%，僅供參考），跌破月線警訊</span></div></div>
+      <div class="name-block"><div class="name-row"><span>環宇-KY</span> <span class="code">4991</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#F8CBCB;color:#1a1a1a">四面楚歌(空頭觀察，跌破第二日)</span></div></div>
     </div>
     <div style="display:flex;align-items:center;gap:8px;">
-      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-6.6%</div>
+      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-52.7%</div>
       <div class="arrow">▶</div>
     </div>
   </summary>
-  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-7,072 元（-6.63%）</b></div><div class="reason">目前價格 544.0｜成本均價 580.05｜股數 184</div><div class="reason">今日量對昨日倍數：0.48倍</div><div class="reason">分時大戶買賣力：淨值-123張（-69）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：3</div></div>
+  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-28,892 元（-52.74%）</b></div><div class="reason">目前價格 260.0｜成本均價 547.77｜股數 100</div><div class="reason">今日量對昨日倍數：1.94倍</div><div class="reason">分時大戶買賣力：淨值12張（8）</div><div class="reason">資金輪動象限：改善區</div><div class="reason">綜合分數：6</div></div>
 </details>
 
 <details class="card">
   <summary class="card-head">
     <div class="left stack">
       <div class="dot" style="background:#F8CBCB"></div>
-      <div class="name-block"><div class="name-row"><span>燿華</span> <span class="code">2367</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#F8CBCB;color:#1a1a1a">高檔暴跌(5日10日月線全破)，跌破季線警訊</span></div></div>
+      <div class="name-block"><div class="name-row"><span>頎邦</span> <span class="code">6147</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#F8CBCB;color:#1a1a1a">四面楚歌(空頭觀察，跌破第二日)</span></div></div>
     </div>
     <div style="display:flex;align-items:center;gap:8px;">
-      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-43.3%</div>
+      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-45.7%</div>
       <div class="arrow">▶</div>
     </div>
   </summary>
-  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-30,678 元（-43.33%）</b></div><div class="reason">目前價格 40.3｜成本均價 70.8｜股數 1,000</div><div class="reason">今日量對昨日倍數：0.55倍</div><div class="reason">分時大戶買賣力：淨值76張（39）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：4</div></div>
+  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-45,095 元（-45.73%）</b></div><div class="reason">目前價格 128.0｜成本均價 234.81｜股數 420</div><div class="reason">今日量對昨日倍數：1.0倍</div><div class="reason">分時大戶買賣力：淨值243張（265）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：6</div></div>
+</details>
+
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#F8CBCB"></div>
+      <div class="name-block"><div class="name-row"><span>景碩</span> <span class="code">3189</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#F8CBCB;color:#1a1a1a">四面楚歌(空頭觀察，跌破第二日)</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-48.5%</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-141,133 元（-48.50%）</b></div><div class="reason">目前價格 500.0｜成本均價 966.67｜股數 301</div><div class="reason">今日量對昨日倍數：2.72倍</div><div class="reason">分時大戶買賣力：淨值63張（55）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：7</div></div>
 </details>
 </div>
 </details>
@@ -685,265 +640,216 @@
   <summary class="card-head">
     <div class="left stack">
       <div class="dot" style="background:#FFB366"></div>
-      <div class="name-block"><div class="name-row"><span>華通</span> <span class="disposition-tag">[處置中‧剩餘3天]</span> <span class="code">2313</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#FFB366;color:#1a1a1a">短線轉弱(守住十日)，觸及季線並站上</span></div></div>
+      <div class="name-block"><div class="name-row"><span>華通</span> <span class="disposition-tag">[處置中‧剩餘2天]</span> <span class="code">2313</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#FFB366;color:#1a1a1a">短線轉弱(守住十日)，觸及季線並站上</span></div></div>
     </div>
     <div style="display:flex;align-items:center;gap:8px;">
-      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-21.1%</div>
+      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-19.3%</div>
       <div class="arrow">▶</div>
     </div>
   </summary>
-  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-8,692 元（-21.15%）</b></div><div class="reason">目前價格 217.0｜成本均價 273.99｜股數 150</div><div class="reason">今日量對昨日倍數：0.82倍</div><div class="reason">分時大戶買賣力：淨值-85張（-74） ⚠️處置股(剩餘3天)</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：1</div></div>
+  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-7,945 元（-19.33%）</b></div><div class="reason">目前價格 222.0｜成本均價 273.99｜股數 150</div><div class="reason">今日量對昨日倍數：0.77倍</div><div class="reason">分時大戶買賣力：淨值192張（81） ⚠️處置股(剩餘2天)</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：1</div></div>
 </details>
 
 <details class="card">
   <summary class="card-head">
     <div class="left stack">
       <div class="dot" style="background:#E4E4E4"></div>
-      <div class="name-block"><div class="name-row"><span>南亞科</span> <span class="code">2408</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#E4E4E4;color:#1a1a1a">均線糾結(人工核對)（貼近10日線0.23%、月線0.36%，僅供參考）</span></div></div>
+      <div class="name-block"><div class="name-row"><span>燿華</span> <span class="code">2367</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#E4E4E4;color:#1a1a1a">首月喘息(守住十日)</span></div></div>
     </div>
     <div style="display:flex;align-items:center;gap:8px;">
-      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-36.2%</div>
+      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-44.5%</div>
       <div class="arrow">▶</div>
     </div>
   </summary>
-  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-8,679 元（-36.16%）</b></div><div class="reason">目前價格 334.5｜成本均價 521.72｜股數 46</div><div class="reason">今日量對昨日倍數：0.81倍</div><div class="reason">分時大戶買賣力：淨值57張（129）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：4</div></div>
-</details>
-<div class="section-title">🟨 注意區（2檔）</div>
-<details class="zone-group" style="--c:#FCE699">
-  <summary>
-    <div><span class="g-name">初陽乍現</span><span class="g-meta">2檔｜-50.1% ~ -29.7%</span></div>
-    <div class="arrow">▶</div>
-  </summary>
-  <div class="zone-group-body">
-<details class="card">
-  <summary class="card-head">
-    <div class="left stack">
-      <div class="dot" style="background:#FCE699"></div>
-      <div class="name-block"><div class="name-row"><span>禾伸堂</span> <span class="code">3026</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#FCE699;color:#1a1a1a">初陽乍現(站上十日)(短線拉回)，跌破爆量日低點</span></div></div>
-    </div>
-    <div style="display:flex;align-items:center;gap:8px;">
-      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-50.1%</div>
-      <div class="arrow">▶</div>
-    </div>
-  </summary>
-  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-52,390 元（-50.09%）</b></div><div class="reason">目前價格 419.5｜成本均價 836.78｜股數 125</div><div class="reason">爆量日換手驗證：凶多吉少(跌破115/12/04低點460.0)</div><div class="reason">今日量對昨日倍數：0.21倍</div><div class="reason">分時大戶買賣力：淨值-3張（-3）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：1</div></div>
+  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-31,475 元（-44.46%）</b></div><div class="reason">目前價格 39.5｜成本均價 70.8｜股數 1,000</div><div class="reason">今日量對昨日倍數：0.91倍</div><div class="reason">分時大戶買賣力：淨值135張（134）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：3</div></div>
 </details>
 
 <details class="card">
   <summary class="card-head">
     <div class="left stack">
-      <div class="dot" style="background:#FCE699"></div>
-      <div class="name-block"><div class="name-row"><span>欣興</span> <span class="code">3037</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#FCE699;color:#1a1a1a">初陽乍現(站上十日)(短線拉回)，跌破爆量日低點</span></div></div>
+      <div class="dot" style="background:#C6E8C6"></div>
+      <div class="name-block"><div class="name-row"><span>華星光</span> <span class="code">4979</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#C6E8C6;color:#1a1a1a">初陽乍現(站上十日)，觸及月線並站上</span></div></div>
     </div>
     <div style="display:flex;align-items:center;gap:8px;">
-      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-29.7%</div>
+      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-49.4%</div>
       <div class="arrow">▶</div>
     </div>
   </summary>
-  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-82,968 元（-29.69%）</b></div><div class="reason">目前價格 710.0｜成本均價 1005.32｜股數 278</div><div class="reason">爆量日換手驗證：凶多吉少(跌破115/12/02低點744.0)</div><div class="reason">今日量對昨日倍數：0.33倍</div><div class="reason">分時大戶買賣力：淨值-27張（-25）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：1</div></div>
+  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-61,672 元（-49.37%）</b></div><div class="reason">目前價格 316.0｜成本均價 621.44｜股數 201</div><div class="reason">今日量對昨日倍數：1.07倍</div><div class="reason">分時大戶買賣力：淨值-20張（-17）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：3</div></div>
 </details>
-</div>
-</details></div><div class="acct-y"><div style="border:2.5px solid #E67E22;border-radius:12px;padding:4px 8px 8px;margin:10px 0 14px;background:color-mix(in srgb,#E67E22 10%,transparent);box-shadow:0 0 10px color-mix(in srgb,#E67E22 45%,transparent)"><div class="section-title" style="background:#E67E22;color:#fff;margin-top:6px">⚠️ 減碼區（1檔）</div>
+
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#1E7B34"></div>
+      <div class="name-block"><div class="name-row"><span>泰藝</span> <span class="code">8289</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#1E7B34;color:#ffffff">四海遊龍(跌深急彈，首日)，觸及季線並站上</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-39.9%</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-5,912 元（-39.88%）</b></div><div class="reason">目前價格 44.75｜成本均價 74.12｜股數 200</div><div class="reason">今日量對昨日倍數：2.52倍</div><div class="reason">分時大戶買賣力：淨值106張（116）</div><div class="reason">資金輪動象限：改善區</div><div class="reason">綜合分數：6</div></div>
+</details>
+
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#E4E4E4"></div>
+      <div class="name-block"><div class="name-row"><span>波若威</span> <span class="code">3163</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#E4E4E4;color:#1a1a1a">反彈修正(十日未破)</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-56.5%</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-61,702 元（-56.54%）</b></div><div class="reason">目前價格 397.0｜成本均價 909.45｜股數 120</div><div class="reason">今日量對昨日倍數：3.26倍</div><div class="reason">分時大戶買賣力：淨值47張（49）</div><div class="reason">資金輪動象限：改善區</div><div class="reason">綜合分數：7</div></div>
+</details>
+</div><div class="acct-y"><div class="section-title">🟩 虧損區（越上面越該優先處理）（14檔）</div>
+<details class="zone-group" style="--c:#F8CBCB">
+  <summary>
+    <div><span class="g-name">四面楚歌</span><span class="g-meta">10檔｜-54.4% ~ -1.0%</span></div>
+    <div class="arrow">▶</div>
+  </summary>
+  <div class="zone-group-body">
 <details class="card">
   <summary class="card-head">
     <div class="left stack">
       <div class="dot" style="background:#F8CBCB"></div>
-      <div class="name-block"><div class="name-row"><span>世芯-KY</span> <span class="code">3661</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#F8CBCB;color:#1a1a1a">獲利減碼，跌破爆量日低點</span></div><div class="badge-line"><span class="vol-badge" style="background:#E67E22;color:#fff">獲利減碼（跌破5日、跌破爆量日低點）</span></div></div>
+      <div class="name-block"><div class="name-row"><span>緯穎</span> <span class="code">6669</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#F8CBCB;color:#1a1a1a">四面楚歌</span></div></div>
     </div>
     <div style="display:flex;align-items:center;gap:8px;">
-      <div class="code" style="color:#C0392B;font-weight:bold;white-space:nowrap">+3.5%</div>
+      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-36.9%</div>
       <div class="arrow">▶</div>
     </div>
   </summary>
-  <div class="card-body"><div class="reason">損益：<b style="color:#C0392B">+11,646 元（+3.54%）</b></div><div class="reason">目前價格 4075.0｜成本均價 3918.35｜股數 84</div><div class="reason">爆量日換手驗證：凶多吉少(跌破115/12/04低點4190.0)</div><div class="reason">今日量對昨日倍數：0.66倍</div><div class="reason">分時大戶買賣力：淨值-9張（-8）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：1</div></div>
-</details>
-</div><div style="border:2.5px solid #7D3C98;border-radius:12px;padding:4px 8px 8px;margin:10px 0 14px;background:color-mix(in srgb,#7D3C98 10%,transparent);box-shadow:0 0 10px color-mix(in srgb,#7D3C98 45%,transparent)"><div class="section-title" style="background:#7D3C98;color:#fff;margin-top:6px">⛔ 止損區（2檔）</div>
-<details class="card">
-  <summary class="card-head">
-    <div class="left stack">
-      <div class="dot" style="background:#A32020"></div>
-      <div class="name-block"><div class="name-row"><span>景碩</span> <span class="code">3189</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#A32020;color:#ffffff">四面楚歌(首日)，跌破爆量日低點</span></div><div class="badge-line"><span class="vol-badge" style="background:#7D3C98;color:#fff">止損：跌破10日線</span></div></div>
-    </div>
-    <div style="display:flex;align-items:center;gap:8px;">
-      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-12.0%</div>
-      <div class="arrow">▶</div>
-    </div>
-  </summary>
-  <div class="card-body"><div class="reason">⛔ 昨天在觀察區，支撐 10日線（今天 555.00）已跌破，現價 520.0</div><div class="reason">損益：<b style="color:#1E7B34">-7,080 元（-12.03%）</b></div><div class="reason">目前價格 520.0｜成本均價 588.5｜股數 100</div><div class="reason">爆量日換手驗證：凶多吉少(跌破115/11/18低點530.0)</div><div class="reason">今日量對昨日倍數：0.27倍</div><div class="reason">分時大戶買賣力：淨值-15張（-15）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：1</div></div>
+  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-59,119 元（-36.87%）</b></div><div class="reason">目前價格 1495.0｜成本均價 2357.81｜股數 68</div><div class="reason">今日量對昨日倍數：0.43倍</div><div class="reason">分時大戶買賣力：淨值-37張（-33）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：1</div></div>
 </details>
 
 <details class="card">
   <summary class="card-head">
     <div class="left stack">
-      <div class="dot" style="background:#A32020"></div>
-      <div class="name-block"><div class="name-row"><span>聯發科</span> <span class="code">2454</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#A32020;color:#ffffff">四面楚歌(首日)，跌破月線警訊</span></div><div class="badge-line"><span class="vol-badge" style="background:#7D3C98;color:#fff">止損：跌破月線(20日)</span></div></div>
+      <div class="dot" style="background:#F8CBCB"></div>
+      <div class="name-block"><div class="name-row"><span>友達</span> <span class="code">2409</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#F8CBCB;color:#1a1a1a">四面楚歌(空頭觀察，跌破第二日)</span></div></div>
     </div>
     <div style="display:flex;align-items:center;gap:8px;">
-      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-3.9%</div>
+      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-30.4%</div>
       <div class="arrow">▶</div>
     </div>
   </summary>
-  <div class="card-body"><div class="reason">⛔ 昨天在觀察區，支撐 月線(20日)（今天 3,844.50）已跌破，現價 3760.0</div><div class="reason">損益：<b style="color:#1E7B34">-17,938 元（-3.90%）</b></div><div class="reason">目前價格 3760.0｜成本均價 3895.38｜股數 118</div><div class="reason">今日量對昨日倍數：0.69倍</div><div class="reason">分時大戶買賣力：淨值-43張（-4）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：1</div></div>
-</details>
-</div><div class="section-title">🟩 虧損區（越上面越該優先處理）（12檔）</div>
-<details class="zone-group" style="--c:#A32020">
-  <summary>
-    <div><span class="g-name">四面楚歌</span><span class="g-meta">11檔｜-58.6% ~ -15.9%</span></div>
-    <div class="arrow">▶</div>
-  </summary>
-  <div class="zone-group-body">
-<details class="card">
-  <summary class="card-head">
-    <div class="left stack">
-      <div class="dot" style="background:#A32020"></div>
-      <div class="name-block"><div class="name-row"><span>台燿</span> <span class="code">6274</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#A32020;color:#ffffff">四面楚歌(首日)，跌破月線警訊，跌破爆量日低點</span></div></div>
-    </div>
-    <div style="display:flex;align-items:center;gap:8px;">
-      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-50.7%</div>
-      <div class="arrow">▶</div>
-    </div>
-  </summary>
-  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-154,082 元（-50.67%）</b></div><div class="reason">目前價格 746.0｜成本均價 1505.49｜股數 202</div><div class="reason">爆量日換手驗證：凶多吉少(跌破115/11/30低點763.0)</div><div class="reason">今日量對昨日倍數：0.16倍</div><div class="reason">分時大戶買賣力：淨值-41張（-37）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：1</div></div>
+  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-32,370 元（-30.37%）</b></div><div class="reason">目前價格 24.85｜成本均價 35.53｜股數 3,000</div><div class="reason">今日量對昨日倍數：0.74倍</div><div class="reason">分時大戶買賣力：淨值323張（222）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：2</div></div>
 </details>
 
 <details class="card">
   <summary class="card-head">
     <div class="left stack">
-      <div class="dot" style="background:#A32020"></div>
-      <div class="name-block"><div class="name-row"><span>全新</span> <span class="code">2455</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#A32020;color:#ffffff">四面楚歌(首日)，跌破月線警訊，跌破爆量日低點</span></div></div>
+      <div class="dot" style="background:#F8CBCB"></div>
+      <div class="name-block"><div class="name-row"><span>奇鋐</span> <span class="code">3017</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#F8CBCB;color:#1a1a1a">四面楚歌(空頭觀察，跌破第二日)</span></div></div>
     </div>
     <div style="display:flex;align-items:center;gap:8px;">
-      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-15.9%</div>
+      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-14.6%</div>
       <div class="arrow">▶</div>
     </div>
   </summary>
-  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-62,049 元（-15.91%）</b></div><div class="reason">目前價格 313.5｜成本均價 371.15｜股數 1,051</div><div class="reason">爆量日換手驗證：凶多吉少(跌破115/12/02低點331.5)</div><div class="reason">今日量對昨日倍數：0.39倍</div><div class="reason">分時大戶買賣力：淨值0張（-5）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：2</div></div>
+  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-35,078 元（-14.57%）</b></div><div class="reason">目前價格 2615.0｜成本均價 3047.47｜股數 79</div><div class="reason">今日量對昨日倍數：1.02倍</div><div class="reason">分時大戶買賣力：淨值67張（48）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：3</div></div>
 </details>
 
 <details class="card">
   <summary class="card-head">
     <div class="left stack">
-      <div class="dot" style="background:#A32020"></div>
-      <div class="name-block"><div class="name-row"><span>南電</span> <span class="code">8046</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#A32020;color:#ffffff">四面楚歌(首日)，跌破爆量日低點</span></div></div>
-    </div>
-    <div style="display:flex;align-items:center;gap:8px;">
-      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-44.7%</div>
-      <div class="arrow">▶</div>
-    </div>
-  </summary>
-  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-108,804 元（-44.74%）</b></div><div class="reason">目前價格 675.0｜成本均價 1216.04｜股數 200</div><div class="reason">爆量日換手驗證：凶多吉少(跌破115/11/30低點730.0)</div><div class="reason">今日量對昨日倍數：0.51倍</div><div class="reason">分時大戶買賣力：淨值-123張（-111）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：2</div></div>
-</details>
-
-<details class="card">
-  <summary class="card-head">
-    <div class="left stack">
-      <div class="dot" style="background:#A32020"></div>
-      <div class="name-block"><div class="name-row"><span>台半</span> <span class="code">5425</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#A32020;color:#ffffff">四面楚歌(首日)，跌破爆量日低點</span></div></div>
-    </div>
-    <div style="display:flex;align-items:center;gap:8px;">
-      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-49.2%</div>
-      <div class="arrow">▶</div>
-    </div>
-  </summary>
-  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-63,248 元（-49.16%）</b></div><div class="reason">目前價格 65.7｜成本均價 128.66｜股數 1,000</div><div class="reason">爆量日換手驗證：凶多吉少(跌破115/11/18低點67.2)</div><div class="reason">今日量對昨日倍數：0.74倍</div><div class="reason">分時大戶買賣力：淨值0張（-14）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：2</div></div>
-</details>
-
-<details class="card">
-  <summary class="card-head">
-    <div class="left stack">
-      <div class="dot" style="background:#A32020"></div>
-      <div class="name-block"><div class="name-row"><span>鈦昇</span> <span class="code">8027</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#A32020;color:#ffffff">四面楚歌(首日)，跌破爆量日低點</span></div></div>
-    </div>
-    <div style="display:flex;align-items:center;gap:8px;">
-      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-58.6%</div>
-      <div class="arrow">▶</div>
-    </div>
-  </summary>
-  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-52,124 元（-58.55%）</b></div><div class="reason">目前價格 109.0｜成本均價 261.83｜股數 340</div><div class="reason">爆量日換手驗證：凶多吉少(跌破115/11/18低點112.5)</div><div class="reason">今日量對昨日倍數：0.91倍</div><div class="reason">分時大戶買賣力：淨值-40張（-44）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：2</div></div>
-</details>
-
-<details class="card">
-  <summary class="card-head">
-    <div class="left stack">
-      <div class="dot" style="background:#A32020"></div>
-      <div class="name-block"><div class="name-row"><span>台達電</span> <span class="code">2308</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#A32020;color:#ffffff">四面楚歌(首日)，跌破月線警訊</span></div></div>
-    </div>
-    <div style="display:flex;align-items:center;gap:8px;">
-      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-35.8%</div>
-      <div class="arrow">▶</div>
-    </div>
-  </summary>
-  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-113,827 元（-35.78%）</b></div><div class="reason">目前價格 1080.0｜成本均價 1674.32｜股數 190</div><div class="reason">今日量對昨日倍數：0.59倍</div><div class="reason">分時大戶買賣力：淨值-95張（-43）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：1</div></div>
-</details>
-
-<details class="card">
-  <summary class="card-head">
-    <div class="left stack">
-      <div class="dot" style="background:#A32020"></div>
-      <div class="name-block"><div class="name-row"><span>奇鋐</span> <span class="code">3017</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#A32020;color:#ffffff">四面楚歌(首日)，跌破月線警訊</span></div></div>
-    </div>
-    <div style="display:flex;align-items:center;gap:8px;">
-      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-16.0%</div>
-      <div class="arrow">▶</div>
-    </div>
-  </summary>
-  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-38,618 元（-16.04%）</b></div><div class="reason">目前價格 2570.0｜成本均價 3047.47｜股數 79</div><div class="reason">今日量對昨日倍數：0.96倍</div><div class="reason">分時大戶買賣力：淨值-18張（-9）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：1</div></div>
-</details>
-
-<details class="card">
-  <summary class="card-head">
-    <div class="left stack">
-      <div class="dot" style="background:#A32020"></div>
-      <div class="name-block"><div class="name-row"><span>群益臺灣加權正2</span> <span class="code">00685L</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#A32020;color:#ffffff">四面楚歌(首日)，跌破月線警訊</span></div></div>
+      <div class="dot" style="background:#F8CBCB"></div>
+      <div class="name-block"><div class="name-row"><span>群益臺灣加權正2</span> <span class="code">00685L</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#F8CBCB;color:#1a1a1a">四面楚歌(空頭觀察，跌破第二日)</span></div></div>
     </div>
     <div style="display:flex;align-items:center;gap:8px;">
       <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-20.2%</div>
       <div class="arrow">▶</div>
     </div>
   </summary>
-  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-50,732 元（-20.21%）</b></div><div class="reason">目前價格 8.03｜成本均價 10.04｜股數 25,000</div><div class="reason">今日量對昨日倍數：1.3倍</div><div class="reason">分時大戶買賣力：淨值-4322張（-5919）</div><div class="reason">資金輪動象限：弱化區</div><div class="reason">綜合分數：2</div></div>
-</details>
-
-<details class="card">
-  <summary class="card-head">
-    <div class="left stack">
-      <div class="dot" style="background:#A32020"></div>
-      <div class="name-block"><div class="name-row"><span>京元電子</span> <span class="code">2449</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#A32020;color:#ffffff">四面楚歌(首日)，跌破月線警訊</span></div></div>
-    </div>
-    <div style="display:flex;align-items:center;gap:8px;">
-      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-42.2%</div>
-      <div class="arrow">▶</div>
-    </div>
-  </summary>
-  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-138,168 元（-42.20%）</b></div><div class="reason">目前價格 181.0｜成本均價 311.79｜股數 1,050</div><div class="reason">今日量對昨日倍數：0.32倍</div><div class="reason">分時大戶買賣力：淨值-33張（-43）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：2</div></div>
-</details>
-
-<details class="card">
-  <summary class="card-head">
-    <div class="left stack">
-      <div class="dot" style="background:#A32020"></div>
-      <div class="name-block"><div class="name-row"><span>友達</span> <span class="code">2409</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#A32020;color:#ffffff">四面楚歌(首日)</span></div></div>
-    </div>
-    <div style="display:flex;align-items:center;gap:8px;">
-      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-31.3%</div>
-      <div class="arrow">▶</div>
-    </div>
-  </summary>
-  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-33,415 元（-31.35%）</b></div><div class="reason">目前價格 24.5｜成本均價 35.53｜股數 3,000</div><div class="reason">今日量對昨日倍數：0.9倍</div><div class="reason">分時大戶買賣力：淨值537張（42）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：4</div></div>
+  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-50,732 元（-20.21%）</b></div><div class="reason">目前價格 8.03｜成本均價 10.04｜股數 25,000</div><div class="reason">今日量對昨日倍數：0.55倍</div><div class="reason">分時大戶買賣力：淨值10190張（8971）</div><div class="reason">資金輪動象限：弱化區</div><div class="reason">綜合分數：4</div></div>
 </details>
 
 <details class="card">
   <summary class="card-head">
     <div class="left stack">
       <div class="dot" style="background:#F8CBCB"></div>
-      <div class="name-block"><div class="name-row"><span>緯穎</span> <span class="code">6669</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#F8CBCB;color:#1a1a1a">四面楚歌(空頭觀察，跌破第二日)，跌破爆量日低點</span></div></div>
+      <div class="name-block"><div class="name-row"><span>聯發科</span> <span class="code">2454</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#F8CBCB;color:#1a1a1a">四面楚歌(空頭觀察，跌破第二日)</span></div></div>
     </div>
     <div style="display:flex;align-items:center;gap:8px;">
-      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-39.6%</div>
+      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-1.0%</div>
       <div class="arrow">▶</div>
     </div>
   </summary>
-  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-63,520 元（-39.62%）</b></div><div class="reason">目前價格 1430.0｜成本均價 2357.81｜股數 68</div><div class="reason">爆量日換手驗證：凶多吉少(跌破115/11/27低點1535.0)</div><div class="reason">今日量對昨日倍數：1.38倍</div><div class="reason">分時大戶買賣力：淨值-49張（20）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：5</div></div>
+  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-4,242 元（-1.03%）</b></div><div class="reason">目前價格 3785.0｜成本均價 3807.54｜股數 108</div><div class="reason">今日量對昨日倍數：0.7倍</div><div class="reason">分時大戶買賣力：淨值82張（84）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：4</div></div>
+</details>
+
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#F8CBCB"></div>
+      <div class="name-block"><div class="name-row"><span>南電</span> <span class="code">8046</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#F8CBCB;color:#1a1a1a">四面楚歌(空頭觀察，跌破第二日)</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-45.7%</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-111,192 元（-45.72%）</b></div><div class="reason">目前價格 663.0｜成本均價 1216.04｜股數 200</div><div class="reason">今日量對昨日倍數：1.38倍</div><div class="reason">分時大戶買賣力：淨值45張（49）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：5</div></div>
+</details>
+
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#F8CBCB"></div>
+      <div class="name-block"><div class="name-row"><span>台半</span> <span class="code">5425</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#F8CBCB;color:#1a1a1a">四面楚歌(空頭觀察，跌破第二日)</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-48.0%</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-61,754 元（-48.00%）</b></div><div class="reason">目前價格 67.2｜成本均價 128.66｜股數 1,000</div><div class="reason">今日量對昨日倍數：0.83倍</div><div class="reason">分時大戶買賣力：淨值0張（14）</div><div class="reason">資金輪動象限：改善區</div><div class="reason">綜合分數：5</div></div>
+</details>
+
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#F8CBCB"></div>
+      <div class="name-block"><div class="name-row"><span>台燿</span> <span class="code">6274</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#F8CBCB;color:#1a1a1a">四面楚歌(空頭觀察，跌破第二日)</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-54.4%</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-165,344 元（-54.37%）</b></div><div class="reason">目前價格 690.0｜成本均價 1505.49｜股數 202</div><div class="reason">今日量對昨日倍數：3.49倍</div><div class="reason">分時大戶買賣力：淨值28張（31）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：5</div></div>
+</details>
+
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#F8CBCB"></div>
+      <div class="name-block"><div class="name-row"><span>台達電</span> <span class="code">2308</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#F8CBCB;color:#1a1a1a">四面楚歌(空頭觀察，跌破第二日)</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-36.1%</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-114,773 元（-36.08%）</b></div><div class="reason">目前價格 1075.0｜成本均價 1674.32｜股數 190</div><div class="reason">今日量對昨日倍數：0.83倍</div><div class="reason">分時大戶買賣力：淨值123張（69）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：6</div></div>
+</details>
+
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#F8CBCB"></div>
+      <div class="name-block"><div class="name-row"><span>京元電子</span> <span class="code">2449</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#F8CBCB;color:#1a1a1a">四面楚歌(空頭觀察，跌破第二日)</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-43.3%</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-141,827 元（-43.32%）</b></div><div class="reason">目前價格 177.5｜成本均價 311.79｜股數 1,050</div><div class="reason">今日量對昨日倍數：1.76倍</div><div class="reason">分時大戶買賣力：淨值257張（208）</div><div class="reason">資金輪動象限：改善區</div><div class="reason">綜合分數：7</div></div>
 </details>
 </div>
 </details>
@@ -951,14 +857,133 @@
   <summary class="card-head">
     <div class="left stack">
       <div class="dot" style="background:#F8CBCB"></div>
-      <div class="name-block"><div class="name-row"><span>燿華</span> <span class="code">2367</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#F8CBCB;color:#1a1a1a">高檔暴跌(5日10日月線全破)，跌破季線警訊</span></div></div>
+      <div class="name-block"><div class="name-row"><span>世芯-KY</span> <span class="code">3661</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#F8CBCB;color:#1a1a1a">短線轉弱(守住十日)（貼近5日線0.32%，僅供參考）</span></div></div>
     </div>
     <div style="display:flex;align-items:center;gap:8px;">
-      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-37.2%</div>
+      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-2.5%</div>
       <div class="arrow">▶</div>
     </div>
   </summary>
-  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-23,781 元（-37.25%）</b></div><div class="reason">目前價格 40.25｜成本均價 63.85｜股數 1,000</div><div class="reason">今日量對昨日倍數：0.55倍</div><div class="reason">分時大戶買賣力：淨值76張（39）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：4</div></div>
+  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-6,836 元（-2.54%）</b></div><div class="reason">目前價格 4120.0｜成本均價 4208.59｜股數 64</div><div class="reason">今日量對昨日倍數：0.72倍</div><div class="reason">分時大戶買賣力：淨值1張（-2）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：2</div></div>
+</details>
+
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#E4E4E4"></div>
+      <div class="name-block"><div class="name-row"><span>燿華</span> <span class="code">2367</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#E4E4E4;color:#1a1a1a">首月喘息(守住十日)</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-38.3%</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-24,478 元（-38.34%）</b></div><div class="reason">目前價格 39.55｜成本均價 63.85｜股數 1,000</div><div class="reason">今日量對昨日倍數：0.91倍</div><div class="reason">分時大戶買賣力：淨值135張（134）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：3</div></div>
+</details>
+
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#E4E4E4"></div>
+      <div class="name-block"><div class="name-row"><span>鈦昇</span> <span class="code">8027</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#E4E4E4;color:#1a1a1a">反彈修正(十日未破)</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-55.5%</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-49,416 元（-55.51%）</b></div><div class="reason">目前價格 117.0｜成本均價 261.83｜股數 340</div><div class="reason">今日量對昨日倍數：1.06倍</div><div class="reason">分時大戶買賣力：淨值0張（-1）</div><div class="reason">資金輪動象限：改善區</div><div class="reason">綜合分數：3</div></div>
+</details>
+
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#C6E8C6"></div>
+      <div class="name-block"><div class="name-row"><span>全新</span> <span class="code">2455</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#C6E8C6;color:#1a1a1a">跌深急彈(站穩十日)，觸及月線並站上</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-11.3%</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-44,261 元（-11.35%）</b></div><div class="reason">目前價格 330.5｜成本均價 371.15｜股數 1,051</div><div class="reason">今日量對昨日倍數：2.85倍</div><div class="reason">分時大戶買賣力：淨值13張（17）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：6</div></div>
+</details>
+</div><div class="acct-e"><div style="border:2.5px solid #C0392B;border-radius:12px;padding:4px 8px 8px;margin:10px 0 14px;background:color-mix(in srgb,#C0392B 10%,transparent);box-shadow:0 0 10px color-mix(in srgb,#C0392B 45%,transparent)"><div class="section-title" style="background:#C0392B;color:#fff;margin-top:6px">🚨 出清區（1檔）</div>
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#F8CBCB"></div>
+      <div class="name-block"><div class="name-row"><span>國巨*</span> <span class="code">2327</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#F8CBCB;color:#1a1a1a">四面楚歌(空頭觀察，跌破第二日)</span></div><div class="badge-line"><span class="vol-badge" style="background:#C0392B;color:#fff">全數出清（跌破5日＋10日）</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code" style="color:#C0392B;font-weight:bold;white-space:nowrap">+4.5%</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body"><div class="reason">損益：<b style="color:#C0392B">+2,470 元（+4.51%）</b></div><div class="reason">目前價格 359.0｜成本均價 341.98｜股數 160</div><div class="reason">今日量對昨日倍數：0.97倍</div><div class="reason">分時大戶買賣力：淨值-22張（-27）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：1</div></div>
+</details>
+</div><div class="section-title">🟩 虧損區（越上面越該優先處理）（4檔）</div>
+<details class="zone-group" style="--c:#F8CBCB">
+  <summary>
+    <div><span class="g-name">四面楚歌</span><span class="g-meta">3檔｜-8.2% ~ -2.9%</span></div>
+    <div class="arrow">▶</div>
+  </summary>
+  <div class="zone-group-body">
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#F8CBCB"></div>
+      <div class="name-block"><div class="name-row"><span>群創</span> <span class="code">3481</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#F8CBCB;color:#1a1a1a">四面楚歌(空頭觀察，跌破第二日)（貼近10日線0.15%，僅供參考）</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-2.9%</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-5,002 元（-2.85%）</b></div><div class="reason">目前價格 34.2｜成本均價 35.05｜股數 5,000</div><div class="reason">今日量對昨日倍數：0.98倍</div><div class="reason">分時大戶買賣力：淨值-509張（-345）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：1</div></div>
+</details>
+
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#F8CBCB"></div>
+      <div class="name-block"><div class="name-row"><span>群益臺灣加權正2</span> <span class="code">00685L</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#F8CBCB;color:#1a1a1a">四面楚歌(空頭觀察，跌破第二日)</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-8.2%</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-2,846 元（-8.17%）</b></div><div class="reason">目前價格 8.02｜成本均價 8.71｜股數 4,000</div><div class="reason">今日量對昨日倍數：0.55倍</div><div class="reason">分時大戶買賣力：淨值10190張（8971）</div><div class="reason">資金輪動象限：弱化區</div><div class="reason">綜合分數：4</div></div>
+</details>
+
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#F8CBCB"></div>
+      <div class="name-block"><div class="name-row"><span>景碩</span> <span class="code">3189</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#F8CBCB;color:#1a1a1a">四面楚歌(空頭觀察，跌破第二日)</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-7.6%</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-409 元（-7.59%）</b></div><div class="reason">目前價格 500.0｜成本均價 538.7｜股數 10</div><div class="reason">今日量對昨日倍數：2.72倍</div><div class="reason">分時大戶買賣力：淨值63張（55）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：7</div></div>
+</details>
+</div>
+</details>
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#C6E8C6"></div>
+      <div class="name-block"><div class="name-row"><span>華星光</span> <span class="code">4979</span></div><div class="badge-line ma-line"><span class="vol-badge" style="background:#C6E8C6;color:#1a1a1a">初陽乍現(站上十日)，觸及月線並站上</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code" style="color:#1E7B34;font-weight:bold;white-space:nowrap">-5.1%</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body"><div class="reason">損益：<b style="color:#1E7B34">-2,040 元（-5.09%）</b></div><div class="reason">目前價格 316.0｜成本均價 331.47｜股數 121</div><div class="reason">今日量對昨日倍數：1.07倍</div><div class="reason">分時大戶買賣力：淨值-20張（-17）</div><div class="reason">資金輪動象限：落後區</div><div class="reason">綜合分數：3</div></div>
 </details>
 </div>
 
@@ -982,23 +1007,106 @@
   });
 })();
 </script>
-<div class="empty" style="padding:10px 0 4px;text-align:left">只列<span class="acct-s">永豐</span><span class="acct-y">元大</span>庫存個股＋正2 ETF（不含台積電、其他ETF、2股以下零碎股）</div>
-<div class="acct-s"><div class="empty" style="padding:2px 0 4px;text-align:left">股數/成本/損益：永豐即時庫存（13:16查詢，含今天盤中買賣，損益含手續費與證交稅）</div></div><div class="acct-y"><div class="empty" style="padding:2px 0 4px;text-align:left">股數/成本/損益：元大即時庫存（13:17查詢，含今天盤中買賣，損益含手續費與證交稅，跟元大App一致）</div></div>
+<div class="empty" style="padding:10px 0 4px;text-align:left">只列<span class="acct-s">永豐</span><span class="acct-y">元大</span><span class="acct-e">玉山</span>庫存個股＋正2 ETF（不含台積電、其他ETF、2股以下零碎股）</div>
+<div class="acct-s"><div class="empty" style="padding:2px 0 4px;text-align:left">股數/成本/損益：永豐即時庫存（13:16查詢，含今天盤中買賣，損益含手續費與證交稅）</div></div><div class="acct-y"><div class="empty" style="padding:2px 0 4px;text-align:left">股數/成本/損益：元大即時庫存（13:17查詢，含今天盤中買賣，損益含手續費與證交稅，跟元大App一致）</div></div><div class="acct-e"><div class="empty" style="padding:2px 0 4px;text-align:left">股數/成本/損益：玉山即時庫存（13:18查詢，含今天盤中買賣，損益含手續費與證交稅，跟玉山App一致）</div></div>
 </div>
 <div class="tab-panel" id="panel-table">
-<div class="empty">目前沒有資料</div>
+
+<div class="table-scroll">
+  <table class="excel-table">
+    <thead><tr><th>股票代碼</th><th>股票名稱</th><th>目前價格</th><th>分時大戶買賣力</th><th>分時大戶買賣力PR90</th><th>連續小時大戶進場</th><th>個股融資維持率(估算)</th><th>近期融資走勢(8日)</th><th>下探反彈型態</th><th>今日量對昨日倍數</th><th>跌深程度(乖離率+前波跌幅)</th><th>是否站上均線</th><th>半年線(120MA)測試訊號</th><th>外資連續買賣超</th><th>投信買賣超</th><th>爆量日換手驗證</th><th>大戶差比</th><th>大戶買賣比</th><th>資金輪動象限</th><th>控盤者買張佔比</th><th>綜合分數</th></tr></thead>
+    <tbody><tr><td>8289</td><td style="color:#A32020;font-weight:bold">泰藝</td><td>44.75</td><td style="background:#C6E8C6;color:#1a1a1a;font-weight:bold">淨值106張（116）</td><td style="background:#C6E8C6;color:#1a1a1a">淨值116張</td><td style="background:#C6E8C6;color:#1a1a1a;font-weight:bold">2</td><td style="background:#E4E4E4;color:#1a1a1a">146.67%</td><td style="background:#E4E4E4;color:#1a1a1a">小幅上升</td><td style="background:#E4E4E4;color:#1a1a1a">曾跌破均線，下引線比例29.3%</td><td style="background:#FCE699;color:#1a1a1a">2.52倍</td><td style="background:#E4E4E4;color:#1a1a1a">季線乖離0.88% ｜ 跌幅40.89%(前波高75.7, 115/05/28)</td><td style="background:#1E7B34;color:#FFFFFF">四海遊龍(跌深急彈，首日)，觸及季線並站上</td><td style="background:#E4E4E4;color:#1a1a1a">季線之上不看半年線</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#C6E8C6;color:#1a1a1a">強勢（49.0%）</td><td style="background:#E4E4E4;color:#1a1a1a">低（39.0%）</td><td style="background:#BBD6F0;color:#000000;font-weight:bold">改善區</td><td style="background:#E4E4E4;color:#1a1a1a">8.1%</td><td style="background:#C6E8C6;color:#1a1a1a;font-weight:bold">6</td></tr><tr><td>3105</td><td style="color:#A32020;font-weight:bold">穩懋</td><td>578</td><td style="background:#C6E8C6;color:#1a1a1a;font-weight:bold">淨值7張（26）</td><td style="background:#C6E8C6;color:#1a1a1a">淨值26張</td><td style="background:#1E7B34;color:#FFFFFF;font-weight:bold">5</td><td style="background:#E4E4E4;color:#1a1a1a">189.45%</td><td style="background:#E4E4E4;color:#1a1a1a">平穩</td><td style="background:#E4E4E4;color:#1a1a1a">未跌破均線，下引線比例26.9%</td><td style="background:#E4E4E4;color:#1a1a1a">1.4倍</td><td style="background:#E4E4E4;color:#1a1a1a">季線乖離14.04% ｜ 跌幅6.32%(前波高617.0, 115/04/21)</td><td style="background:#1E7B34;color:#FFFFFF">四海遊龍(首日)</td><td style="background:#E4E4E4;color:#1a1a1a">季線之上不看半年線</td><td style="background:#F8CBCB;color:#1a1a1a">連三賣</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#C6E8C6;color:#1a1a1a">強勢（44.5%）</td><td style="background:#FCE699;color:#1a1a1a">中（61.6%）</td><td style="background:#BBD6F0;color:#000000;font-weight:bold">改善區</td><td style="background:#E4E4E4;color:#1a1a1a">53.0%</td><td style="font-weight:bold">5</td></tr><tr><td>2303</td><td>聯電</td><td>88.9</td><td style="background:#C6E8C6;color:#1a1a1a;font-weight:bold">淨值572張（610）</td><td style="background:#C6E8C6;color:#1a1a1a">淨值610張</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a">142.34%</td><td style="background:#E4E4E4;color:#1a1a1a">平穩</td><td style="background:#E4E4E4;color:#1a1a1a">曾跌破均線，下引線比例10.8%</td><td style="background:#E4E4E4;color:#1a1a1a">0.81倍</td><td style="background:#C6E8C6;color:#1a1a1a">季線乖離-26.39% ｜ 跌幅50.2%(前波高178.5, 115/06/25)</td><td style="background:#F8CBCB;color:#1a1a1a">四面楚歌(空頭觀察，跌破第二日)</td><td style="background:#F8CBCB;color:#1a1a1a">跌破半年線(半年線129.14)</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#F8CBCB;color:#1a1a1a">連三賣</td><td style="background:#1E7B34;color:#FFFFFF">換手成功(突破115/11/23高點88.3)</td><td style="background:#E4E4E4;color:#1a1a1a">中性（4.6%）</td><td style="background:#FCE699;color:#1a1a1a">中（62.7%）</td><td style="background:#E4E4E4;color:#000000;font-weight:bold">落後區</td><td style="background:#E4E4E4;color:#1a1a1a">30.4%</td><td style="font-weight:bold">4</td></tr><tr><td>3673</td><td>TPK-KY</td><td>51</td><td style="background:#F8CBCB;color:#1a1a1a">淨值0張（-7）</td><td style="background:#F8CBCB;color:#1a1a1a">淨值-7張</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a">131.68%</td><td style="background:#E4E4E4;color:#1a1a1a">平穩</td><td style="background:#E4E4E4;color:#1a1a1a">曾跌破均線，下引線比例11.1%</td><td style="background:#E4E4E4;color:#1a1a1a">0.98倍</td><td style="background:#E4E4E4;color:#1a1a1a">季線乖離-19.79% ｜ 跌幅45.74%(前波高94.0, 115/06/03)</td><td style="background:#F8CBCB;color:#1a1a1a">四面楚歌(空頭觀察，跌破第二日)</td><td style="background:#F8CBCB;color:#1a1a1a">跌破半年線(半年線66.24)</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#1E7B34;color:#FFFFFF">換手成功(突破115/11/20高點48.95)</td><td style="background:#E4E4E4;color:#1a1a1a">中性（14.3%）</td><td style="background:#E4E4E4;color:#1a1a1a">低（33.9%）</td><td style="background:#E4E4E4;color:#000000;font-weight:bold">落後區</td><td style="background:#E4E4E4;color:#1a1a1a">1.2%</td><td style="background:#F8CBCB;color:#1a1a1a;font-weight:bold">1</td></tr><tr><td>3163</td><td>波若威</td><td>397</td><td style="background:#C6E8C6;color:#1a1a1a;font-weight:bold">淨值47張（49）</td><td style="background:#C6E8C6;color:#1a1a1a">淨值49張</td><td style="background:#1E7B34;color:#FFFFFF;font-weight:bold">5</td><td style="background:#C6E8C6;color:#1a1a1a">127.03%</td><td style="background:#E4E4E4;color:#1a1a1a">小幅上升</td><td style="background:#E4E4E4;color:#1a1a1a">曾跌破均線，下引線比例13.1%</td><td style="background:#FCE699;color:#1a1a1a">3.26倍</td><td style="background:#C6E8C6;color:#1a1a1a">季線乖離-26.26% ｜ 跌幅69.34%(前波高1295.0, 115/04/20)</td><td style="background:#E4E4E4;color:#1a1a1a">反彈修正(十日未破)</td><td style="background:#F8CBCB;color:#1a1a1a">跌破半年線(半年線636.87)</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#C6E8C6;color:#1a1a1a">強勢（24.5%）</td><td style="background:#E4E4E4;color:#1a1a1a">低（33.7%）</td><td style="background:#BBD6F0;color:#000000;font-weight:bold">改善區</td><td style="background:#E4E4E4;color:#1a1a1a">24.8%</td><td style="background:#C6E8C6;color:#1a1a1a;font-weight:bold">7</td></tr></tbody>
+  </table>
+</div>
+
 </div>
 <div class="tab-panel" id="panel-filters">
 <!-- 2026/11/13 RAY要求：型態膠囊預設隱藏，按右上角懸浮按鈕才顯示(純CSS checkbox，不靠JS) -->
 <input type="checkbox" id="ma-toggle" class="ma-toggle-input">
 <label for="ma-toggle" class="ma-fab"><span class="off">顯示型態</span><span class="on">隱藏型態</span></label>
 <div class="filters-body">
-<div class="acct-bar"><label for="acct-s" class="acct-btn">永豐</label><label for="acct-y" class="acct-btn">元大</label></div><div class="acct-s"><div class="section-title">1 均線首日</div><div class="empty">今天沒有均線首日的股票</div><div class="section-title">2 換手驗證突破（站上爆量日高點）</div><div class="empty">今天沒有換手驗證突破的股票</div><div class="section-title">3 大戶買賣力前5名（數值由高至低，範圍：大戶買賣選股＋鎖股觀察）</div>
+<div class="acct-bar"><label for="acct-s" class="acct-btn">永豐</label><label for="acct-y" class="acct-btn">元大</label><label for="acct-e" class="acct-btn">玉山</label></div><div class="acct-s"><div class="section-title">1 均線首日</div>
 <details class="card">
   <summary class="card-head">
     <div class="left stack">
       <div class="dot" style="background:#1E7B34"></div>
-      <div class="name-block"><div class="name-row"><span>華邦電</span> <span class="code">2344</span></div><div class="badge-line ma-line"><span class="ma-tag" style="--c:#9A9A9A"><i></i>初陽乍現(站上十日)(短線拉回)（貼近月線0.23%，僅供參考）</span></div></div>
+      <div class="name-block"><div class="name-row"><span style="color:#A32020;font-weight:bold">泰藝</span> <span class="code">8289</span></div><div class="badge-line ma-line"><span class="ma-tag" style="--c:#2FBF4F"><i></i>四海遊龍(跌深急彈，首日)，觸及季線並站上</span></div><div class="badge-line"><span class="vol-badge" style="background:#FCE699;color:#1a1a1a">2.52倍</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code">分數6</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body">
+    
+    <div class="badges"><span class="badge">均線首日</span></div>
+    <div class="reason">均線型態：四海遊龍(跌深急彈，首日)，觸及季線並站上</div><div class="reason">分時大戶買賣力：淨值106張（116）</div><div class="reason">大戶差比：強勢（49.0%）</div><div class="reason">大戶買賣比：低（39.0%）</div><div class="reason">資金輪動象限：改善區</div>
+    <div class="note"><div class="note-label">深度AI評比</div>泰藝今天開41.5一路拉上44.75鎖漲停，量放大到昨天2.52倍，一口氣站上季線，均線型態變成四海遊龍首日，大戶淨買106張、象限進到改善區。基本面撐得住：10月營收年增約四成、創五年同期新高，Q3 EPS季增八成，加上訂單能見度看到明年Q2，這波屬於有題材的跌深急彈，不是單純搶短。</div>
+  </div>
+</details>
+
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#1E7B34"></div>
+      <div class="name-block"><div class="name-row"><span style="color:#A32020;font-weight:bold">穩懋</span> <span class="code">3105</span></div><div class="badge-line ma-line"><span class="ma-tag" style="--c:#2FBF4F"><i></i>四海遊龍(首日)</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code">分數5</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body">
+    
+    <div class="badges"><span class="badge">均線首日</span></div>
+    <div class="reason">均線型態：四海遊龍(首日)</div><div class="reason">分時大戶買賣力：淨值7張（26）</div><div class="reason">大戶差比：強勢（44.5%）</div><div class="reason">大戶買賣比：中（61.6%）</div><div class="reason">資金輪動象限：改善區</div>
+    <div class="note"><div class="note-label">深度AI評比</div>穩懋今天從540拉到578鎖漲停，均線剛轉成四海遊龍首日，連續5小時大戶進場、大戶差比強勢44.5%，象限是改善區。光通訊規格升級是它今年幾波大漲的主軸，不過外資已連三賣、分時淨值才7張，籌碼還不算很厚，漲停後要看明天能不能守住、別追太急。</div>
+  </div>
+</details>
+<div class="section-title">2 換手驗證突破（站上爆量日高點）</div>
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#1E7B34"></div>
+      <div class="name-block"><div class="name-row"><span>聯電</span> <span class="code">2303</span></div><div class="badge-line ma-line"><span class="ma-tag" style="--c:#E55353"><i></i>四面楚歌(空頭觀察，跌破第二日)</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code">分數4</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body">
+    
+    <div class="badges"><span class="badge">換手驗證突破</span><span class="badge">大戶買賣力前5名</span></div>
+    <div class="reason">均線型態：四面楚歌(空頭觀察，跌破第二日)</div><div class="reason">換手驗證：換手成功(突破115/11/23高點88.3)</div><div class="reason">分時大戶買賣力：淨值572張（610）</div><div class="reason">大戶差比：中性（4.6%）</div><div class="reason">大戶買賣比：中（62.7%）</div><div class="reason">資金輪動象限：落後區</div>
+    <div class="note"><div class="note-label">AI短評</div>聯電換手成功、站上11/23高點88.3，分時大戶淨買572張是今天大戶買賣力前幾名。但均線還是四面楚歌跌破第二日、投信連三賣、量也只有昨天0.81倍，比較像空頭裡的反彈，先當觀察就好。</div>
+  </div>
+</details>
+
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#1E7B34"></div>
+      <div class="name-block"><div class="name-row"><span>TPK-KY</span> <span class="code">3673</span></div><div class="badge-line ma-line"><span class="ma-tag" style="--c:#E55353"><i></i>四面楚歌(空頭觀察，跌破第二日)</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code">分數1</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body">
+    
+    <div class="badges"><span class="badge">換手驗證突破</span></div>
+    <div class="reason">均線型態：四面楚歌(空頭觀察，跌破第二日)</div><div class="reason">換手驗證：換手成功(突破115/11/20高點48.95)</div><div class="reason">分時大戶買賣力：淨值0張（-7）</div><div class="reason">大戶差比：中性（14.3%）</div><div class="reason">大戶買賣比：低（33.9%）</div><div class="reason">資金輪動象限：落後區</div>
+    <div class="note"><div class="note-label">AI短評</div>TPK-KY換手成功突破11/20高點48.95，但大戶淨值0張、綜合分數只有1分，均線仍是四面楚歌，突破缺乏大戶跟進，訊號偏弱。</div>
+  </div>
+</details>
+<div class="section-title">3 大戶買賣力前5名（數值由高至低，範圍：大戶買賣選股＋鎖股觀察）</div>
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#1E7B34"></div>
+      <div class="name-block"><div class="name-row"><span>群益臺灣加權正2</span> <span class="code">00685L</span></div><div class="badge-line ma-line"><span class="ma-tag" style="--c:#E55353"><i></i>四面楚歌(空頭觀察，跌破第二日)</span></div></div>
     </div>
     <div style="display:flex;align-items:center;gap:8px;">
       <div class="code">分數4</div>
@@ -1008,8 +1116,8 @@
   <div class="card-body">
     
     <div class="badges"><span class="badge">大戶買賣力前5名</span></div>
-    <div class="reason">均線型態：初陽乍現(站上十日)(短線拉回)（貼近月線0.23%，僅供參考）</div><div class="reason">分時大戶買賣力：淨值994張（1012）</div><div class="reason">大戶差比：中性（-5.1%）</div><div class="reason">大戶買賣比：中（67.9%）</div><div class="reason">資金輪動象限：落後區</div>
-    <div class="note"><div class="note-label">AI短評</div>華邦電今天大戶淨買994張，是候選池裡買得最多的，買賣比67.9%也接近強勢門檻。不過股價離前波高點已經腰斬、還在半年線底下，型態是剛站上十日線又短線拉回，融資維持率135%偏低，比較像跌深後大戶試探性承接，要等站穩月線再說。</div>
+    <div class="reason">均線型態：四面楚歌(空頭觀察，跌破第二日)</div><div class="reason">分時大戶買賣力：淨值10190張（8971）</div><div class="reason">大戶差比：中性（1.6%）</div><div class="reason">大戶買賣比：高（77.3%）</div><div class="reason">資金輪動象限：弱化區</div>
+    <div class="note"><div class="note-label">AI短評</div>群益加權正2分時大戶淨買破萬張、大戶買賣比高77.3%，是大戶買賣力前5名。但均線四面楚歌、量縮到0.55倍、象限弱化區，偏向逢低承接的被動買盤，大盤沒止穩前先別加碼。</div>
   </div>
 </details>
 
@@ -1017,7 +1125,7 @@
   <summary class="card-head">
     <div class="left stack">
       <div class="dot" style="background:#1E7B34"></div>
-      <div class="name-block"><div class="name-row"><span>聯茂</span> <span class="code">6213</span></div><div class="badge-line ma-line"><span class="ma-tag" style="--c:#9A9A9A"><i></i>初陽乍現(站上十日)(短線拉回)</span></div><div class="badge-line"><span class="vol-badge" style="background:#C6E8C6;color:#1a1a1a">投信連四買</span></div></div>
+      <div class="name-block"><div class="name-row"><span>元大台灣50正2</span> <span class="code">00631L</span></div><div class="badge-line ma-line"><span class="ma-tag" style="--c:#E55353"><i></i>四面楚歌(空頭觀察，跌破第二日)</span></div></div>
     </div>
     <div style="display:flex;align-items:center;gap:8px;">
       <div class="code">分數4</div>
@@ -1027,8 +1135,8 @@
   <div class="card-body">
     
     <div class="badges"><span class="badge">大戶買賣力前5名</span></div>
-    <div class="reason">均線型態：初陽乍現(站上十日)(短線拉回)</div><div class="reason">分時大戶買賣力：淨值260張（322）</div><div class="reason">大戶差比：弱勢（-31.0%）</div><div class="reason">大戶買賣比：中（57.3%）</div><div class="reason">資金輪動象限：落後區</div>
-    <div class="note"><div class="note-label">AI短評</div>聯茂大戶淨買260張、連續2小時大戶進場，投信也連四買，籌碼面算是有人在接。但大戶差比-31%偏弱、融資8日大量上升，型態是初陽乍現後短線拉回，股價還守在半年線之上，算是體質相對好的一檔，可以留意能不能重新站回十日線。</div>
+    <div class="reason">均線型態：四面楚歌(空頭觀察，跌破第二日)</div><div class="reason">分時大戶買賣力：淨值2460張（1925）</div><div class="reason">大戶差比：中性（-5.9%）</div><div class="reason">大戶買賣比：中（68.2%）</div><div class="reason">資金輪動象限：落後區</div>
+    <div class="note"><div class="note-label">AI短評</div>元大台灣50正2大戶淨買2460張，進大戶買賣力前5名，但量縮到0.49倍、均線四面楚歌跌破第二日，跟大盤走勢綁在一起，先等大盤止穩。</div>
   </div>
 </details>
 
@@ -1036,7 +1144,383 @@
   <summary class="card-head">
     <div class="left stack">
       <div class="dot" style="background:#1E7B34"></div>
-      <div class="name-block"><div class="name-row"><span>力成</span> <span class="code">6239</span></div><div class="badge-line ma-line"><span class="ma-tag" style="--c:#E02828"><i></i>四面楚歌(首日)，跌破月線警訊</span></div></div>
+      <div class="name-block"><div class="name-row"><span>華邦電</span> <span class="code">2344</span></div><div class="badge-line ma-line"><span class="ma-tag" style="--c:#E02828"><i></i>四面楚歌(首日)，跌破月線警訊</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code">分數4</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body">
+    
+    <div class="badges"><span class="badge">大戶買賣力前5名</span></div>
+    <div class="reason">均線型態：四面楚歌(首日)，跌破月線警訊</div><div class="reason">分時大戶買賣力：淨值712張（730）</div><div class="reason">大戶差比：中性（-17.1%）</div><div class="reason">大戶買賣比：中（69.0%）</div><div class="reason">資金輪動象限：落後區</div>
+    <div class="note"><div class="note-label">深度AI評比</div>華邦電大戶淨買712張、大戶買賣比69%，但均線四面楚歌首日、跌破月線警訊，量也只是平量，大戶在接但型態剛轉壞，觀察為主。</div>
+  </div>
+</details>
+
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#1E7B34"></div>
+      <div class="name-block"><div class="name-row"><span>聯電</span> <span class="code">2303</span></div><div class="badge-line ma-line"><span class="ma-tag" style="--c:#E55353"><i></i>四面楚歌(空頭觀察，跌破第二日)</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code">分數4</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body">
+    
+    <div class="badges"><span class="badge">換手驗證突破</span><span class="badge">大戶買賣力前5名</span></div>
+    <div class="reason">均線型態：四面楚歌(空頭觀察，跌破第二日)</div><div class="reason">換手驗證：換手成功(突破115/11/23高點88.3)</div><div class="reason">分時大戶買賣力：淨值572張（610）</div><div class="reason">大戶差比：中性（4.6%）</div><div class="reason">大戶買賣比：中（62.7%）</div><div class="reason">資金輪動象限：落後區</div>
+    <div class="note"><div class="note-label">AI短評</div>聯電換手成功、站上11/23高點88.3，分時大戶淨買572張是今天大戶買賣力前幾名。但均線還是四面楚歌跌破第二日、投信連三賣、量也只有昨天0.81倍，比較像空頭裡的反彈，先當觀察就好。</div>
+  </div>
+</details>
+
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#1E7B34"></div>
+      <div class="name-block"><div class="name-row"><span>日月光投控</span> <span class="code">3711</span></div><div class="badge-line ma-line"><span class="ma-tag" style="--c:#E55353"><i></i>四面楚歌(空頭觀察，跌破第二日)</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code">分數4</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body">
+    
+    <div class="badges"><span class="badge">大戶買賣力前5名</span></div>
+    <div class="reason">均線型態：四面楚歌(空頭觀察，跌破第二日)</div><div class="reason">分時大戶買賣力：淨值325張（197）</div><div class="reason">大戶差比：中性（16.7%）</div><div class="reason">大戶買賣比：低（48.0%）</div><div class="reason">資金輪動象限：落後區</div>
+    <div class="note"><div class="note-label">AI短評</div>日月光投控大戶淨買325張、連續2小時大戶進場，但均線四面楚歌跌破第二日、象限落後區，量平，屬於空頭裡的承接，還沒看到轉強訊號。</div>
+  </div>
+</details>
+<div class="section-title">4 改善區（資金輪動象限，只列綜合分數最高、次高，其餘有爆量/法人連買標籤才列）</div>
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#1E7B34"></div>
+      <div class="name-block"><div class="name-row"><span>波若威</span> <span class="code">3163</span></div><div class="badge-line ma-line"><span class="ma-tag" style="--c:#9A9A9A"><i></i>反彈修正(十日未破)</span></div><div class="badge-line"><span class="vol-badge" style="background:#FCE699;color:#1a1a1a">3.26倍</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code">分數7</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body">
+    
+    <div class="badges"><span class="badge">改善區</span></div>
+    <div class="reason">均線型態：反彈修正(十日未破)</div><div class="reason">分時大戶買賣力：淨值47張（49）</div><div class="reason">大戶差比：強勢（24.5%）</div><div class="reason">大戶買賣比：低（33.7%）</div><div class="reason">資金輪動象限：改善區</div>
+    <div class="note"><div class="note-label">AI短評</div>波若威連續5小時大戶進場、量放大到3.26倍，大戶差比強勢、象限在改善區，綜合分數7分是今天候選裡最高之一。均線是反彈修正但十日線沒破，大戶淨買47張不算大，屬於整理後重新吸籌的味道。</div>
+  </div>
+</details>
+
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#1E7B34"></div>
+      <div class="name-block"><div class="name-row"><span style="color:#A32020;font-weight:bold">泰藝</span> <span class="code">8289</span></div><div class="badge-line ma-line"><span class="ma-tag" style="--c:#2FBF4F"><i></i>四海遊龍(跌深急彈，首日)，觸及季線並站上</span></div><div class="badge-line"><span class="vol-badge" style="background:#FCE699;color:#1a1a1a">2.52倍</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code">分數6</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body">
+    
+    <div class="badges"><span class="badge">改善區</span></div>
+    <div class="reason">均線型態：四海遊龍(跌深急彈，首日)，觸及季線並站上</div><div class="reason">分時大戶買賣力：淨值106張（116）</div><div class="reason">大戶差比：強勢（49.0%）</div><div class="reason">大戶買賣比：低（39.0%）</div><div class="reason">資金輪動象限：改善區</div>
+    <div class="note"><div class="note-label">深度AI評比</div>泰藝今天開41.5一路拉上44.75鎖漲停，量放大到昨天2.52倍，一口氣站上季線，均線型態變成四海遊龍首日，大戶淨買106張、象限進到改善區。基本面撐得住：10月營收年增約四成、創五年同期新高，Q3 EPS季增八成，加上訂單能見度看到明年Q2，這波屬於有題材的跌深急彈，不是單純搶短。</div>
+  </div>
+</details>
+
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#1E7B34"></div>
+      <div class="name-block"><div class="name-row"><span>聯鈞</span> <span class="code">3450</span></div><div class="badge-line ma-line"><span class="ma-tag" style="--c:#E55353"><i></i>四面楚歌(空頭觀察，跌破第二日)</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code">分數6</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body">
+    
+    <div class="badges"><span class="badge">改善區</span></div>
+    <div class="reason">均線型態：四面楚歌(空頭觀察，跌破第二日)</div><div class="reason">分時大戶買賣力：淨值56張（56）</div><div class="reason">大戶差比：強勢（51.6%）</div><div class="reason">大戶買賣比：低（35.4%）</div><div class="reason">資金輪動象限：改善區</div>
+    <div class="note"><div class="note-label">AI短評</div>聯鈞連續5小時大戶進場、大戶差比強勢51.6%，象限改善區、綜合分數6分。不過均線還在四面楚歌跌破第二日、投信連四賣，籌碼有人在接但趨勢還沒轉，偏向打底觀察。</div>
+  </div>
+</details>
+
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#1E7B34"></div>
+      <div class="name-block"><div class="name-row"><span>環宇-KY</span> <span class="code">4991</span></div><div class="badge-line ma-line"><span class="ma-tag" style="--c:#E55353"><i></i>四面楚歌(空頭觀察，跌破第二日)</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code">分數6</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body">
+    
+    <div class="badges"><span class="badge">改善區</span></div>
+    <div class="reason">均線型態：四面楚歌(空頭觀察，跌破第二日)</div><div class="reason">分時大戶買賣力：淨值12張（8）</div><div class="reason">大戶差比：強勢（43.1%）</div><div class="reason">大戶買賣比：低（33.3%）</div><div class="reason">資金輪動象限：改善區</div>
+    <div class="note"><div class="note-label">AI短評</div>環宇-KY大戶差比強勢43.1%、連續5小時大戶進場，象限改善區，量也放大到1.94倍。可是外資連三賣、均線仍是四面楚歌跌破第二日，大戶淨值只有12張，先看能不能止穩。</div>
+  </div>
+</details>
+
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#1E7B34"></div>
+      <div class="name-block"><div class="name-row"><span>聯茂</span> <span class="disposition-tag">[處置中‧剩餘8天]</span> <span class="code">6213</span></div><div class="badge-line ma-line"><span class="ma-tag" style="--c:#9A9A9A"><i></i>初陽乍現(站上十日)(短線拉回)</span></div><div class="badge-line"><span class="vol-badge" style="background:#C6E8C6;color:#1a1a1a">外資連三買</span><span class="vol-badge" style="background:#C6E8C6;color:#1a1a1a">投信連五買</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code">分數5</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body">
+    
+    <div class="badges"><span class="badge">改善區</span></div>
+    <div class="reason">均線型態：初陽乍現(站上十日)(短線拉回)</div><div class="reason">分時大戶買賣力：淨值72張（-40） ⚠️處置股(剩餘8天)</div><div class="reason">大戶差比：處置股</div><div class="reason">大戶買賣比：處置股</div><div class="reason">資金輪動象限：改善區</div>
+    <div class="note"><div class="note-label">AI短評</div>聯茂還在處置期(剩8天)，撮合比較慢、量只有昨天0.09倍。外資連三買、投信連五買是亮點，象限改善區，但均線初陽乍現後短線拉回，處置期間流動性差，等出關再評估比較穩。</div>
+  </div>
+</details>
+
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#1E7B34"></div>
+      <div class="name-block"><div class="name-row"><span>IET-KY</span> <span class="code">4971</span></div><div class="badge-line ma-line"><span class="ma-tag" style="--c:#E55353"><i></i>四面楚歌(空頭觀察，跌破第二日)</span></div><div class="badge-line"><span class="vol-badge" style="background:#FCE699;color:#1a1a1a">2.06倍</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code">分數4</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body">
+    
+    <div class="badges"><span class="badge">改善區</span></div>
+    <div class="reason">均線型態：四面楚歌(空頭觀察，跌破第二日)</div><div class="reason">分時大戶買賣力：淨值0張（-14）</div><div class="reason">大戶差比：強勢（23.6%）</div><div class="reason">大戶買賣比：低（23.7%）</div><div class="reason">資金輪動象限：改善區</div>
+    <div class="note"><div class="note-label">AI短評</div>IET-KY大戶差比強勢、象限改善區，量放大到2倍，但大戶淨值0張、均線還是四面楚歌跌破第二日，籌碼訊號跟型態矛盾，先觀察。</div>
+  </div>
+</details>
+<div class="section-title">5 多頭型態良好（是否站上均線呈淺綠色，依綜合分數由高至低排序）</div>
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#1E7B34"></div>
+      <div class="name-block"><div class="name-row"><span>智邦</span> <span class="code">2345</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code">分數3</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body">
+    
+    <div class="badges"><span class="badge">多頭型態良好</span></div>
+    <div class="reason">均線型態：初陽乍現，觸及月線並站上</div><div class="reason">分時大戶買賣力：淨值-18張（-21）</div><div class="reason">大戶差比：強勢（22.0%）</div><div class="reason">大戶買賣比：低（43.9%）</div><div class="reason">資金輪動象限：改善區</div>
+    <div class="note"><div class="note-label">AI短評</div>智邦初陽乍現、觸及月線並站上，大戶差比強勢、象限改善區，型態在轉好。不過分時大戶淨值-18張、量只有昨天0.68倍，大戶今天其實小幅在賣，等量能跟上再說。</div>
+  </div>
+</details>
+<div class="section-title">6 爆大量觀察（今日量對昨日倍數有特殊色、沒被1~5篩選到，依綜合分數由高至低）</div>
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#1E7B34"></div>
+      <div class="name-block"><div class="name-row"><span>景碩</span> <span class="code">3189</span></div><div class="badge-line ma-line"><span class="ma-tag" style="--c:#E55353"><i></i>四面楚歌(空頭觀察，跌破第二日)</span></div><div class="badge-line"><span class="vol-badge" style="background:#FCE699;color:#1a1a1a">2.72倍</span><span class="vol-badge" style="background:#C6E8C6;color:#1a1a1a">外資連三買</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code">分數7</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body">
+    
+    <div class="badges"><span class="badge">爆大量觀察</span></div>
+    <div class="reason">均線型態：四面楚歌(空頭觀察，跌破第二日)</div><div class="reason">分時大戶買賣力：淨值63張（55）</div><div class="reason">大戶差比：中性（4.0%）</div><div class="reason">大戶買賣比：低（44.5%）</div><div class="reason">資金輪動象限：落後區</div>
+    <div class="note"><div class="note-label">AI短評</div>景碩爆量2.72倍、連續4小時大戶進場、外資連三買，綜合分數7分。但均線仍是四面楚歌跌破第二日、象限落後區，比較像跌深後有人承接，要等站回短均線才算轉強。</div>
+  </div>
+</details>
+
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#1E7B34"></div>
+      <div class="name-block"><div class="name-row"><span>欣興</span> <span class="code">3037</span></div><div class="badge-line ma-line"><span class="ma-tag" style="--c:#E02828"><i></i>四面楚歌(首日)，跌破月線警訊</span></div><div class="badge-line"><span class="vol-badge" style="background:#FCE699;color:#1a1a1a">2.08倍</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code">分數4</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body">
+    
+    <div class="badges"><span class="badge">爆大量觀察</span></div>
+    <div class="reason">均線型態：四面楚歌(首日)，跌破月線警訊</div><div class="reason">分時大戶買賣力：淨值122張（129）</div><div class="reason">大戶差比：中性（1.8%）</div><div class="reason">大戶買賣比：低（46.9%）</div><div class="reason">資金輪動象限：落後區</div>
+    <div class="note"><div class="note-label">深度AI評比</div>欣興今天爆量2.08倍、大戶淨買122張，但均線是四面楚歌首日、跌破月線警訊，量大可能是換手也可能是出貨，象限落後區，不適合急著進場。</div>
+  </div>
+</details>
+
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#1E7B34"></div>
+      <div class="name-block"><div class="name-row"><span>禾伸堂</span> <span class="code">3026</span></div><div class="badge-line ma-line"><span class="ma-tag" style="--c:#E02828"><i></i>四面楚歌(首日)，跌破月線警訊</span></div><div class="badge-line"><span class="vol-badge" style="background:#FCE699;color:#1a1a1a">2.54倍</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code">分數4</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body">
+    
+    <div class="badges"><span class="badge">爆大量觀察</span></div>
+    <div class="reason">均線型態：四面楚歌(首日)，跌破月線警訊</div><div class="reason">分時大戶買賣力：淨值98張（98）</div><div class="reason">大戶差比：中性（4.1%）</div><div class="reason">大戶買賣比：低（42.9%）</div><div class="reason">資金輪動象限：落後區</div>
+    <div class="note"><div class="note-label">深度AI評比</div>禾伸堂爆量2.54倍、大戶淨買98張，可是同時跌破月線、四面楚歌首日，象限落後區，爆量下跌要先確認是不是有人在倒貨。</div>
+  </div>
+</details>
+<div class="section-title">7 綜合評比（AI綜合研判，依推薦程度由高至低，最多5檔；名字後的數字＝命中1~6幾組）</div>
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#1E7B34"></div>
+      <div class="name-block"><div class="name-row"><span style="color:#A32020;font-weight:bold">泰藝</span><span class="hit-count">2</span> <span class="code">8289</span></div><div class="badge-line ma-line"><span class="ma-tag" style="--c:#2FBF4F"><i></i>四海遊龍(跌深急彈，首日)，觸及季線並站上</span></div><div class="badge-line"><span class="vol-badge" style="background:#FCE699;color:#1a1a1a">2.52倍</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code">分數6</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body">
+    <div class="badges"><span class="badge">AI推薦第1名</span></div>
+    <div class="reason">命中組別：1 均線首日、4 改善區</div><div class="reason">是否站上均線：四海遊龍(跌深急彈，首日)，觸及季線並站上</div><div class="reason">分時大戶買賣力：淨值106張（116）</div><div class="reason">大戶差比：強勢（49.0%）</div><div class="reason">大戶買賣比：低（39.0%）</div><div class="reason">資金輪動象限：改善區</div>
+    <div class="note"><div class="note-label">深度評語</div>命中1均線首日＋4改善區兩組，是今天唯一同時有兩組正面訊號、籌碼也沒矛盾的股票：13:15已鎖漲停44.75、量增2.52倍、一舉站上季線，大戶淨買106張。基本面有底：10月營收年增約四成創五年同期新高、Q3 EPS季增八成、訂單能見度到明年Q2，題材跟籌碼對得上。</div>
+  </div>
+</details>
+
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#1E7B34"></div>
+      <div class="name-block"><div class="name-row"><span style="color:#A32020;font-weight:bold">穩懋</span><span class="hit-count">1</span> <span class="code">3105</span></div><div class="badge-line ma-line"><span class="ma-tag" style="--c:#2FBF4F"><i></i>四海遊龍(首日)</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code">分數5</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body">
+    <div class="badges"><span class="badge">AI推薦第2名</span></div>
+    <div class="reason">命中組別：1 均線首日</div><div class="reason">是否站上均線：四海遊龍(首日)</div><div class="reason">分時大戶買賣力：淨值7張（26）</div><div class="reason">大戶差比：強勢（44.5%）</div><div class="reason">大戶買賣比：中（61.6%）</div><div class="reason">資金輪動象限：改善區</div>
+    <div class="note"><div class="note-label">深度評語</div>均線首日＋改善區象限，今天鎖漲停578、連續5小時大戶進場、大戶差比44.5%強勢。光通訊規格升級是今年主軸題材；扣分是外資連三賣、分時淨值只有7張，籌碼不算厚，排第二、不宜追高重壓。</div>
+  </div>
+</details>
+
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#1E7B34"></div>
+      <div class="name-block"><div class="name-row"><span>波若威</span><span class="hit-count">1</span> <span class="code">3163</span></div><div class="badge-line ma-line"><span class="ma-tag" style="--c:#9A9A9A"><i></i>反彈修正(十日未破)</span></div><div class="badge-line"><span class="vol-badge" style="background:#FCE699;color:#1a1a1a">3.26倍</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code">分數7</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body">
+    <div class="badges"><span class="badge">AI推薦第3名</span></div>
+    <div class="reason">命中組別：4 改善區</div><div class="reason">是否站上均線：反彈修正(十日未破)</div><div class="reason">分時大戶買賣力：淨值47張（49）</div><div class="reason">大戶差比：強勢（24.5%）</div><div class="reason">大戶買賣比：低（33.7%）</div><div class="reason">資金輪動象限：改善區</div>
+    <div class="note"><div class="note-label">深度評語</div>只命中4改善區1組，但綜合分數7分最高、連續5小時大戶進場、量放大3.26倍，十日線沒破，屬於整理後重新吸籌，比起只命中1組但籌碼矛盾的股票更扎實。</div>
+  </div>
+</details>
+
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#1E7B34"></div>
+      <div class="name-block"><div class="name-row"><span>聯鈞</span><span class="hit-count">1</span> <span class="code">3450</span></div><div class="badge-line ma-line"><span class="ma-tag" style="--c:#E55353"><i></i>四面楚歌(空頭觀察，跌破第二日)</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code">分數6</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body">
+    <div class="badges"><span class="badge">AI推薦第4名</span></div>
+    <div class="reason">命中組別：4 改善區</div><div class="reason">是否站上均線：四面楚歌(空頭觀察，跌破第二日)</div><div class="reason">分時大戶買賣力：淨值56張（56）</div><div class="reason">大戶差比：強勢（51.6%）</div><div class="reason">大戶買賣比：低（35.4%）</div><div class="reason">資金輪動象限：改善區</div>
+    <div class="note"><div class="note-label">深度評語</div>改善區、綜合分數6、大戶差比51.6%是候選裡最強，連續5小時大戶進場；但均線還在四面楚歌、投信連四賣，趨勢沒轉，只適合小量試單。</div>
+  </div>
+</details>
+</div><div class="acct-y"><div class="section-title">1 均線首日</div><div class="empty">今天沒有均線首日的股票</div><div class="section-title">2 換手驗證突破（站上爆量日高點）</div><div class="empty">今天沒有換手驗證突破的股票</div><div class="section-title">3 大戶買賣力前5名（數值由高至低，範圍：元大持股）</div>
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#1E7B34"></div>
+      <div class="name-block"><div class="name-row"><span>群益臺灣加權正2</span> <span class="code">00685L</span></div><div class="badge-line ma-line"><span class="ma-tag" style="--c:#E55353"><i></i>四面楚歌(空頭觀察，跌破第二日)</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code">分數4</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body">
+    
+    <div class="badges"><span class="badge">大戶買賣力前5名</span></div>
+    <div class="reason">均線型態：四面楚歌(空頭觀察，跌破第二日)</div><div class="reason">分時大戶買賣力：淨值10190張（8971）</div><div class="reason">大戶差比：中性（1.6%）</div><div class="reason">大戶買賣比：高（77.3%）</div><div class="reason">資金輪動象限：弱化區</div>
+    <div class="note"><div class="note-label">AI短評</div>群益加權正2分時大戶淨買破萬張、大戶買賣比高77.3%，是大戶買賣力前5名。但均線四面楚歌、量縮到0.55倍、象限弱化區，偏向逢低承接的被動買盤，大盤沒止穩前先別加碼。</div>
+  </div>
+</details>
+
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#1E7B34"></div>
+      <div class="name-block"><div class="name-row"><span>友達</span> <span class="code">2409</span></div><div class="badge-line ma-line"><span class="ma-tag" style="--c:#E55353"><i></i>四面楚歌(空頭觀察，跌破第二日)</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code">分數2</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body">
+    
+    <div class="badges"><span class="badge">大戶買賣力前5名</span></div>
+    <div class="reason">均線型態：四面楚歌(空頭觀察，跌破第二日)</div><div class="reason">分時大戶買賣力：淨值323張（222）</div><div class="reason">大戶差比：中性（6.3%）</div><div class="reason">大戶買賣比：中（66.1%）</div><div class="reason">資金輪動象限：落後區</div>
+    <div class="note"><div class="note-label">AI短評</div>（AI短評待補）</div>
+  </div>
+</details>
+
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#1E7B34"></div>
+      <div class="name-block"><div class="name-row"><span>京元電子</span> <span class="code">2449</span></div><div class="badge-line ma-line"><span class="ma-tag" style="--c:#E55353"><i></i>四面楚歌(空頭觀察，跌破第二日)</span></div><div class="badge-line"><span class="vol-badge" style="background:#C6E8C6;color:#1a1a1a">投信連四買，與融資餘額背離</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code">分數7</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body">
+    
+    <div class="badges"><span class="badge">大戶買賣力前5名</span></div>
+    <div class="reason">均線型態：四面楚歌(空頭觀察，跌破第二日)</div><div class="reason">分時大戶買賣力：淨值257張（208）</div><div class="reason">大戶差比：強勢（31.5%）</div><div class="reason">大戶買賣比：中（51.2%）</div><div class="reason">資金輪動象限：改善區</div>
+    <div class="note"><div class="note-label">AI短評</div>（AI短評待補）</div>
+  </div>
+</details>
+
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#1E7B34"></div>
+      <div class="name-block"><div class="name-row"><span>燿華</span> <span class="code">2367</span></div><div class="badge-line ma-line"><span class="ma-tag" style="--c:#9A9A9A"><i></i>首月喘息(守住十日)</span></div></div>
     </div>
     <div style="display:flex;align-items:center;gap:8px;">
       <div class="code">分數3</div>
@@ -1046,8 +1530,8 @@
   <div class="card-body">
     
     <div class="badges"><span class="badge">大戶買賣力前5名</span></div>
-    <div class="reason">均線型態：四面楚歌(首日)，跌破月線警訊</div><div class="reason">分時大戶買賣力：淨值105張（68）</div><div class="reason">大戶差比：中性（-11.7%）</div><div class="reason">大戶買賣比：低（36.9%）</div><div class="reason">資金輪動象限：落後區</div>
-    <div class="note"><div class="note-label">深度AI評比</div>力成大戶淨買105張，但大戶買賣比只有36.9%、控盤者買張佔比13%，買盤不算集中。型態是四面楚歌首日、跌破月線，加上融資維持率131%偏低，今天這點買盤比較像零星承接，進場訊號還不成熟。</div>
+    <div class="reason">均線型態：首月喘息(守住十日)</div><div class="reason">分時大戶買賣力：淨值135張（134）</div><div class="reason">大戶差比：弱勢（-26.2%）</div><div class="reason">大戶買賣比：低（48.8%）</div><div class="reason">資金輪動象限：落後區</div>
+    <div class="note"><div class="note-label">AI短評</div>（AI短評待補）</div>
   </div>
 </details>
 
@@ -1055,7 +1539,102 @@
   <summary class="card-head">
     <div class="left stack">
       <div class="dot" style="background:#1E7B34"></div>
-      <div class="name-block"><div class="name-row"><span>燿華</span> <span class="code">2367</span></div><div class="badge-line ma-line"><span class="ma-tag" style="--c:#E55353"><i></i>高檔暴跌(全數獲利出清)，跌破季線警訊</span></div></div>
+      <div class="name-block"><div class="name-row"><span>台達電</span> <span class="code">2308</span></div><div class="badge-line ma-line"><span class="ma-tag" style="--c:#E55353"><i></i>四面楚歌(空頭觀察，跌破第二日)</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code">分數6</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body">
+    
+    <div class="badges"><span class="badge">大戶買賣力前5名</span></div>
+    <div class="reason">均線型態：四面楚歌(空頭觀察，跌破第二日)</div><div class="reason">分時大戶買賣力：淨值123張（69）</div><div class="reason">大戶差比：中性（15.3%）</div><div class="reason">大戶買賣比：中（51.0%）</div><div class="reason">資金輪動象限：落後區</div>
+    <div class="note"><div class="note-label">AI短評</div>（AI短評待補）</div>
+  </div>
+</details>
+<div class="section-title">4 改善區（資金輪動象限，只列綜合分數最高、次高，其餘有爆量/法人連買標籤才列）</div>
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#1E7B34"></div>
+      <div class="name-block"><div class="name-row"><span>京元電子</span> <span class="code">2449</span></div><div class="badge-line ma-line"><span class="ma-tag" style="--c:#E55353"><i></i>四面楚歌(空頭觀察，跌破第二日)</span></div><div class="badge-line"><span class="vol-badge" style="background:#C6E8C6;color:#1a1a1a">投信連四買，與融資餘額背離</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code">分數7</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body">
+    
+    <div class="badges"><span class="badge">改善區</span></div>
+    <div class="reason">均線型態：四面楚歌(空頭觀察，跌破第二日)</div><div class="reason">分時大戶買賣力：淨值257張（208）</div><div class="reason">大戶差比：強勢（31.5%）</div><div class="reason">大戶買賣比：中（51.2%）</div><div class="reason">資金輪動象限：改善區</div>
+    <div class="note"><div class="note-label">AI短評</div>（AI短評待補）</div>
+  </div>
+</details>
+
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#1E7B34"></div>
+      <div class="name-block"><div class="name-row"><span>台半</span> <span class="code">5425</span></div><div class="badge-line ma-line"><span class="ma-tag" style="--c:#E55353"><i></i>四面楚歌(空頭觀察，跌破第二日)</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code">分數5</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body">
+    
+    <div class="badges"><span class="badge">改善區</span></div>
+    <div class="reason">均線型態：四面楚歌(空頭觀察，跌破第二日)</div><div class="reason">分時大戶買賣力：淨值0張（14）</div><div class="reason">大戶差比：強勢（40.9%）</div><div class="reason">大戶買賣比：低（31.8%）</div><div class="reason">資金輪動象限：改善區</div>
+    <div class="note"><div class="note-label">AI短評</div>（AI短評待補）</div>
+  </div>
+</details>
+<div class="section-title">5 多頭型態良好（是否站上均線呈淺綠色，依綜合分數由高至低排序）</div>
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#1E7B34"></div>
+      <div class="name-block"><div class="name-row"><span>全新</span> <span class="code">2455</span></div><div class="badge-line"><span class="vol-badge" style="background:#FCE699;color:#1a1a1a">2.85倍</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code">分數6</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body">
+    
+    <div class="badges"><span class="badge">多頭型態良好</span></div>
+    <div class="reason">均線型態：跌深急彈(站穩十日)，觸及月線並站上</div><div class="reason">分時大戶買賣力：淨值13張（17）</div><div class="reason">大戶差比：中性（2.3%）</div><div class="reason">大戶買賣比：低（37.8%）</div><div class="reason">資金輪動象限：落後區</div>
+    <div class="note"><div class="note-label">AI短評</div>（AI短評待補）</div>
+  </div>
+</details>
+<div class="section-title">6 爆大量觀察（今日量對昨日倍數有特殊色、沒被1~5篩選到，依綜合分數由高至低）</div>
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#1E7B34"></div>
+      <div class="name-block"><div class="name-row"><span>台燿</span> <span class="code">6274</span></div><div class="badge-line ma-line"><span class="ma-tag" style="--c:#E55353"><i></i>四面楚歌(空頭觀察，跌破第二日)</span></div><div class="badge-line"><span class="vol-badge" style="background:#FCE699;color:#1a1a1a">3.49倍</span></div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;">
+      <div class="code">分數5</div>
+      <div class="arrow">▶</div>
+    </div>
+  </summary>
+  <div class="card-body">
+    
+    <div class="badges"><span class="badge">爆大量觀察</span></div>
+    <div class="reason">均線型態：四面楚歌(空頭觀察，跌破第二日)</div><div class="reason">分時大戶買賣力：淨值28張（31）</div><div class="reason">大戶差比：中性（-9.6%）</div><div class="reason">大戶買賣比：低（44.2%）</div><div class="reason">資金輪動象限：落後區</div>
+    <div class="note"><div class="note-label">AI短評</div>（AI短評待補）</div>
+  </div>
+</details>
+<div class="section-title">7 綜合評比</div><div class="empty">AI推薦只從永豐這邊的候選挑，元大不另外產（切回「永豐」看）</div></div><div class="acct-e"><div class="section-title">1 均線首日</div><div class="empty">今天沒有均線首日的股票</div><div class="section-title">2 換手驗證突破（站上爆量日高點）</div><div class="empty">今天沒有換手驗證突破的股票</div><div class="section-title">3 大戶買賣力前5名（數值由高至低，範圍：玉山持股）</div>
+<details class="card">
+  <summary class="card-head">
+    <div class="left stack">
+      <div class="dot" style="background:#1E7B34"></div>
+      <div class="name-block"><div class="name-row"><span>群益臺灣加權正2</span> <span class="code">00685L</span></div><div class="badge-line ma-line"><span class="ma-tag" style="--c:#E55353"><i></i>四面楚歌(空頭觀察，跌破第二日)</span></div></div>
     </div>
     <div style="display:flex;align-items:center;gap:8px;">
       <div class="code">分數4</div>
@@ -1065,8 +1644,8 @@
   <div class="card-body">
     
     <div class="badges"><span class="badge">大戶買賣力前5名</span></div>
-    <div class="reason">均線型態：高檔暴跌(全數獲利出清)，跌破季線警訊</div><div class="reason">分時大戶買賣力：淨值76張（39）</div><div class="reason">大戶差比：中性（1.2%）</div><div class="reason">大戶買賣比：低（46.2%）</div><div class="reason">資金輪動象限：落後區</div>
-    <div class="note"><div class="note-label">AI短評</div>燿華連續4小時大戶進場、淨買76張，但量只有昨天的0.55倍、買賣比46%偏低，買盤力道有限。型態是高檔暴跌、跌破季線，離前波高點跌了快一半，目前還看不出止跌，建議先觀察。</div>
+    <div class="reason">均線型態：四面楚歌(空頭觀察，跌破第二日)</div><div class="reason">分時大戶買賣力：淨值10190張（8971）</div><div class="reason">大戶差比：中性（1.6%）</div><div class="reason">大戶買賣比：高（77.3%）</div><div class="reason">資金輪動象限：弱化區</div>
+    <div class="note"><div class="note-label">AI短評</div>群益加權正2分時大戶淨買破萬張、大戶買賣比高77.3%，是大戶買賣力前5名。但均線四面楚歌、量縮到0.55倍、象限弱化區，偏向逢低承接的被動買盤，大盤沒止穩前先別加碼。</div>
   </div>
 </details>
 
@@ -1074,113 +1653,21 @@
   <summary class="card-head">
     <div class="left stack">
       <div class="dot" style="background:#1E7B34"></div>
-      <div class="name-block"><div class="name-row"><span>南亞科</span> <span class="code">2408</span></div><div class="badge-line ma-line"><span class="ma-tag" style="--c:#9A9A9A"><i></i>均線糾結(人工核對)（貼近10日線0.23%、月線0.36%，僅供參考）</span></div></div>
+      <div class="name-block"><div class="name-row"><span>景碩</span> <span class="code">3189</span></div><div class="badge-line ma-line"><span class="ma-tag" style="--c:#E55353"><i></i>四面楚歌(空頭觀察，跌破第二日)</span></div><div class="badge-line"><span class="vol-badge" style="background:#FCE699;color:#1a1a1a">2.72倍</span><span class="vol-badge" style="background:#C6E8C6;color:#1a1a1a">外資連三買</span></div></div>
     </div>
     <div style="display:flex;align-items:center;gap:8px;">
-      <div class="code">分數4</div>
+      <div class="code">分數7</div>
       <div class="arrow">▶</div>
     </div>
   </summary>
   <div class="card-body">
     
     <div class="badges"><span class="badge">大戶買賣力前5名</span></div>
-    <div class="reason">均線型態：均線糾結(人工核對)（貼近10日線0.23%、月線0.36%，僅供參考）</div><div class="reason">分時大戶買賣力：淨值57張（129）</div><div class="reason">大戶差比：中性（-7.4%）</div><div class="reason">大戶買賣比：中（55.5%）</div><div class="reason">資金輪動象限：落後區</div>
-    <div class="note"><div class="note-label">AI短評</div>南亞科大戶淨買57張，買賣比55.5%普通，投信卻連三賣，籌碼方向不一致。均線糾結、貼近十日線跟月線，季線乖離-22%跌得深，還在半年線下方，方向還沒選出來，等表態再動作比較保險。</div>
+    <div class="reason">均線型態：四面楚歌(空頭觀察，跌破第二日)</div><div class="reason">分時大戶買賣力：淨值63張（55）</div><div class="reason">大戶差比：中性（4.0%）</div><div class="reason">大戶買賣比：低（44.5%）</div><div class="reason">資金輪動象限：落後區</div>
+    <div class="note"><div class="note-label">AI短評</div>景碩爆量2.72倍、連續4小時大戶進場、外資連三買，綜合分數7分。但均線仍是四面楚歌跌破第二日、象限落後區，比較像跌深後有人承接，要等站回短均線才算轉強。</div>
   </div>
 </details>
-<div class="section-title">4 改善區（資金輪動象限，只列綜合分數最高、次高，其餘有爆量/法人連買標籤才列）</div><div class="empty">今天沒有股票落在改善區</div><div class="section-title">5 多頭型態良好（是否站上均線呈淺綠色，依綜合分數由高至低排序）</div><div class="empty">今天沒有均線型態良好的股票</div><div class="section-title">6 爆大量觀察（今日量對昨日倍數有特殊色、沒被1~5篩選到，依綜合分數由高至低）</div><div class="empty">今天沒有其他爆大量訊號的股票</div><div class="section-title">7 綜合評比（AI綜合研判，依推薦程度由高至低，最多5檔；名字後的數字＝命中1~6幾組）</div>
-<details class="card">
-  <summary class="card-head">
-    <div class="left stack">
-      <div class="dot" style="background:#1E7B34"></div>
-      <div class="name-block"><div class="name-row"><span>華邦電</span><span class="hit-count">1</span> <span class="code">2344</span></div><div class="badge-line ma-line"><span class="ma-tag" style="--c:#9A9A9A"><i></i>初陽乍現(站上十日)(短線拉回)（貼近月線0.23%，僅供參考）</span></div></div>
-    </div>
-    <div style="display:flex;align-items:center;gap:8px;">
-      <div class="code">分數4</div>
-      <div class="arrow">▶</div>
-    </div>
-  </summary>
-  <div class="card-body">
-    <div class="badges"><span class="badge">AI推薦第1名</span></div>
-    <div class="reason">命中組別：3 大戶買賣力前5名</div><div class="reason">是否站上均線：初陽乍現(站上十日)(短線拉回)（貼近月線0.23%，僅供參考）</div><div class="reason">分時大戶買賣力：淨值994張（1012）</div><div class="reason">大戶差比：中性（-5.1%）</div><div class="reason">大戶買賣比：中（67.9%）</div><div class="reason">資金輪動象限：落後區</div>
-    <div class="note"><div class="note-label">深度評語</div>今天候選池只有5檔、每檔都只命中1組(大戶買賣力前5名)，資金輪動也全在落後區，整體進場條件偏弱，這裡是矮子裡挑高個。華邦電大戶淨買994張是最多的，買賣比67.9%接近強勢；新聞面11/23記憶體族群反彈時盤中衝近9%，DDR4供給吃緊、公司拉高資本支出的題材還在。但股價離高點腰斬、還在半年線下，型態是站上十日後短線拉回，比較適合小量試單、等站回月線再加。</div>
-  </div>
-</details>
-
-<details class="card">
-  <summary class="card-head">
-    <div class="left stack">
-      <div class="dot" style="background:#1E7B34"></div>
-      <div class="name-block"><div class="name-row"><span>聯茂</span><span class="hit-count">1</span> <span class="code">6213</span></div><div class="badge-line ma-line"><span class="ma-tag" style="--c:#9A9A9A"><i></i>初陽乍現(站上十日)(短線拉回)</span></div><div class="badge-line"><span class="vol-badge" style="background:#C6E8C6;color:#1a1a1a">投信連四買</span></div></div>
-    </div>
-    <div style="display:flex;align-items:center;gap:8px;">
-      <div class="code">分數4</div>
-      <div class="arrow">▶</div>
-    </div>
-  </summary>
-  <div class="card-body">
-    <div class="badges"><span class="badge">AI推薦第2名</span></div>
-    <div class="reason">命中組別：3 大戶買賣力前5名</div><div class="reason">是否站上均線：初陽乍現(站上十日)(短線拉回)</div><div class="reason">分時大戶買賣力：淨值260張（322）</div><div class="reason">大戶差比：弱勢（-31.0%）</div><div class="reason">大戶買賣比：中（57.3%）</div><div class="reason">資金輪動象限：落後區</div>
-    <div class="note"><div class="note-label">深度評語</div>聯茂大戶淨買260張、連續2小時大戶進場，投信也連四買，是候選裡籌碼最有人接的一檔，股價也還守在半年線之上。不過11月初才因PCB利空觸及跌停，大戶差比-31%偏弱、融資8日大量上升，型態初陽乍現後短線拉回，要看能不能重新站回十日線再決定。</div>
-  </div>
-</details>
-
-<details class="card">
-  <summary class="card-head">
-    <div class="left stack">
-      <div class="dot" style="background:#1E7B34"></div>
-      <div class="name-block"><div class="name-row"><span>南亞科</span><span class="hit-count">1</span> <span class="code">2408</span></div><div class="badge-line ma-line"><span class="ma-tag" style="--c:#9A9A9A"><i></i>均線糾結(人工核對)（貼近10日線0.23%、月線0.36%，僅供參考）</span></div></div>
-    </div>
-    <div style="display:flex;align-items:center;gap:8px;">
-      <div class="code">分數4</div>
-      <div class="arrow">▶</div>
-    </div>
-  </summary>
-  <div class="card-body">
-    <div class="badges"><span class="badge">AI推薦第3名</span></div>
-    <div class="reason">命中組別：3 大戶買賣力前5名</div><div class="reason">是否站上均線：均線糾結(人工核對)（貼近10日線0.23%、月線0.36%，僅供參考）</div><div class="reason">分時大戶買賣力：淨值57張（129）</div><div class="reason">大戶差比：中性（-7.4%）</div><div class="reason">大戶買賣比：中（55.5%）</div><div class="reason">資金輪動象限：落後區</div>
-    <div class="note"><div class="note-label">深度評語</div>南亞科大戶淨買57張，基本面上9月營收450億元、年增超過5倍，記憶體報價題材撐腰。但投信連三賣跟大戶買盤方向不一致，均線糾結、季線乖離-22%、還在半年線下方，方向還沒選出來，排第三只當觀察名單，等表態再說。</div>
-  </div>
-</details>
-</div><div class="acct-y"><div class="section-title">1 均線首日</div><div class="empty">今天沒有均線首日的股票</div><div class="section-title">2 換手驗證突破（站上爆量日高點）</div><div class="empty">今天沒有換手驗證突破的股票</div><div class="section-title">3 大戶買賣力前5名（數值由高至低，範圍：元大持股）</div>
-<details class="card">
-  <summary class="card-head">
-    <div class="left stack">
-      <div class="dot" style="background:#1E7B34"></div>
-      <div class="name-block"><div class="name-row"><span>友達</span> <span class="code">2409</span></div><div class="badge-line ma-line"><span class="ma-tag" style="--c:#E02828"><i></i>四面楚歌(首日)</span></div></div>
-    </div>
-    <div style="display:flex;align-items:center;gap:8px;">
-      <div class="code">分數4</div>
-      <div class="arrow">▶</div>
-    </div>
-  </summary>
-  <div class="card-body">
-    
-    <div class="badges"><span class="badge">大戶買賣力前5名</span></div>
-    <div class="reason">均線型態：四面楚歌(首日)</div><div class="reason">分時大戶買賣力：淨值537張（42）</div><div class="reason">大戶差比：中性（-4.4%）</div><div class="reason">大戶買賣比：中（65.8%）</div><div class="reason">資金輪動象限：落後區</div>
-    <div class="note"><div class="note-label">深度AI評比</div>（AI短評待補）</div>
-  </div>
-</details>
-
-<details class="card">
-  <summary class="card-head">
-    <div class="left stack">
-      <div class="dot" style="background:#1E7B34"></div>
-      <div class="name-block"><div class="name-row"><span>燿華</span> <span class="code">2367</span></div><div class="badge-line ma-line"><span class="ma-tag" style="--c:#E55353"><i></i>高檔暴跌(全數獲利出清)，跌破季線警訊</span></div></div>
-    </div>
-    <div style="display:flex;align-items:center;gap:8px;">
-      <div class="code">分數4</div>
-      <div class="arrow">▶</div>
-    </div>
-  </summary>
-  <div class="card-body">
-    
-    <div class="badges"><span class="badge">大戶買賣力前5名</span></div>
-    <div class="reason">均線型態：高檔暴跌(全數獲利出清)，跌破季線警訊</div><div class="reason">分時大戶買賣力：淨值76張（39）</div><div class="reason">大戶差比：中性（1.2%）</div><div class="reason">大戶買賣比：低（46.2%）</div><div class="reason">資金輪動象限：落後區</div>
-    <div class="note"><div class="note-label">AI短評</div>燿華連續4小時大戶進場、淨買76張，但量只有昨天的0.55倍、買賣比46%偏低，買盤力道有限。型態是高檔暴跌、跌破季線，離前波高點跌了快一半，目前還看不出止跌，建議先觀察。</div>
-  </div>
-</details>
-<div class="section-title">4 改善區（資金輪動象限，只列綜合分數最高、次高，其餘有爆量/法人連買標籤才列）</div><div class="empty">今天沒有股票落在改善區</div><div class="section-title">5 多頭型態良好（是否站上均線呈淺綠色，依綜合分數由高至低排序）</div><div class="empty">今天沒有均線型態良好的股票</div><div class="section-title">6 爆大量觀察（今日量對昨日倍數有特殊色、沒被1~5篩選到，依綜合分數由高至低）</div><div class="empty">今天沒有其他爆大量訊號的股票</div><div class="section-title">7 綜合評比</div><div class="empty">AI推薦只從永豐這邊的候選挑，元大不另外產（切回「永豐」看）</div></div>
+<div class="section-title">4 改善區（資金輪動象限，只列綜合分數最高、次高，其餘有爆量/法人連買標籤才列）</div><div class="empty">今天沒有股票落在改善區</div><div class="section-title">5 多頭型態良好（是否站上均線呈淺綠色，依綜合分數由高至低排序）</div><div class="empty">今天沒有均線型態良好的股票</div><div class="section-title">6 爆大量觀察（今日量對昨日倍數有特殊色、沒被1~5篩選到，依綜合分數由高至低）</div><div class="empty">今天沒有其他爆大量訊號的股票</div><div class="section-title">7 綜合評比</div><div class="empty">AI推薦只從永豐這邊的候選挑，玉山不另外產（切回「永豐」看）</div></div>
 </div>
 </div>
 <div class="tab-panel" id="panel-watchlist">
@@ -1188,7 +1675,7 @@
 <div class="table-scroll">
   <table class="excel-table">
     <thead><tr><th>股票名稱</th><th>目前價格</th><th>分時大戶買賣力</th><th>分時大戶買賣力PR90</th><th>連續小時大戶進場</th><th>今日量對昨日倍數</th><th>是否站上均線</th><th>半年線(120MA)測試訊號</th><th>外資連續買賣超</th><th>投信買賣超</th><th>爆量日換手驗證</th><th>大戶差比</th><th>大戶買賣比</th><th>資金輪動象限</th><th>控盤者買張佔比</th><th>綜合分數</th></tr></thead>
-    <tbody><tr><td>旺宏</td><td>66.7</td><td style="background:#C6E8C6;color:#1a1a1a;font-weight:bold">淨值145張（106）</td><td style="background:#C6E8C6;color:#1a1a1a">淨值106張</td><td style="background:#1E7B34;color:#FFFFFF;font-weight:bold">3</td><td style="background:#E4E4E4;color:#1a1a1a">0.68倍</td><td style="background:#A32020;color:#FFFFFF">四面楚歌(首日)，跌破月線警訊</td><td style="background:#F8CBCB;color:#1a1a1a">跌破半年線(半年線115.42)</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#F8CBCB;color:#1a1a1a">連四賣</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a">中性（-15.8%）</td><td style="background:#FCE699;color:#1a1a1a">中（55.0%）</td><td style="background:#E4E4E4;color:#000000;font-weight:bold">落後區</td><td style="background:#E4E4E4;color:#1a1a1a">15.9%</td><td style="font-weight:bold">5</td></tr><tr><td>群創</td><td>33.05</td><td style="background:#C6E8C6;color:#A32020;font-weight:bold">淨值148張（-39）</td><td style="background:#F8CBCB;color:#1a1a1a">淨值-39張</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a">0.62倍</td><td style="background:#A32020;color:#FFFFFF">四面楚歌(首日)，跌破月線警訊</td><td style="background:#F8CBCB;color:#1a1a1a">跌破半年線(半年線48.76)</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#F8CBCB;color:#1a1a1a">連三賣</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a">中性（-16.2%）</td><td style="background:#FCE699;color:#1a1a1a">中（60.8%）</td><td style="background:#E4E4E4;color:#000000;font-weight:bold">落後區</td><td style="background:#E4E4E4;color:#1a1a1a">17.0%</td><td style="font-weight:bold">3</td></tr><tr><td>友達</td><td>24.6</td><td style="background:#C6E8C6;color:#1a1a1a;font-weight:bold">淨值537張（42）</td><td style="background:#C6E8C6;color:#1a1a1a">淨值42張</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a">0.9倍</td><td style="background:#A32020;color:#FFFFFF">四面楚歌(首日)</td><td style="background:#F8CBCB;color:#1a1a1a">跌破半年線(半年線28.95)</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#F8CBCB;color:#1a1a1a">連五賣</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a">中性（-4.4%）</td><td style="background:#FCE699;color:#1a1a1a">中（65.8%）</td><td style="background:#E4E4E4;color:#000000;font-weight:bold">落後區</td><td style="background:#E4E4E4;color:#1a1a1a">23.2%</td><td style="font-weight:bold">4</td></tr><tr><td>燿華</td><td>40.3</td><td style="background:#C6E8C6;color:#1a1a1a;font-weight:bold">淨值76張（39）</td><td style="background:#C6E8C6;color:#1a1a1a">淨值39張</td><td style="background:#1E7B34;color:#FFFFFF;font-weight:bold">4</td><td style="background:#E4E4E4;color:#1a1a1a">0.55倍</td><td style="background:#F8CBCB;color:#1a1a1a">高檔暴跌(全數獲利出清)，跌破季線警訊</td><td style="background:#F8CBCB;color:#1a1a1a">跌破半年線(半年線44.17)</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a">中性（1.2%）</td><td style="background:#E4E4E4;color:#1a1a1a">低（46.2%）</td><td style="background:#E4E4E4;color:#000000;font-weight:bold">落後區</td><td style="background:#E4E4E4;color:#1a1a1a">6.4%</td><td style="font-weight:bold">4</td></tr><tr><td>台半</td><td>65.6</td><td style="background:#F8CBCB;color:#1a1a1a">淨值0張（-14）</td><td style="background:#F8CBCB;color:#1a1a1a">淨值-14張</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a">0.74倍</td><td style="background:#A32020;color:#FFFFFF">四面楚歌(首日)，跌破爆量日低點</td><td style="background:#F8CBCB;color:#1a1a1a">跌破半年線(半年線92.08)</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#A32020;color:#FFFFFF">凶多吉少(跌破115/11/18低點67.2)</td><td style="background:#F8CBCB;color:#1a1a1a">弱勢（-38.0%）</td><td style="background:#E4E4E4;color:#1a1a1a">低（34.7%）</td><td style="background:#E4E4E4;color:#000000;font-weight:bold">落後區</td><td style="background:#E4E4E4;color:#1a1a1a">1.2%</td><td style="font-weight:bold">2</td></tr><tr><td>鈦昇</td><td>109</td><td style="background:#F8CBCB;color:#1a1a1a">淨值-40張（-44）</td><td style="background:#F8CBCB;color:#1a1a1a">淨值-44張</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a">0.91倍</td><td style="background:#A32020;color:#FFFFFF">四面楚歌(首日)，跌破爆量日低點</td><td style="background:#F8CBCB;color:#1a1a1a">跌破半年線(半年線180.65)</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#A32020;color:#FFFFFF">凶多吉少(跌破115/11/18低點112.5)</td><td style="background:#F8CBCB;color:#1a1a1a">弱勢（-81.2%）</td><td style="background:#E4E4E4;color:#1a1a1a">低（43.9%）</td><td style="background:#E4E4E4;color:#000000;font-weight:bold">落後區</td><td style="background:#E4E4E4;color:#1a1a1a">0.0%</td><td style="font-weight:bold">2</td></tr><tr><td>光寶科</td><td>207.5</td><td style="background:#F8CBCB;color:#1a1a1a">淨值-237張（-237）</td><td style="background:#F8CBCB;color:#1a1a1a">淨值-237張</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a">0.54倍</td><td style="background:#F8CBCB;color:#1a1a1a">高檔暴跌(全數獲利出清)（貼近10日線0.12%，僅供參考），跌破月線警訊</td><td style="background:#F8CBCB;color:#1a1a1a">跌破半年線(半年線244.97)</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#C6E8C6;color:#1a1a1a">連十買</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a">中性（-16.9%）</td><td style="background:#E4E4E4;color:#1a1a1a">低（48.3%）</td><td style="background:#E4E4E4;color:#000000;font-weight:bold">落後區</td><td style="background:#E4E4E4;color:#1a1a1a">26.0%</td><td style="font-weight:bold">2</td></tr><tr><td>京元電子</td><td>181</td><td style="background:#F8CBCB;color:#1a1a1a">淨值-33張（-43）</td><td style="background:#F8CBCB;color:#1a1a1a">淨值-43張</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a">0.32倍</td><td style="background:#A32020;color:#FFFFFF">四面楚歌(首日)，跌破月線警訊</td><td style="background:#F8CBCB;color:#1a1a1a">跌破半年線(半年線261.88)</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#C6E8C6;color:#1a1a1a">連三買</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#F8CBCB;color:#1a1a1a">弱勢（-67.4%）</td><td style="background:#FCE699;color:#1a1a1a">中（62.1%）</td><td style="background:#E4E4E4;color:#000000;font-weight:bold">落後區</td><td style="background:#E4E4E4;color:#1a1a1a">9.0%</td><td style="font-weight:bold">2</td></tr><tr><td>全新</td><td>313.5</td><td style="background:#F8CBCB;color:#1a1a1a">淨值0張（-5）</td><td style="background:#F8CBCB;color:#1a1a1a">淨值-5張</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a">0.39倍</td><td style="background:#A32020;color:#FFFFFF">四面楚歌(首日)，跌破月線警訊，跌破爆量日低點</td><td style="background:#F8CBCB;color:#1a1a1a">跌破半年線(半年線410.0)</td><td style="background:#F8CBCB;color:#1a1a1a">連四賣</td><td style="background:#C6E8C6;color:#1a1a1a">連七買</td><td style="background:#A32020;color:#FFFFFF">凶多吉少(跌破115/12/02低點331.5)</td><td style="background:#F8CBCB;color:#1a1a1a">弱勢（-20.4%）</td><td style="background:#E4E4E4;color:#1a1a1a">低（39.0%）</td><td style="background:#E4E4E4;color:#000000;font-weight:bold">落後區</td><td style="background:#E4E4E4;color:#1a1a1a">14.6%</td><td style="font-weight:bold">2</td></tr><tr><td>台燿</td><td>746</td><td style="background:#F8CBCB;color:#1a1a1a">淨值-41張（-37）</td><td style="background:#F8CBCB;color:#1a1a1a">淨值-37張</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a">0.16倍</td><td style="background:#A32020;color:#FFFFFF">四面楚歌(首日)，跌破月線警訊，跌破爆量日低點</td><td style="background:#F8CBCB;color:#1a1a1a">跌破半年線(半年線1353.35)</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#F8CBCB;color:#1a1a1a">連七賣</td><td style="background:#A32020;color:#FFFFFF">凶多吉少(跌破115/11/30低點763.0)</td><td style="background:#F8CBCB;color:#1a1a1a">弱勢（-84.2%）</td><td style="background:#FCE699;color:#1a1a1a">中（55.3%）</td><td style="background:#E4E4E4;color:#000000;font-weight:bold">落後區</td><td style="background:#E4E4E4;color:#1a1a1a">6.3%</td><td style="background:#F8CBCB;color:#1a1a1a;font-weight:bold">1</td></tr><tr><td>台積電</td><td>2155</td><td style="background:#F8CBCB;color:#1a1a1a">淨值-646張（-215）</td><td style="background:#F8CBCB;color:#1a1a1a">淨值-215張</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a">0.82倍</td><td style="background:#A32020;color:#FFFFFF">四面楚歌(首日)，跌破月線警訊</td><td style="background:#F8CBCB;color:#1a1a1a">跌破半年線(半年線2376.12)</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#F8CBCB;color:#1a1a1a">連四賣</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a">中性（-18.3%）</td><td style="background:#FCE699;color:#1a1a1a">中（50.2%）</td><td style="background:#E4E4E4;color:#000000;font-weight:bold">落後區</td><td style="background:#E4E4E4;color:#1a1a1a">36.3%</td><td style="background:#F8CBCB;color:#1a1a1a;font-weight:bold">1</td></tr><tr><td>台達電</td><td>1080</td><td style="background:#F8CBCB;color:#1a1a1a">淨值-95張（-43）</td><td style="background:#F8CBCB;color:#1a1a1a">淨值-43張</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a">0.59倍</td><td style="background:#A32020;color:#FFFFFF">四面楚歌(首日)，跌破月線警訊</td><td style="background:#F8CBCB;color:#1a1a1a">跌破半年線(半年線1667.08)</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#F8CBCB;color:#1a1a1a">弱勢（-23.8%）</td><td style="background:#FCE699;color:#1a1a1a">中（63.3%）</td><td style="background:#E4E4E4;color:#000000;font-weight:bold">落後區</td><td style="background:#E4E4E4;color:#1a1a1a">33.0%</td><td style="background:#F8CBCB;color:#1a1a1a;font-weight:bold">1</td></tr><tr><td>聯發科</td><td>3765</td><td style="background:#F8CBCB;color:#1a1a1a">淨值-43張（-4）</td><td style="background:#F8CBCB;color:#1a1a1a">淨值-4張</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a">0.69倍</td><td style="background:#A32020;color:#FFFFFF">四面楚歌(首日)，跌破月線警訊</td><td style="background:#F8CBCB;color:#1a1a1a">跌破半年線(半年線4115.83)</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a">中性（-8.4%）</td><td style="background:#E4E4E4;color:#1a1a1a">低（36.8%）</td><td style="background:#E4E4E4;color:#000000;font-weight:bold">落後區</td><td style="background:#E4E4E4;color:#1a1a1a">44.4%</td><td style="background:#F8CBCB;color:#1a1a1a;font-weight:bold">1</td></tr><tr><td>奇鋐</td><td>2570</td><td style="background:#F8CBCB;color:#1a1a1a">淨值-18張（-9）</td><td style="background:#F8CBCB;color:#1a1a1a">淨值-9張</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a">0.96倍</td><td style="background:#A32020;color:#FFFFFF">四面楚歌(首日)，跌破月線警訊</td><td style="background:#F8CBCB;color:#1a1a1a">跌破半年線(半年線2870.62)</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#C6E8C6;color:#1a1a1a">連八買</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#F8CBCB;color:#1a1a1a">弱勢（-63.4%）</td><td style="background:#E4E4E4;color:#1a1a1a">低（42.1%）</td><td style="background:#E4E4E4;color:#000000;font-weight:bold">落後區</td><td style="background:#E4E4E4;color:#1a1a1a">26.2%</td><td style="background:#F8CBCB;color:#1a1a1a;font-weight:bold">1</td></tr><tr><td>世芯-KY</td><td>4075</td><td style="background:#F8CBCB;color:#1a1a1a">淨值-9張（-8）</td><td style="background:#F8CBCB;color:#1a1a1a">淨值-8張</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a">0.66倍</td><td style="background:#F8CBCB;color:#1a1a1a">獲利減碼，跌破爆量日低點</td><td style="background:#E4E4E4;color:#1a1a1a">季線之上不看半年線</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#C6E8C6;color:#1a1a1a">連五買</td><td style="background:#A32020;color:#FFFFFF">凶多吉少(跌破115/12/04低點4190.0)</td><td style="background:#E4E4E4;color:#1a1a1a">中性（-14.5%）</td><td style="background:#E4E4E4;color:#1a1a1a">低（29.8%）</td><td style="background:#E4E4E4;color:#000000;font-weight:bold">落後區</td><td style="background:#E4E4E4;color:#1a1a1a">44.4%</td><td style="background:#F8CBCB;color:#1a1a1a;font-weight:bold">1</td></tr></tbody>
+    <tbody><tr><td>全新</td><td>331.5</td><td style="background:#C6E8C6;color:#1a1a1a">淨值13張（17）</td><td style="background:#C6E8C6;color:#1a1a1a">淨值17張</td><td style="background:#1E7B34;color:#FFFFFF;font-weight:bold">4</td><td style="background:#FCE699;color:#1a1a1a">2.85倍</td><td style="background:#C6E8C6;color:#1a1a1a">跌深急彈(站穩十日)，觸及月線並站上</td><td style="background:#F8CBCB;color:#1a1a1a">跌破半年線(半年線409.83)</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a">中性（2.3%）</td><td style="background:#E4E4E4;color:#1a1a1a">低（37.8%）</td><td style="background:#E4E4E4;color:#000000;font-weight:bold">落後區</td><td style="background:#E4E4E4;color:#1a1a1a">19.4%</td><td style="background:#C6E8C6;color:#1a1a1a;font-weight:bold">6</td></tr><tr><td>光寶科</td><td>211.5</td><td style="background:#C6E8C6;color:#1a1a1a">淨值15張（20）</td><td style="background:#C6E8C6;color:#1a1a1a">淨值20張</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a">0.74倍</td><td style="background:#C6E8C6;color:#1a1a1a">跌深急彈(站穩十日)，觸及月線並站上</td><td style="background:#F8CBCB;color:#1a1a1a">跌破半年線(半年線244.91)</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#C6E8C6;color:#1a1a1a">連十一買</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a">中性（-18.6%）</td><td style="background:#E4E4E4;color:#1a1a1a">低（48.8%）</td><td style="background:#E4E4E4;color:#000000;font-weight:bold">落後區</td><td style="background:#E4E4E4;color:#1a1a1a">23.2%</td><td style="font-weight:bold">4</td></tr><tr><td>台燿</td><td>692</td><td style="background:#C6E8C6;color:#1a1a1a">淨值28張（31）</td><td style="background:#C6E8C6;color:#1a1a1a">淨值31張</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#FCE699;color:#1a1a1a">3.49倍</td><td style="background:#F8CBCB;color:#1a1a1a">四面楚歌(空頭觀察，跌破第二日)</td><td style="background:#F8CBCB;color:#1a1a1a">跌破半年線(半年線1347.2)</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a">中性（-9.6%）</td><td style="background:#E4E4E4;color:#1a1a1a">低（44.2%）</td><td style="background:#E4E4E4;color:#000000;font-weight:bold">落後區</td><td style="background:#E4E4E4;color:#1a1a1a">27.8%</td><td style="font-weight:bold">5</td></tr><tr><td>台積電</td><td>2140</td><td style="background:#C6E8C6;color:#1a1a1a;font-weight:bold">淨值496張（237）</td><td style="background:#C6E8C6;color:#1a1a1a">淨值237張</td><td style="background:#1E7B34;color:#FFFFFF;font-weight:bold">5</td><td style="background:#E4E4E4;color:#1a1a1a">0.83倍</td><td style="background:#F8CBCB;color:#1a1a1a">四面楚歌(空頭觀察，跌破第二日)</td><td style="background:#F8CBCB;color:#1a1a1a">跌破半年線(半年線2374.58)</td><td style="background:#F8CBCB;color:#1a1a1a">連三賣</td><td style="background:#F8CBCB;color:#1a1a1a">連五賣</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#C6E8C6;color:#1a1a1a">強勢（23.4%）</td><td style="background:#FCE699;color:#1a1a1a">中（51.9%）</td><td style="background:#BBD6F0;color:#000000;font-weight:bold">改善區</td><td style="background:#E4E4E4;color:#1a1a1a">58.7%</td><td style="background:#C6E8C6;color:#1a1a1a;font-weight:bold">6</td></tr><tr><td>友達</td><td>24.85</td><td style="background:#C6E8C6;color:#1a1a1a;font-weight:bold">淨值323張（222）</td><td style="background:#C6E8C6;color:#1a1a1a">淨值222張</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a">0.74倍</td><td style="background:#F8CBCB;color:#1a1a1a">四面楚歌(空頭觀察，跌破第二日)</td><td style="background:#F8CBCB;color:#1a1a1a">跌破半年線(半年線28.96)</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#F8CBCB;color:#1a1a1a">連六賣</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a">中性（6.3%）</td><td style="background:#FCE699;color:#1a1a1a">中（66.1%）</td><td style="background:#E4E4E4;color:#000000;font-weight:bold">落後區</td><td style="background:#E4E4E4;color:#1a1a1a">23.8%</td><td style="font-weight:bold">2</td></tr><tr><td>京元電子</td><td>177.5</td><td style="background:#C6E8C6;color:#1a1a1a;font-weight:bold">淨值257張（208）</td><td style="background:#C6E8C6;color:#1a1a1a">淨值208張</td><td style="background:#1E7B34;color:#FFFFFF;font-weight:bold">5</td><td style="background:#E4E4E4;color:#1a1a1a">1.76倍</td><td style="background:#F8CBCB;color:#1a1a1a">四面楚歌(空頭觀察，跌破第二日)</td><td style="background:#F8CBCB;color:#1a1a1a">跌破半年線(半年線261.0)</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#C6E8C6;color:#1a1a1a;font-weight:bold">連四買，與融資餘額背離</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#C6E8C6;color:#1a1a1a">強勢（31.5%）</td><td style="background:#FCE699;color:#1a1a1a">中（51.2%）</td><td style="background:#BBD6F0;color:#000000;font-weight:bold">改善區</td><td style="background:#E4E4E4;color:#1a1a1a">33.0%</td><td style="background:#C6E8C6;color:#1a1a1a;font-weight:bold">7</td></tr><tr><td>旺宏</td><td>67.7</td><td style="background:#C6E8C6;color:#1a1a1a;font-weight:bold">淨值178張（111）</td><td style="background:#C6E8C6;color:#1a1a1a">淨值111張</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a">1.0倍</td><td style="background:#F8CBCB;color:#1a1a1a">四面楚歌(空頭觀察，跌破第二日)</td><td style="background:#F8CBCB;color:#1a1a1a">跌破半年線(半年線114.76)</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#F8CBCB;color:#1a1a1a">連五賣</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a">中性（16.5%）</td><td style="background:#FCE699;color:#1a1a1a">中（52.4%）</td><td style="background:#E4E4E4;color:#000000;font-weight:bold">落後區</td><td style="background:#E4E4E4;color:#1a1a1a">22.8%</td><td style="font-weight:bold">4</td></tr><tr><td>燿華</td><td>39.55</td><td style="background:#C6E8C6;color:#1a1a1a;font-weight:bold">淨值135張（134）</td><td style="background:#C6E8C6;color:#1a1a1a">淨值134張</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a">0.91倍</td><td style="background:#E4E4E4;color:#1a1a1a">首月喘息(守住十日)</td><td style="background:#F8CBCB;color:#1a1a1a">跌破半年線(半年線43.98)</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#F8CBCB;color:#1a1a1a">弱勢（-26.2%）</td><td style="background:#E4E4E4;color:#1a1a1a">低（48.8%）</td><td style="background:#E4E4E4;color:#000000;font-weight:bold">落後區</td><td style="background:#E4E4E4;color:#1a1a1a">5.9%</td><td style="font-weight:bold">3</td></tr><tr><td>台達電</td><td>1080</td><td style="background:#C6E8C6;color:#1a1a1a;font-weight:bold">淨值123張（69）</td><td style="background:#C6E8C6;color:#1a1a1a">淨值69張</td><td style="background:#1E7B34;color:#FFFFFF;font-weight:bold">5</td><td style="background:#E4E4E4;color:#1a1a1a">0.83倍</td><td style="background:#F8CBCB;color:#1a1a1a">四面楚歌(空頭觀察，跌破第二日)</td><td style="background:#F8CBCB;color:#1a1a1a">跌破半年線(半年線1657.62)</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a">中性（15.3%）</td><td style="background:#FCE699;color:#1a1a1a">中（51.0%）</td><td style="background:#E4E4E4;color:#000000;font-weight:bold">落後區</td><td style="background:#E4E4E4;color:#1a1a1a">47.0%</td><td style="background:#C6E8C6;color:#1a1a1a;font-weight:bold">6</td></tr><tr><td>台半</td><td>67.3</td><td style="background:#F8CBCB;color:#1a1a1a">淨值0張（14）</td><td style="background:#C6E8C6;color:#1a1a1a">淨值14張</td><td style="background:#1E7B34;color:#FFFFFF;font-weight:bold">5</td><td style="background:#E4E4E4;color:#1a1a1a">0.83倍</td><td style="background:#F8CBCB;color:#1a1a1a">四面楚歌(空頭觀察，跌破第二日)</td><td style="background:#F8CBCB;color:#1a1a1a">跌破半年線(半年線91.8)</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#C6E8C6;color:#1a1a1a">強勢（40.9%）</td><td style="background:#E4E4E4;color:#1a1a1a">低（31.8%）</td><td style="background:#BBD6F0;color:#000000;font-weight:bold">改善區</td><td style="background:#E4E4E4;color:#1a1a1a">1.0%</td><td style="font-weight:bold">5</td></tr><tr><td>鈦昇</td><td>117</td><td style="background:#F8CBCB;color:#1a1a1a">淨值0張（-1）</td><td style="background:#F8CBCB;color:#1a1a1a">淨值-1張</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a">1.06倍</td><td style="background:#E4E4E4;color:#1a1a1a">反彈修正(十日未破)</td><td style="background:#F8CBCB;color:#1a1a1a">跌破半年線(半年線179.7)</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#C6E8C6;color:#1a1a1a">強勢（53.6%）</td><td style="background:#E4E4E4;color:#1a1a1a">低（36.1%）</td><td style="background:#BBD6F0;color:#000000;font-weight:bold">改善區</td><td style="background:#E4E4E4;color:#1a1a1a">12.1%</td><td style="font-weight:bold">3</td></tr><tr><td>聯發科</td><td>3785</td><td style="background:#C6E8C6;color:#1a1a1a;font-weight:bold">淨值82張（84）</td><td style="background:#C6E8C6;color:#1a1a1a">淨值84張</td><td style="background:#C6E8C6;color:#1a1a1a;font-weight:bold">2</td><td style="background:#E4E4E4;color:#1a1a1a">0.7倍</td><td style="background:#F8CBCB;color:#1a1a1a">四面楚歌(空頭觀察，跌破第二日)</td><td style="background:#F8CBCB;color:#1a1a1a">跌破半年線(半年線4112.21)</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#F8CBCB;color:#1a1a1a">連三賣</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a">中性（0.8%）</td><td style="background:#E4E4E4;color:#1a1a1a">低（34.5%）</td><td style="background:#E4E4E4;color:#000000;font-weight:bold">落後區</td><td style="background:#E4E4E4;color:#1a1a1a">47.8%</td><td style="font-weight:bold">4</td></tr><tr><td>奇鋐</td><td>2620</td><td style="background:#C6E8C6;color:#1a1a1a">淨值67張（48）</td><td style="background:#C6E8C6;color:#1a1a1a">淨值48張</td><td style="background:#C6E8C6;color:#1a1a1a;font-weight:bold">2</td><td style="background:#E4E4E4;color:#1a1a1a">1.02倍</td><td style="background:#F8CBCB;color:#1a1a1a">四面楚歌(空頭觀察，跌破第二日)</td><td style="background:#F8CBCB;color:#1a1a1a">跌破半年線(半年線2872.42)</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a">中性（5.5%）</td><td style="background:#E4E4E4;color:#1a1a1a">低（31.4%）</td><td style="background:#E4E4E4;color:#000000;font-weight:bold">落後區</td><td style="background:#E4E4E4;color:#1a1a1a">54.0%</td><td style="font-weight:bold">3</td></tr><tr><td>世芯-KY</td><td>4125</td><td style="background:#C6E8C6;color:#A32020;font-weight:bold">淨值1張（-2）</td><td style="background:#F8CBCB;color:#1a1a1a">淨值-2張</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a">0.72倍</td><td style="background:#F8CBCB;color:#1a1a1a">獲利減碼（貼近5日線0.32%，僅供參考）</td><td style="background:#E4E4E4;color:#1a1a1a">季線之上不看半年線</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#C6E8C6;color:#1a1a1a">連六買</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a">中性（-17.1%）</td><td style="background:#E4E4E4;color:#1a1a1a">低（29.5%）</td><td style="background:#E4E4E4;color:#000000;font-weight:bold">落後區</td><td style="background:#E4E4E4;color:#1a1a1a">44.3%</td><td style="font-weight:bold">2</td></tr><tr><td>群創</td><td>34.35</td><td style="background:#F8CBCB;color:#1a1a1a">淨值-509張（-345）</td><td style="background:#F8CBCB;color:#1a1a1a">淨值-345張</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a">0.98倍</td><td style="background:#F8CBCB;color:#1a1a1a">四面楚歌(空頭觀察，跌破第二日)（貼近10日線0.15%，僅供參考）</td><td style="background:#F8CBCB;color:#1a1a1a">跌破半年線(半年線48.64)</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#F8CBCB;color:#1a1a1a">連四賣</td><td style="background:#E4E4E4;color:#1a1a1a"></td><td style="background:#E4E4E4;color:#1a1a1a">中性（18.3%）</td><td style="background:#FCE699;color:#1a1a1a">中（63.7%）</td><td style="background:#E4E4E4;color:#000000;font-weight:bold">落後區</td><td style="background:#E4E4E4;color:#1a1a1a">29.5%</td><td style="background:#F8CBCB;color:#1a1a1a;font-weight:bold">1</td></tr></tbody>
   </table>
 </div>
 
@@ -1196,9 +1683,10 @@
 <script>
 (function () {
   try {
-    if (localStorage.getItem('entry_acct') === 'y') document.getElementById('acct-y').checked = true;
-    ['acct-s', 'acct-y'].forEach(function (id) {
-      document.getElementById(id).addEventListener('change', function () { localStorage.setItem('entry_acct', id === 'acct-y' ? 'y' : 's'); });
+    var a = localStorage.getItem('entry_acct');
+    if (a === 'y' || a === 'e') document.getElementById('acct-' + a).checked = true;
+    ['acct-s', 'acct-y', 'acct-e'].forEach(function (id) {
+      document.getElementById(id).addEventListener('change', function () { localStorage.setItem('entry_acct', id.slice(5)); });
     });
   } catch (e) {}
 })();
@@ -1219,7 +1707,7 @@ window.addEventListener('message', function (e) {
 <script>
 /* 2026/11/04：自動換成最新版(publish_entry_report.py 上傳時補的) */
 (function () {
-  var V = '20261207-131757';
+  var V = '20261208-131814';
   function check() {
     fetch('entry-version.json?t=' + Date.now(), { cache: 'no-store' })
       .then(function (r) { return r.json(); })
