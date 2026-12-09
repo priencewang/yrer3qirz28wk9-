@@ -318,7 +318,7 @@
       <div class="trend-legend">
         <span><i class="bx" style="background:var(--gain)"></i>當天賣出賺</span>
         <span><i class="bx" style="background:var(--loss)"></i>當天賣出賠</span>
-        <span><i class="ln" style="background:var(--trend-cum)"></i>累積</span>
+        <span><i class="ln" style="background:var(--trend-cum)"></i>區間累積</span>
         <span><i class="bx" style="background:var(--gridline)"></i>還沒有紀錄的期間</span>
       </div>
       <div class="trend-note" id="trend-note"></div>
@@ -432,11 +432,11 @@
     } else if (range === 'ytd') start = end.slice(0, 4) + '-01-01';
     else start = iso(T(end) - (+range) * DAY);
     const S = acc.snaps.filter(s => s.date >= start && s.date <= end);
-    // 累積已實現：從有紀錄那天一路累加(不是從區間開頭歸零)
+    // 累積已實現：2026/12/09 RAY要求改成從區間第一天的0開始累加(原本從有紀錄那天一路加，看單月時長條被壓扁)
     let cum = 0;
     const R = [];
-    acc.realized.forEach(r => { cum += r.pnl; if (r.date >= start && r.date <= end) R.push(Object.assign({ cum }, r)); });
-    const cumBefore = (() => { let c = 0; acc.realized.forEach(r => { if (r.date < start) c += r.pnl; }); return c; })();
+    acc.realized.forEach(r => { if (r.date >= start && r.date <= end) { cum += r.pnl; R.push(Object.assign({ cum }, r)); } });
+    const cumBefore = 0;
     V = { start, end, S, R, cumBefore, t0: T(start), t1: T(end) };
   }
 
@@ -636,7 +636,7 @@
   function cumAt(date) {
     if (!acc.realized_from || date < acc.realized_from) return null;
     let c = 0;
-    acc.realized.forEach(r => { if (r.date <= date) c += r.pnl; });
+    acc.realized.forEach(r => { if (r.date >= V.start && r.date <= date) c += r.pnl; });
     return c;
   }
   let lastPtr = 'touch', expandedDate = null, lastShow = null, lastBest = null;
@@ -689,7 +689,7 @@
         (showAll ? r.items : r.items.slice(0, 6)).forEach(it => { html += '<div class="tt-row"><span class="k">　' + esc(it.name) + '</span><b class="' + dirCls(it.pnl) + '">' + signMoney(it.pnl) + '</b></div>'; });
         if (!showAll && r.items.length > 6) html += '<div class="tt-row"><span class="k tt-more" data-date="' + best + '">　…還有 ' + (r.items.length - 6) + ' 筆，點我展開</span><b></b></div>';
       }
-      html += '<div class="tt-row"><span class="k"><i style="background:' + tok('--trend-cum') + '"></i>累積已實現</span><b class="' + dirCls(c) + '">' + signMoney(c) + '</b></div>';
+      html += '<div class="tt-row"><span class="k"><i style="background:' + tok('--trend-cum') + '"></i>區間累積已實現</span><b class="' + dirCls(c) + '">' + signMoney(c) + '</b></div>';
       if (r && r.items && r.items.length && document.querySelector('#rp-days .acc-item[data-date="' + best + '"]')) html += '<div class="tt-row"><span class="k tt-jump" data-date="' + best + '">' + (lastPtr === 'mouse' ? '點圖看這天的賣出明細 ↓' : '看這天的賣出明細 ↓') + '</span><b></b></div>';
       lastBest = best;
     }
