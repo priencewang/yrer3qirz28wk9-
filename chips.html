@@ -140,6 +140,8 @@ h1{font-size:21px;margin:6px 0 2px}
 .cm .cr .bt i{position:absolute;top:0;bottom:0;border-radius:6px}
 .cm .cr .v{text-align:right;font-weight:700;white-space:nowrap}
 .cm .cr.best .n{color:var(--ink);font-weight:700}
+.cm .cr .n{cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.cm .cr.op .n{color:var(--accent)}
 .cm .cr .star{color:#e0a100;margin-left:3px}
 </style></head><body>
 <div class="wrap">
@@ -628,7 +630,7 @@ function renderFocus(){
 // 2026/12/04 RAY要求：自選比較表。持股依產業分類方便挑，任選幾檔，每個籌碼項目一塊、每檔一條，★＝那一項比較好
 const CMP_MAX = 8;
 let CMP = []; try { CMP = JSON.parse(st('chip_cmp') || '[]').filter(c => DATA.stocks.some(s => s.code === c)); } catch (e) {}
-let cmpOpen = st('chip_cmp_open') === '1', cmpPick = !CMP.length, cmpQ = '';
+let cmpOpen = st('chip_cmp_open') === '1', cmpPick = !CMP.length, cmpQ = '', cmpDet = null; // cmpDet＝點開細部的「項目序號|代碼」(2026/12/09 RAY要求)
 const indShort = t => (t || '未分類').replace(/^\d+\.\s*/, '');
 function cmpGroups(){
   const g = new Map(), add = (k, s) => { if (!g.has(k)) g.set(k, []); g.get(k).push(s); };
@@ -677,7 +679,7 @@ function renderCmp(){
   if (SS.length < 2) body = `<div class="empty">${SS.length ? '再挑一檔以上就能比較' : '先挑兩檔以上的股票'}</div>`;
   else {
     const win = new Map(SS.map(s => [s.code, 0]));
-    const blocks = CMPM().map(m => {
+    const blocks = CMPM().map((m, mi) => {
       const vs = SS.map(s => { const v = m.v(s); return v === undefined || v === null || isNaN(v) ? null : +v; });
       const ok = vs.filter(v => v !== null);
       if (!ok.length) return '';
@@ -685,15 +687,16 @@ function renderCmp(){
       const allSame = ok.every(v => v === ok[0]);
       const mx = Math.max(1e-9, ...ok.map(Math.abs)), signed = m.sg !== 0;
       const rows = SS.map((s, i) => { const v = vs[i];
-        if (v === null) return `<div class="cr"><span class="n">${s.name}</span><span class="bt"></span><span class="v" style="color:var(--ink3);font-weight:400">沒資料</span></div>`;
+        const dk = mi + '|' + s.code, dd = cmpDet === dk ? detail(s) : '';
+        if (v === null) return `<div class="cr${dd ? ' op' : ''}"><span class="n" data-k="${dk}">${s.name}</span><span class="bt"></span><span class="v" style="color:var(--ink3);font-weight:400">沒資料</span></div>${dd}`;
         const best = bestV !== null && !allSame && v === bestV; if (best) win.set(s.code, win.get(s.code) + 1);
         const c = !signed ? 'var(--accent)' : v > 0 ? 'var(--buy)' : v < 0 ? 'var(--sell)' : 'var(--ink3)';
         const w = signed ? Math.abs(v) / mx * 50 : Math.abs(v) / mx * 100;
         const bar = signed ? `<span class="z"></span>${v ? `<i style="${v > 0 ? 'left:50%' : 'right:50%'};width:${w}%;background:${c}"></i>` : ''}` : `<i style="left:0;width:${w}%;background:${c}"></i>`;
-        return `<div class="cr${best ? ' best' : ''}"><span class="n">${s.name}</span><span class="bt">${bar}</span><span class="v" style="color:${c}">${m.f(v, s)}${best ? '<span class="star">★</span>' : ''}</span></div>`; }).join('');
+        return `<div class="cr${best ? ' best' : ''}${dd ? ' op' : ''}"><span class="n" data-k="${dk}">${s.name}</span><span class="bt">${bar}</span><span class="v" style="color:${c}">${m.f(v, s)}${best ? '<span class="star">★</span>' : ''}</span></div>${dd}`; }).join('');
       return `<div class="cm"><div class="ct">${m.t}<small>${m.s}</small></div>${rows}</div>`; }).join('');
     const rank = SS.slice().sort((a, b) => win.get(b.code) - win.get(a.code));
-    body = `<div class="cmp-win">★ 比較好的項目數：${rank.map(s => `<b>${s.name}</b> ${win.get(s.code)} 項`).join('｜')}<br><span style="font-size:11px;color:var(--ink3)">只是數哪一檔在幾個項目比較好，每項一樣重，不是正式評分；同分或只有一檔有資料的項目不給★。紅＝買超／增加、綠＝賣超／減少。</span></div>${blocks}`;
+    body = `<div class="cmp-win">★ 比較好的項目數：${rank.map(s => `<b>${s.name}</b> ${win.get(s.code)} 項`).join('｜')}<br><span style="font-size:11px;color:var(--ink3)">只是數哪一檔在幾個項目比較好，每項一樣重，不是正式評分；同分或只有一檔有資料的項目不給★。紅＝買超／增加、綠＝賣超／減少。點股票名字看那一檔的近10日法人買賣超、融資借券、集保等細部，再點一次收起。</span></div>${blocks}`;
   }
   box.innerHTML = `<div class="panel" style="--lw:${LW()}">${sel}${pick}${body}</div>`;
   const save = () => { st('chip_cmp', JSON.stringify(CMP)); renderCmp(); };
@@ -703,6 +706,8 @@ function renderCmp(){
   box.querySelectorAll('.cps button').forEach(b => b.onclick = () => { const c = b.dataset.c;
     if (CMP.includes(c)) CMP = CMP.filter(x => x !== c); else if (CMP.length < CMP_MAX) CMP.push(c); else { alert(`最多比較 ${CMP_MAX} 檔`); return; }
     save(); });
+  box.querySelectorAll('.cm .cr .n').forEach(e => e.onclick = () => { cmpDet = cmpDet === e.dataset.k ? null : e.dataset.k; renderCmp(); });
+  box.querySelectorAll('.cm .dlbtn').forEach(b => b.onclick = e => { e.stopPropagation(); showDl = !showDl; renderCmp(); });
   const qi = $('cmp-q'); if (qi) qi.oninput = e => { cmpQ = e.target.value; const pos = e.target.selectionStart; renderCmp(); const n = $('cmp-q'); n.focus(); n.setSelectionRange(pos, pos); };
 }
 $('cmp-btn').onclick = () => { cmpOpen = !cmpOpen; st('chip_cmp_open', cmpOpen ? '1' : '0'); renderCmp(); };
