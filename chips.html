@@ -103,6 +103,9 @@ h1{font-size:21px;margin:6px 0 2px}
 .ai .rk{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--card);font-weight:800;align-items:center;justify-content:center;margin-right:8px}
 .ai .hd{display:flex;align-items:center;font-size:15px;font-weight:700}
 .ai .hd small{font-weight:400;color:var(--ink3);margin-left:6px;font-size:12px}
+.wbtn{margin-left:auto;flex:none;border:1px solid var(--line);background:transparent;color:var(--ink2);border-radius:999px;padding:4px 10px;font-size:12px;font-family:inherit;cursor:pointer}
+.wbtn.on{background:var(--buy);border-color:var(--buy);color:#fff;font-weight:700}
+.wnote{font-size:12px;color:var(--ink3);margin:6px 0 0;line-height:1.6}
 .ai p{margin:8px 0 6px;line-height:1.65;color:var(--ink2);font-size:13.5px}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{font-size:11.5px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--ink2)}
@@ -489,12 +492,13 @@ function buildPanel(c, sv){
     if (!A || !A.picks || !A.picks.length) html += `<div class="empty">AI還沒產出今天的分析（每天17:30抓完籌碼後跑一次）。</div>`;
     else {
       html += `<p style="color:var(--ink2);font-size:12.5px;margin:6px 0 0">${A.date === DATA.date ? '' : '⚠️ 這份是 ' + A.date + ' 的資料分析的，'}${FM ? `候選 ${A.candidates || ''} 檔＝全市場各格買方前5合起來，` : ''}只根據法人籌碼（今天、近5日、連續天數），不看新聞跟基本面，請當參考。${A.summary ? '<br>' + A.summary : ''}</p>`;
+      html += wNote();
       A.picks.slice(0, FOC ? FOC.lim : 99).forEach((p, i) => {
         const s = (FOC ? (FM ? MK.stocks[p.code] : DATA.stocks.find(x => x.code === p.code)) : aiStock(p.code)) || {};
         const sk = (n, cap, w) => n ? `<span class="chip ${n > 0 ? 'b' : 's'}">${w}連${dayTxt(n, cap)}${n > 0 ? '買' : '賣'}</span>` : '';
         // 2026/11/26 RAY要求：AI前五名卡片點一下展開近10日法人買賣超(跟其他格點開個股同一個detail())
         const op = openCode === KEYP + p.code && s.code;
-        html += `<div class="ai" data-code="${KEYP}${p.code}" style="cursor:pointer"><div class="hd"><span class="rk">${i + 1}</span>${p.name || s.name}<small>${p.code}</small></div><p>${p.reason}</p>
+        html += `<div class="ai" data-code="${KEYP}${p.code}" style="cursor:pointer"><div class="hd"><span class="rk">${i + 1}</span>${p.name || s.name}<small>${p.code}</small>${wBtn(p.code, p.name || s.name)}</div><p>${p.reason}</p>
           <div class="chips"><span class="chip ${s.f >= 0 ? 'b' : 's'}">外資今天 ${sg(s.f || 0)}張</span><span class="chip ${s.t >= 0 ? 'b' : 's'}">投信今天 ${sg(s.t || 0)}張</span>${sk(s.fs, s.fcap, '外資')}${sk(s.ts, s.tcap, '投信')}</div>
           ${s.code ? `<div style="font-size:12px;color:var(--ink3);margin-top:6px">${op ? '收起 ▴' : '點我看近10日法人買賣超 ▾'}</div>` : ''}${op ? detail(s) : ''}</div>`;
       });
@@ -550,7 +554,35 @@ function buildPanel(c, sv){
 function bindRows(el, again){
   el.querySelectorAll('.dlbtn').forEach(b => b.onclick = e => { e.stopPropagation(); showDl = !showDl; again(); });
   el.querySelectorAll('.row, .ai[data-code]').forEach(r => r.onclick = () => { openCode = openCode === r.dataset.code ? null : r.dataset.code; again(); });
+  el.querySelectorAll('.wbtn').forEach(b => b.onclick = e => { e.stopPropagation(); wToggle(b.dataset.w, b.dataset.n); });
 }
+// ---- 2026/12/10 RAY要求：AI前五名可勾「盤中追蹤」，漲到3%／5%／7%由Cloudflare中繼站(twse_quote_worker.js)推播 ----
+// 清單存在中繼站(只存當天，隔天自動清空)，所以手機、電腦看到的是同一份
+const W_URL = 'https://q7x2-tw-quote.priencewang.workers.dev/watch';
+let WATCH = null, wErr = '', wBusy = false;
+const wRe = () => FOCUS_MODE ? renderFocus() : renderPanel();
+async function wCall(q){
+  try { const r = await fetch(W_URL + (q || '') + (q ? '&' : '?') + '_=' + Date.now(), { cache: 'no-store' }); const j = await r.json();
+    if (j.error) wErr = j.error; else { WATCH = j.codes || {}; wErr = ''; } }
+  catch (e) { wErr = '連不上中繼站（新版還沒部署？）'; }
+}
+function wBtn(code, name){
+  const on = WATCH && WATCH[code];
+  return `<button class="wbtn${on ? ' on' : ''}" data-w="${code}" data-n="${(name || '').replace(/"/g, '')}">${on ? '🔔 追蹤中' : '🔔 盤中追蹤'}</button>`;
+}
+function wNote(){
+  if (wErr) return `<div class="wnote">⚠️ 盤中追蹤：${wErr}</div>`;
+  const L = Object.entries(WATCH || {});
+  if (!L.length) return `<div class="wnote">按股票右邊「🔔 盤中追蹤」，今天漲到 3%／5%／7% 會推播到手機（只追蹤當天）。</div>`;
+  return `<div class="wnote">🔔 今天盤中追蹤：${L.map(([c, v]) => (v.name || c) + (v.fired && v.fired.length ? `（已通知+${Math.max(...v.fired)}%）` : '')).join('、')}</div>`;
+}
+async function wToggle(code, name){
+  if (wBusy) return; wBusy = true;
+  const on = WATCH && WATCH[code];
+  await wCall(on ? '?del=' + code : '?add=' + code + '&name=' + encodeURIComponent(name || ''));
+  wBusy = false; wRe();
+}
+wCall('').then(wRe);
 function renderPanel(scroll){
   if (FOCUS_MODE) return renderFocus();
   if (!visCats().some(x => x.id === cat)) cat = 'both_buy';
