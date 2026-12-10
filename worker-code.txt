@@ -4,59 +4,165 @@
 // 用法：https://<你的worker網址>/?codes=3711,8021,2408
 // 回傳：{"time":"13:25:05","quotes":{"3711":{"p":523,"src":"成交"},...}}
 // 安全：只接受股票代碼(數字/英文，最多120檔)，只讓RAY的GitHub Pages網站讀，不能拿來當萬用轉送站。
+//
+// 2026/12/10新增「盤中漲幅追蹤」(RAY要求)：
+//   持股籌碼頁AI前五名按「🔔 盤中追蹤」→ 呼叫 /watch?add=代碼&name=名稱 存進KV(只存當天)
+//   Cloudflare每分鐘自動跑 scheduled()：開盤時間查追蹤股票的股價，
+//   跟昨收比漲到 3%／5%／7% 就用ntfy推播(每一關當天只通知一次，同一分鐘的合成一則)。
+//   需要在Cloudflare設定：KV綁定名稱 WATCH、變數 NTFY_TOPIC、Cron「* 1-5 * * 1-5」(UTC，＝台北9~13點)。
+//   其他網址：/watch(看今天追蹤清單)、/watch?del=代碼、/watch?test=1(送一則測試通知)、/watch?run=1(立刻檢查一次)
 
 const ALLOW_ORIGIN = 'https://priencewang.github.io';
+const LEVELS = [3, 5, 7];   // 漲幅門檻(%)，要改就改這裡
+
+// 台北時間(UTC+8)
+function tpe() {
+  const d = new Date(Date.now() + 8 * 3600e3);
+  return { date: d.toISOString().slice(0, 10), hm: d.toISOString().slice(11, 16), dow: d.getUTCDay() };
+}
+
+// 向證交所查報價(上市上櫃都問)，回傳 {代碼:{p,src,w,y}}
+async function fetchQuotes(codes, errs) {
+  const keys = codes.flatMap(c => ['tse_' + c + '.tw', 'otc_' + c + '.tw']);
+  const quotes = {};
+  let time = '';
+  // 一次問太多證交所會回空的，分批每批60個
+  for (let i = 0; i < keys.length; i += 60) {
+    const api = 'https://mis.twse.com.tw/stock/api/getStockInfo.jsp?json=1&delay=0&_=' + Date.now() +
+      '&ex_ch=' + encodeURIComponent(keys.slice(i, i + 60).join('|'));
+    try {
+      let r, txt, j;
+      // 證交所偶爾回空的或錯誤頁，同一批隔1秒再問一次
+      for (let t = 0; t < 2; t++) {
+        if (t) await new Promise(ok => setTimeout(ok, 1000));
+        r = await fetch(api, { headers: { 'User-Agent': 'Mozilla/5.0', 'Referer': 'https://mis.twse.com.tw/stock/index.jsp' } });
+        txt = await r.text();
+        try { j = JSON.parse(txt); } catch (e) { j = null; }
+        if (j && (j.msgArray || []).some(m => m.c)) break;
+      }
+      if (!j) { errs.push('第' + (i / 60 + 1) + '批 HTTP ' + r.status + ' 不是資料：' + txt.slice(0, 60)); continue; }
+      if (!(j.msgArray || []).length) errs.push('第' + (i / 60 + 1) + '批 HTTP ' + r.status + ' 回空的' + (j.rtmessage ? '(' + j.rtmessage + ')' : ''));
+      for (const m of j.msgArray || []) {
+        if (!m.c) continue;   // 問錯市場(例如上市股問了otc)會回一筆空的，略過
+        const num = v => { const x = parseFloat(v); return isFinite(x) && x > 0 ? x : null; };
+        // 委買賣價是「價1_價2_…」；跌停鎖死時委賣第一檔是0(市價單)、委買是「-」，所以取第一個大於0的價格
+        const first = s => { for (const v of (s || '').split('_')) { const x = num(v); if (x != null) return x; } return null; };
+        const bid = first(m.b), ask = first(m.a);
+        let p = num(m.z), src = '成交';
+        // 最近5秒沒有成交時z是「-」，改用最佳買賣價中間、再不行用昨收
+        if (p == null && bid && ask) { p = Math.round((bid + ask) / 2 * 100) / 100; src = '買賣中價'; }
+        if (p == null) { p = bid || ask; src = '委買賣價'; }
+        if (p == null) { p = num(m.y); src = '昨收'; }
+        if (p != null) quotes[m.c] = { p, src, w: num(m.w), y: num(m.y), n: m.n || '' };   // w跌停價、y昨收、n名稱
+        if (m.t && m.t > time) time = m.t;
+      }
+    } catch (e) { errs.push('第' + (i / 60 + 1) + '批 ' + e.message); }
+  }
+  return { quotes, time };
+}
+
+// ntfy推播(用JSON格式，標題可以放中文)
+async function notify(env, title, message) {
+  if (!env.NTFY_TOPIC) return 'no NTFY_TOPIC';
+  const r = await fetch('https://ntfy.sh/', {
+    method: 'POST',
+    body: JSON.stringify({ topic: env.NTFY_TOPIC, title, message, tags: ['bell'], click: ALLOW_ORIGIN + '/yrer3qirz28wk9-/chips.html' }),
+  });
+  return 'ntfy HTTP ' + r.status;
+}
+
+// 今天的追蹤清單：{codes:{代碼:{name, fired:[已通知的門檻]}}}
+async function loadWatch(env, date) {
+  const raw = await env.WATCH.get('watch:' + date);
+  return raw ? JSON.parse(raw) : { codes: {} };
+}
+async function saveWatch(env, date, w) {
+  // 只存2天，隔天自動作廢(RAY要求只追蹤當天)
+  await env.WATCH.put('watch:' + date, JSON.stringify(w), { expirationTtl: 2 * 86400 });
+}
+
+// 檢查一次：漲過門檻就推播；force=true不管是不是開盤時間都檢查(測試用)
+async function checkOnce(env, force) {
+  const T = tpe();
+  if (!force && (T.dow === 0 || T.dow === 6 || T.hm < '09:00' || T.hm > '13:31')) return { skip: '非開盤時間 ' + T.hm };
+  const w = await loadWatch(env, T.date);
+  const codes = Object.keys(w.codes);
+  if (!codes.length) return { skip: '今天沒有追蹤的股票' };
+  const errs = [];
+  const { quotes, time } = await fetchQuotes(codes, errs);
+  const hits = {};   // 門檻 → ["台光電 +5.3%", ...]
+  const now = {};
+  let changed = false;
+  for (const c of codes) {
+    const q = quotes[c];
+    if (!q || !q.y || q.src === '昨收') continue;   // 還沒有成交/報價就不判斷
+    const pct = (q.p - q.y) / q.y * 100;
+    now[c] = Math.round(pct * 100) / 100;
+    const item = w.codes[c];
+    item.fired = item.fired || [];
+    // 一口氣跳過好幾關(例如直接漲5.5%)只通知最高那關，但低的也記成已通知
+    const newly = LEVELS.filter(L => pct >= L && !item.fired.includes(L));
+    if (newly.length) {
+      const top = Math.max(...newly);
+      item.fired.push(...newly);
+      changed = true;
+      (hits[top] = hits[top] || []).push((item.name || q.n || c) + ' +' + pct.toFixed(1) + '%（' + q.p + '）');
+    }
+  }
+  let sent = '';
+  const lv = Object.keys(hits).map(Number).sort((a, b) => b - a);
+  if (lv.length) {
+    const msg = lv.map(L => '+' + L + '%：' + hits[L].join('、')).join('\n');
+    sent = await notify(env, '🔔 盤中漲幅提醒（' + (time || T.hm).slice(0, 5) + '）', msg);
+  }
+  if (changed) await saveWatch(env, T.date, w);
+  return { date: T.date, time, now, sent, errs };
+}
 
 export default {
-  async fetch(request) {
+  async fetch(request, env) {
     const cors = {
       'Access-Control-Allow-Origin': ALLOW_ORIGIN,
       'Content-Type': 'application/json; charset=utf-8',
       'Cache-Control': 'no-store',
     };
+    const out = (o, status) => new Response(JSON.stringify(o), { status: status || 200, headers: cors });
     const url = new URL(request.url);
-    const codes = (url.searchParams.get('codes') || '')
-      .split(',').map(c => c.trim()).filter(c => /^[0-9A-Z]{4,6}$/.test(c)).slice(0, 120);
-    if (!codes.length) return new Response(JSON.stringify({ error: 'no codes' }), { status: 400, headers: cors });
+    const sp = url.searchParams;
 
-    // 不知道每檔是上市(tse)還是上櫃(otc)，兩種都問，查不到的那邊證交所會直接略過
-    const keys = codes.flatMap(c => ['tse_' + c + '.tw', 'otc_' + c + '.tw']);
-    const quotes = {};
-    let time = '';
-    const errs = [];   // 2026/11/17加：證交所回什麼錯誤，頁面失敗時會秀出來
-    const colo = (request.cf && request.cf.colo) || '';   // 這次是哪個Cloudflare機房去問的
-    // 一次問太多證交所會回空的，分批每批60個
-    for (let i = 0; i < keys.length; i += 60) {
-      const api = 'https://mis.twse.com.tw/stock/api/getStockInfo.jsp?json=1&delay=0&_=' + Date.now() +
-        '&ex_ch=' + encodeURIComponent(keys.slice(i, i + 60).join('|'));
-      try {
-        let r, txt, j;
-        // 證交所偶爾回空的或錯誤頁，同一批隔1秒再問一次
-        for (let t = 0; t < 2; t++) {
-          if (t) await new Promise(ok => setTimeout(ok, 1000));
-          r = await fetch(api, { headers: { 'User-Agent': 'Mozilla/5.0', 'Referer': 'https://mis.twse.com.tw/stock/index.jsp' } });
-          txt = await r.text();
-          try { j = JSON.parse(txt); } catch (e) { j = null; }
-          if (j && (j.msgArray || []).some(m => m.c)) break;
-        }
-        if (!j) { errs.push('第' + (i / 60 + 1) + '批 HTTP ' + r.status + ' 不是資料：' + txt.slice(0, 60)); continue; }
-        if (!(j.msgArray || []).length) errs.push('第' + (i / 60 + 1) + '批 HTTP ' + r.status + ' 回空的' + (j.rtmessage ? '(' + j.rtmessage + ')' : ''));
-        for (const m of j.msgArray || []) {
-          if (!m.c) continue;   // 問錯市場(例如上市股問了otc)會回一筆空的，略過
-          const num = v => { const x = parseFloat(v); return isFinite(x) && x > 0 ? x : null; };
-          // 委買賣價是「價1_價2_…」；跌停鎖死時委賣第一檔是0(市價單)、委買是「-」，所以取第一個大於0的價格(2026/11/20修：原本只看第一檔，跌停鎖死會退回昨收、頁面判斷不到跌停)
-          const first = s => { for (const v of (s || '').split('_')) { const x = num(v); if (x != null) return x; } return null; };
-          const bid = first(m.b), ask = first(m.a);
-          let p = num(m.z), src = '成交';
-          // 最近5秒沒有成交時z是「-」，改用最佳買賣價中間、再不行用昨收
-          if (p == null && bid && ask) { p = Math.round((bid + ask) / 2 * 100) / 100; src = '買賣中價'; }
-          if (p == null) { p = bid || ask; src = '委買賣價'; }
-          if (p == null) { p = num(m.y); src = '昨收'; }
-          if (p != null) quotes[m.c] = { p, src, w: num(m.w), y: num(m.y) };   // w跌停價、y昨收(頁面判斷跌停用)
-          if (m.t && m.t > time) time = m.t;
-        }
-      } catch (e) { errs.push('第' + (i / 60 + 1) + '批 ' + e.message); }
+    // ---- 盤中追蹤清單 ----
+    if (url.pathname === '/watch') {
+      if (!env.WATCH) return out({ error: 'Cloudflare還沒綁定KV(名稱要叫 WATCH)' }, 500);
+      const T = tpe();
+      if (sp.get('test')) return out({ sent: await notify(env, '🔔 測試通知', '盤中漲幅追蹤設定成功（' + T.hm + '）') });
+      if (sp.get('run')) return out(await checkOnce(env, true));
+      const w = await loadWatch(env, T.date);
+      const add = (sp.get('add') || '').trim(), del = (sp.get('del') || '').trim();
+      if (add && /^[0-9A-Z]{4,6}$/.test(add)) {
+        if (!w.codes[add] && Object.keys(w.codes).length >= 30) return out({ error: '最多追蹤30檔' }, 400);
+        w.codes[add] = w.codes[add] || { name: (sp.get('name') || '').slice(0, 20), fired: [] };
+        await saveWatch(env, T.date, w);
+      } else if (del) {
+        delete w.codes[del];
+        await saveWatch(env, T.date, w);
+      }
+      return out({ date: T.date, codes: w.codes });
     }
-    return new Response(JSON.stringify({ time, quotes, errs, colo }), { headers: cors });
+
+    // ---- 原本的即時股價查詢(水位表用) ----
+    const codes = (sp.get('codes') || '')
+      .split(',').map(c => c.trim()).filter(c => /^[0-9A-Z]{4,6}$/.test(c)).slice(0, 120);
+    if (!codes.length) return out({ error: 'no codes' }, 400);
+    const errs = [];   // 證交所回什麼錯誤，頁面失敗時會秀出來
+    const colo = (request.cf && request.cf.colo) || '';   // 這次是哪個Cloudflare機房去問的
+    const { quotes, time } = await fetchQuotes(codes, errs);
+    for (const k in quotes) delete quotes[k].n;   // 名稱水位表用不到
+    return out({ time, quotes, errs, colo });
+  },
+
+  // Cloudflare每分鐘自動叫一次(Cron)
+  async scheduled(event, env, ctx) {
+    if (!env.WATCH) return;
+    ctx.waitUntil(checkOnce(env, false));
   },
 };
