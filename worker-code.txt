@@ -9,7 +9,7 @@
 //   持股籌碼頁AI前五名按「🔔 盤中追蹤」→ 呼叫 /watch?add=代碼&name=名稱 存進KV(只存當天)
 //   Cloudflare每分鐘自動跑 scheduled()：開盤時間查追蹤股票的股價，
 //   跟昨收比漲到 3%／5%／7% 就用ntfy推播(每一關當天只通知一次，同一分鐘的合成一則)。
-//   需要在Cloudflare設定：KV綁定名稱 WATCH、變數 NTFY_TOPIC、Cron「* 1-5 * * 1-5」(UTC，＝台北9~13點)。
+//   需要在Cloudflare設定：KV綁定名稱 WATCH、變數 NTFY_TOPIC、Cron「* 1-5 * * 2-6」(UTC，＝台北9~13點；Cloudflare星期1＝週日，2-6才是週一~五)。
 //   其他網址：/watch(看今天追蹤清單)、/watch?del=代碼、/watch?test=1(送一則測試通知)、/watch?run=1(立刻檢查一次)
 
 const ALLOW_ORIGIN = 'https://priencewang.github.io';
