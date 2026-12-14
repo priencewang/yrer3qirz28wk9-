@@ -229,6 +229,14 @@
 
   .empty-hint { text-align: center; color: var(--text-muted); font-size: 13px; padding: 20px 0; }
 
+  /* 首頁入口按鈕：3欄等寬格子(2026/12/14) */
+  .nav-grid { flex:1 1 100%; min-width:0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+  .nav-tile { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; text-decoration:none; color:var(--text-primary); background:var(--surface-1); border:1px solid var(--border); border-radius:12px; padding:10px 4px; text-align:center; min-width:0; }
+  .nav-tile:active { opacity:.7; }
+  .nav-t { font-size:14px; font-weight:700; white-space:nowrap; }
+  .nav-s { font-size:10.5px; color:var(--text-secondary); line-height:1.3; }
+  @media (min-width: 700px) { .nav-grid { grid-template-columns:repeat(6,minmax(0,1fr)); } }
+
   .footnote { font-size: 11.5px; color: var(--text-muted); line-height: 1.7; margin-top: 22px; border-top: 1px solid var(--gridline); padding-top: 14px; }
 </style>
 </head>
@@ -247,36 +255,37 @@
           <a class="history-link" href="etf-cost.html">ETF真實成本 ›</a>
         </div>
         <!-- 2026/12/14：原本flex:0 0 auto在手機上不會換行、超出畫面被切掉(RAY滑不動)，改成佔滿整行自動換行 -->
-        <div style="flex:1 1 100%;min-width:0;display:flex;gap:8px;flex-wrap:wrap;">
+        <!-- 2026/12/14 RAY嫌沒對齊、右邊空太多：改成3欄等寬格子，兩排對齊、佔滿整行 -->
+        <div class="nav-grid">
         <!-- 盤中族群入口(2026/12/14新增，RAY要求)：上市櫃合併族群漲跌，找強勢族群裡的強勢股 -->
-        <a href="sector.html" style="flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--text-primary);background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:9px 8px;">
-          <span style="font-size:14px;font-weight:700;white-space:nowrap;">盤中族群 ›</span>
-          <span style="font-size:10.5px;color:var(--text-secondary);white-space:nowrap;">強勢族群・強勢股</span>
+        <a href="sector.html" class="nav-tile">
+          <span class="nav-t">盤中族群 ›</span>
+          <span class="nav-s">強勢族群・強勢股</span>
         </a>
         <!-- 資產走勢入口(2026/11/04新增，RAY要求：原本首頁裡的資產走勢卡片搬到獨立頁面trend.html) -->
-        <a href="trend.html" style="flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--text-primary);background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:9px 8px;">
-          <span style="font-size:14px;font-weight:700;white-space:nowrap;">資產與損益 ›</span>
-          <span style="font-size:10.5px;color:var(--text-secondary);white-space:nowrap;">走勢・賣出明細</span>
+        <a href="trend.html" class="nav-tile">
+          <span class="nav-t">資產與損益 ›</span>
+          <span class="nav-s">走勢・賣出明細</span>
         </a>
         <!-- 我的水位表入口(2026/10/23新增；同日RAY要求從頁面最下方移到右上方) -->
-        <a href="water-level.html" style="flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--text-primary);background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:9px 8px;">
-          <span style="font-size:14px;font-weight:700;white-space:nowrap;">我的水位表 ›</span>
-          <span style="font-size:10.5px;color:var(--text-secondary);white-space:nowrap;">現金・加減碼試算</span>
+        <a href="water-level.html" class="nav-tile">
+          <span class="nav-t">我的水位表 ›</span>
+          <span class="nav-s">現金・加減碼試算</span>
         </a>
         <!-- 大盤位階入口(2026/11/08新增，RAY要求) -->
-        <a href="market-phase.html" style="flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--text-primary);background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:9px 8px;">
-          <span style="font-size:14px;font-weight:700;white-space:nowrap;">大盤位階 ›</span>
-          <span style="font-size:10.5px;color:var(--text-secondary);white-space:nowrap;">八段・價量資</span>
+        <a href="market-phase.html" class="nav-tile">
+          <span class="nav-t">大盤位階 ›</span>
+          <span class="nav-s">八段・價量資</span>
         </a>
         <!-- 持股籌碼入口(2026/11/21新增，RAY要求)：外資・投信買賣超 -->
-        <a href="chips.html" style="flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--text-primary);background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:9px 8px;">
-          <span style="font-size:14px;font-weight:700;white-space:nowrap;">持股籌碼 ›</span>
-          <span style="font-size:10.5px;color:var(--text-secondary);white-space:nowrap;">外資・投信</span>
+        <a href="chips.html" class="nav-tile">
+          <span class="nav-t">持股籌碼 ›</span>
+          <span class="nav-s">外資・投信</span>
         </a>
         <!-- 財務選股入口(2026/12/04新增，RAY要求)：EPS・本益比・營收・潛在漲幅 4項排名 -->
-        <a href="fin-screen.html" style="flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--text-primary);background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:9px 8px;">
-          <span style="font-size:14px;font-weight:700;white-space:nowrap;">財務選股 ›</span>
-          <span style="font-size:10.5px;color:var(--text-secondary);white-space:nowrap;">EPS・本益比・營收</span>
+        <a href="fin-screen.html" class="nav-tile">
+          <span class="nav-t">財務選股 ›</span>
+          <span class="nav-s">EPS・本益比・營收</span>
         </a>
         </div>
       </div>
