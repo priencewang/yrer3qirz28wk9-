@@ -10,6 +10,7 @@
 //   Cloudflare每分鐘自動跑 scheduled()：開盤時間查追蹤股票的股價，
 //   跟昨收比漲到 3%／5%／7% 就用ntfy推播(每一關當天只通知一次，同一分鐘的合成一則)。
 //   需要在Cloudflare設定：KV綁定名稱 WATCH、變數 NTFY_TOPIC、Cron「* 1-5 * * 2-6」(UTC，＝台北9~13點；Cloudflare星期1＝週日，2-6才是週一~五)。
+// 2026/12/14新增 /mis：盤中族群頁(sector.html)全市場報價，一次最多80檔，頁面自己分批平行呼叫。
 //   其他網址：/watch(看今天追蹤清單)、/watch?del=代碼、/watch?test=1(送一則測試通知)、/watch?run=1(立刻檢查一次)
 
 const ALLOW_ORIGIN = 'https://priencewang.github.io';
@@ -147,6 +148,42 @@ export default {
         await saveWatch(env, T.date, w);
       }
       return out({ date: T.date, codes: w.codes });
+    }
+
+    // ---- 盤中族群(2026/12/14新增，RAY要求)：全市場一次查一批，頁面分批平行呼叫 ----
+    // /mis?k=t2330,o6147,...(t=上市、o=上櫃，一次最多80檔)&ix=1(順便查加權/櫃買指數)
+    // 回傳 {time, q:{代碼:[價格,昨收,成交張數]}, ix:{t00:[指數,昨收], o00:[...]}, errs}
+    if (url.pathname === '/mis') {
+      const ks = (sp.get('k') || '').split(',').map(s => s.trim())
+        .filter(s => /^[to][0-9A-Z]{4,6}$/.test(s)).slice(0, 80)
+        .map(s => (s[0] === 't' ? 'tse_' : 'otc_') + s.slice(1) + '.tw');
+      if (sp.get('ix')) ks.push('tse_t00.tw', 'otc_o00.tw');
+      if (!ks.length) return out({ error: 'no k' }, 400);
+      const api = 'https://mis.twse.com.tw/stock/api/getStockInfo.jsp?json=1&delay=0&_=' + Date.now() +
+        '&ex_ch=' + encodeURIComponent(ks.join('|'));
+      const errs = [], q = {}, ix = {};
+      let time = '', j = null;
+      for (let t = 0; t < 2 && !j; t++) {   // 證交所偶爾回錯誤頁，隔1秒再問一次
+        if (t) await new Promise(ok => setTimeout(ok, 1000));
+        try {
+          const r = await fetch(api, { headers: { 'User-Agent': 'Mozilla/5.0', 'Referer': 'https://mis.twse.com.tw/stock/index.jsp' } });
+          const txt = await r.text();
+          try { j = JSON.parse(txt); } catch (e) { errs.push('HTTP ' + r.status + ' 不是資料'); }
+        } catch (e) { errs.push(e.message); }
+      }
+      const num = v => { const x = parseFloat(v); return isFinite(x) && x > 0 ? x : null; };
+      const first = s => { for (const v of (s || '').split('_')) { const x = num(v); if (x != null) return x; } return null; };
+      for (const m of (j && j.msgArray) || []) {
+        if (!m.c) continue;
+        if (m.c === 't00' || m.c === 'o00') { ix[m.c] = [num(m.z), num(m.y)]; continue; }
+        const bid = first(m.b), ask = first(m.a);
+        let p = num(m.z);
+        if (p == null && bid && ask) p = Math.round((bid + ask) / 2 * 100) / 100;
+        if (p == null) p = bid || ask;
+        q[m.c] = [p, num(m.y), parseInt(m.v) || 0];
+        if (m.t && m.t > time) time = m.t;
+      }
+      return out({ time, q, ix, errs });
     }
 
     // ---- 原本的即時股價查詢(水位表用) ----
