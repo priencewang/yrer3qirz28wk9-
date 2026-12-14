@@ -65,11 +65,19 @@ async function fetchQuotes(codes, errs) {
 // ntfy推播(用JSON格式，標題可以放中文)
 async function notify(env, title, message) {
   if (!env.NTFY_TOPIC) return 'no NTFY_TOPIC';
-  const r = await fetch('https://ntfy.sh/', {
-    method: 'POST',
-    body: JSON.stringify({ topic: env.NTFY_TOPIC, title, message, tags: ['bell'], click: ALLOW_ORIGIN + '/yrer3qirz28wk9-/chips.html' }),
-  });
-  return 'ntfy HTTP ' + r.status;
+  // ntfy.sh 依IP限制頻率，Cloudflare的出口IP是很多人共用的，偶爾會回429(太頻繁)
+  // 所以碰到429就等幾秒再送，最多試4次(2026/12/14實測一半機率429)
+  let st = 0;
+  for (let t = 0; t < 4; t++) {
+    if (t) await new Promise(ok => setTimeout(ok, 3000 * t));
+    const r = await fetch('https://ntfy.sh/', {
+      method: 'POST',
+      body: JSON.stringify({ topic: env.NTFY_TOPIC, title, message, tags: ['bell'], click: ALLOW_ORIGIN + '/yrer3qirz28wk9-/chips.html' }),
+    });
+    st = r.status;
+    if (st !== 429) break;
+  }
+  return 'ntfy HTTP ' + st;
 }
 
 // 今天的追蹤清單：{codes:{代碼:{name, fired:[已通知的門檻]}}}
