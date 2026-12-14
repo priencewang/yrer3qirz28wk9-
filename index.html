@@ -246,7 +246,8 @@
           <a class="history-link" href="history.html">查看歷史報告 ›</a>
           <a class="history-link" href="etf-cost.html">ETF真實成本 ›</a>
         </div>
-        <div style="flex:0 0 auto;display:flex;gap:8px;flex-wrap:wrap;">
+        <!-- 2026/12/14：原本flex:0 0 auto在手機上不會換行、超出畫面被切掉(RAY滑不動)，改成佔滿整行自動換行 -->
+        <div style="flex:1 1 100%;min-width:0;display:flex;gap:8px;flex-wrap:wrap;">
         <!-- 盤中族群入口(2026/12/14新增，RAY要求)：上市櫃合併族群漲跌，找強勢族群裡的強勢股 -->
         <a href="sector.html" style="flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:2px;text-decoration:none;color:var(--text-primary);background:var(--surface-1);border:1px solid var(--border);border-radius:12px;padding:9px 8px;">
           <span style="font-size:14px;font-weight:700;white-space:nowrap;">盤中族群 ›</span>
