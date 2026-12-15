@@ -102,6 +102,7 @@ async function checkOnce(env, force) {
   const hits = {};   // 門檻 → ["台光電 +5.3%", ...]
   const now = {};
   let changed = false;
+  const pend = [];
   for (const c of codes) {
     const q = quotes[c];
     if (!q || !q.y || q.src === '昨收') continue;   // 還沒有成交/報價就不判斷
@@ -115,8 +116,7 @@ async function checkOnce(env, force) {
     const newly = LEVELS.filter(L => pct >= L && !item.fired.includes(L));
     if (newly.length) {
       const top = Math.max(...newly);
-      item.fired.push(...newly);
-      changed = true;
+      pend.push([item, newly]);   // 等推播真的送出去(HTTP 200)才記成已通知
       (hits[top] = hits[top] || []).push((item.name || q.n || c) + ' 現在' + (pctNow >= 0 ? '+' : '') + pctNow.toFixed(1) + '%（' + q.p + '）' + (pct > pctNow + 0.05 ? '，今天最高+' + pct.toFixed(1) + '%' : ''));
     }
   }
@@ -125,6 +125,11 @@ async function checkOnce(env, force) {
   if (lv.length) {
     const msg = lv.map(L => '+' + L + '%：' + hits[L].join('、')).join('\n');
     sent = await notify(env, '🔔 盤中漲幅提醒（' + (time || T.hm).slice(0, 5) + '）', msg);
+    // 2026/12/15：原本不管有沒有送成功都記成已通知，ntfy回429時就永遠不會再推(臻鼎案例)
+    // 改成送成功才記；失敗的話下一分鐘會再試，並把最後一次結果存在log方便查
+    if (sent === 'ntfy HTTP 200') { for (const [it, nw] of pend) it.fired.push(...nw); }
+    w.log = (w.log || []).concat([(time || T.hm).slice(0, 5) + ' ' + sent + ' ' + msg.replace(/\n/g, ' / ')]).slice(-20);
+    changed = true;
   }
   if (changed) await saveWatch(env, T.date, w);
   return { date: T.date, time, now, sent, errs };
