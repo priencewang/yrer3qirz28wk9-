@@ -234,7 +234,7 @@ $('note').innerHTML = '• <b>族群漲跌</b>＝族群裡每檔漲跌幅的平�
   '• 現價：證交所最近一筆成交價；最近5秒沒成交時用最佳買賣價中間。開盤前或還沒成交的股票用昨收（算0%）。<br>' +
   '• 漲停標記＝漲幅 ≥ 9.4%。成交值＝累計成交張數 × 現價。<br>' +
   '• 族群名單＝自訂的 ' + D.themes.length + ' 個族群（共 ' + D.stocks.length + ' 檔，同一檔可在好幾個族群，名單在電腦的 sector_themes.json，要增刪股票跟我說）；「持股／長線／鎖股」跟持股籌碼頁同一份名單；型態是 ' + (D.ma_from || '—') + ' 進場訊號快篩的「是否站上均線」。名單每天15:30更新（' + D.updated + '）。<br>' +
-  '• 打開頁面先用電腦排程每半小時(09:30~13:00)存好的報價；按「刷新」才透過你的Cloudflare中繼站向證交所查最新的(約10秒~1分半)，10秒內不能連按。';
+  '• 打開頁面先用電腦排程每半小時(09:30~13:00)＋收盤後13:33存好的報價；按「刷新」才透過你的Cloudflare中繼站向證交所查最新的(約10秒~1分半)，10秒內不能連按。';
 // 網址後面帶 #族群名(手機推播點進來)就直接展開那個族群
 let JUMP = decodeURIComponent(location.hash.slice(1) || '');
 if (JUMP) openSec.add(JUMP);
@@ -249,7 +249,7 @@ async function loadSnap() {
     if (j.date !== today || !j.q || j.time <= TIME) return !!(j.date === today && TIME);
     Q = j.q; IX = j.ix || {}; TIME = j.time; SNAP = j.time;
     $('status').className = 'status';
-    $('status').textContent = '自動更新：報價時間 ' + j.time + '（電腦每半小時更新一次）｜要看最新按「刷新」';
+    $('status').textContent = '自動更新：報價時間 ' + j.time + '（電腦每半小時更新一次，13:33補收盤）｜要看最新按「刷新」';
     render();
     return true;
   } catch (e) { return false; }
