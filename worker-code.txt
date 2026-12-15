@@ -70,8 +70,10 @@ async function notify(env, title, message) {
   let st = 0;
   for (let t = 0; t < 4; t++) {
     if (t) await new Promise(ok => setTimeout(ok, 3000 * t));
+    // 有設Secret NTFY_TOKEN(ntfy免費帳號的存取權杖)就帶上，頻率限制改算帳號、不再跟別人共用IP
+    const hd = env.NTFY_TOKEN ? { Authorization: 'Bearer ' + env.NTFY_TOKEN } : {};
     const r = await fetch('https://ntfy.sh/', {
-      method: 'POST',
+      method: 'POST', headers: hd,
       body: JSON.stringify({ topic: env.NTFY_TOPIC, title, message, tags: ['bell'], click: ALLOW_ORIGIN + '/yrer3qirz28wk9-/chips.html' }),
     });
     st = r.status;
