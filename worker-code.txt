@@ -54,7 +54,7 @@ async function fetchQuotes(codes, errs) {
         if (p == null && bid && ask) { p = Math.round((bid + ask) / 2 * 100) / 100; src = '買賣中價'; }
         if (p == null) { p = bid || ask; src = '委買賣價'; }
         if (p == null) { p = num(m.y); src = '昨收'; }
-        if (p != null) quotes[m.c] = { p, src, w: num(m.w), y: num(m.y), n: m.n || '' };   // w跌停價、y昨收、n名稱
+        if (p != null) quotes[m.c] = { p, src, w: num(m.w), y: num(m.y), h: num(m.h), n: m.n || '' };   // w跌停價、y昨收、h今天最高、n名稱
         if (m.t && m.t > time) time = m.t;
       }
     } catch (e) { errs.push('第' + (i / 60 + 1) + '批 ' + e.message); }
@@ -105,8 +105,10 @@ async function checkOnce(env, force) {
   for (const c of codes) {
     const q = quotes[c];
     if (!q || !q.y || q.src === '昨收') continue;   // 還沒有成交/報價就不判斷
-    const pct = (q.p - q.y) / q.y * 100;
-    now[c] = Math.round(pct * 100) / 100;
+    // 每分鐘才查一次，衝過門檻又拉回會漏掉，所以也看「今天最高價」：最高曾到門檻就算
+    const pctNow = (q.p - q.y) / q.y * 100;
+    const pct = Math.max(pctNow, q.h ? (q.h - q.y) / q.y * 100 : -99);
+    now[c] = Math.round(pctNow * 100) / 100;
     const item = w.codes[c];
     item.fired = item.fired || [];
     // 一口氣跳過好幾關(例如直接漲5.5%)只通知最高那關，但低的也記成已通知
@@ -115,7 +117,7 @@ async function checkOnce(env, force) {
       const top = Math.max(...newly);
       item.fired.push(...newly);
       changed = true;
-      (hits[top] = hits[top] || []).push((item.name || q.n || c) + ' +' + pct.toFixed(1) + '%（' + q.p + '）');
+      (hits[top] = hits[top] || []).push((item.name || q.n || c) + ' 現在' + (pctNow >= 0 ? '+' : '') + pctNow.toFixed(1) + '%（' + q.p + '）' + (pct > pctNow + 0.05 ? '，今天最高+' + pct.toFixed(1) + '%' : ''));
     }
   }
   let sent = '';
