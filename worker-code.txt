@@ -57,7 +57,7 @@ async function fetchQuotes(codes, errs) {
         if (p == null && bid && ask) { p = Math.round((bid + ask) / 2 * 100) / 100; src = '買賣中價'; }
         if (p == null) { p = bid || ask; src = '委買賣價'; }
         if (p == null) { p = num(m.y); src = '昨收'; }
-        if (p != null) quotes[m.c] = { p, src, w: num(m.w), y: num(m.y), h: num(m.h), l: num(m.l), n: m.n || '' };   // w跌停價、y昨收、h今天最高、l今天最低、n名稱
+        if (p != null) quotes[m.c] = { p, src, w: num(m.w), y: num(m.y), h: num(m.h), l: num(m.l), o: num(m.o), n: m.n || '' };   // w跌停價、y昨收、h今天最高、l今天最低、n名稱
         if (m.t && m.t > time) time = m.t;
       }
     } catch (e) { errs.push('第' + (i / 60 + 1) + '批 ' + e.message); }
@@ -162,6 +162,65 @@ async function checkOnce(env, force) {
   return { date: T.date, time, now, sent, errs };
 }
 
+// ==================== 該賣沒賣提醒(2026/12/17新增，RAY要求；起因：華星光12/11進止損區當天跌停賣不掉，之後沒賣) ====================
+// 清單存KV「sell:all」：{codes:{代碼:{name, b:券商, why:理由, since:加入日, fd, fired:[], k5}}, log:[]}
+// 13:15報告把「出清區／止損區」的股票加進來(sell_list_push.py)，從「隔天」開盤開始盯，直到賣掉(電腦每5分鐘查庫存自動移除)或在盤中追蹤畫面按「已賣出」
+// 規則(RAY定)：開盤第一根5分K(09:05判斷)收黑→馬上通知務必賣出；收紅→繼續盯，跌到平盤以下(開盤就在平盤下的：跌破開盤價)才通知；
+//   跌超過−2%也通知務必賣出；還沒賣的話−3/−5/−7/−9%各再通知一次(看今天最低價，碰到就算)
+const SELL_LEVELS = [3, 5, 7, 9];
+async function loadSell(env, date) {
+  const raw = await env.WATCH.get('sell:all');
+  const w = raw ? JSON.parse(raw) : { codes: {} };
+  for (const c in w.codes) { const it = w.codes[c]; if (it.fd !== date) { it.fd = date; it.fired = []; it.k5 = null; } }
+  return w;
+}
+async function checkSell(env, force) {
+  const T = tpe();
+  if (!force && (T.dow === 0 || T.dow === 6 || T.hm < '09:05' || T.hm > '13:31')) return { skip: '非盯盤時間 ' + T.hm };
+  const w = await loadSell(env, T.date);
+  const codes = Object.keys(w.codes).filter(c => (w.codes[c].since || '') < T.date);   // 今天才加的從明天開始
+  if (!codes.length) return { skip: '沒有該賣的股票' };
+  const errs = [];
+  const { quotes, time } = await fetchQuotes(codes, errs);
+  const lines = [], pend = [];
+  for (const c of codes) {
+    const q = quotes[c], it = w.codes[c];
+    if (!q || !q.y || q.src === '昨收') continue;
+    it.fired = it.fired || [];
+    const nm = (it.name || q.n || c) + (it.b ? '（' + it.b + '）' : '');
+    const pct = (q.p - q.y) / q.y * 100, low = Math.min(pct, q.l ? (q.l - q.y) / q.y * 100 : 99);
+    const pTxt = ' 現在' + (pct >= 0 ? '+' : '') + pct.toFixed(1) + '%（' + q.p + '）';
+    const nw = [];
+    let msg = '';
+    if (!it.k5 && q.o) it.k5 = q.p > q.o ? 'red' : 'black';   // 第一次檢查(09:05)判斷開盤5分K
+    if (it.k5 === 'black' && !it.fired.includes('K5')) { nw.push('K5'); msg = '開盤5分K收黑（開' + q.o + '），務必賣出'; }
+    if (it.k5 === 'red' && !it.fired.includes('FLAT')) {
+      const ref = q.o > q.y ? q.y : q.o;
+      if (q.p <= ref) { nw.push('FLAT'); msg = msg || (q.o > q.y ? '開盤紅K、現在跌到平盤以下，該賣了' : '開盤紅K翻黑(跌破開盤價' + q.o + ')，該賣了'); }
+    }
+    if (low <= -2 && !it.fired.includes('M2')) { nw.push('M2'); msg = msg || '跌超過−2%，務必賣出'; }
+    const lv = SELL_LEVELS.filter(L => low <= -L && !it.fired.includes(-L)).map(L => -L);
+    if (lv.length) {
+      nw.push(...lv);
+      if (!msg) msg = '還沒賣？今天已跌到' + Math.min(...lv) + '%';
+    }
+    // 曾經跌停、現在打開往上：要賣的股票趁反彈賣(華星光12/16跌停打開後一路拉回平盤)
+    if (q.w && q.l && q.l <= q.w && q.p > q.w && !it.fired.includes('LDO')) { nw.push('LDO'); msg = '跌停打開往上（跌停價' + q.w + '），趁反彈賣' + (msg ? '；' + msg : ''); }
+    if (nw.length) {
+      pend.push([it, nw]);
+      lines.push(nm + pTxt + '：' + msg + (it.why ? '｜' + it.why : ''));
+    }
+  }
+  let sent = '';
+  if (lines.length) {
+    sent = await notify(env, '🚨 該賣沒賣提醒（' + (time || T.hm).slice(0, 5) + '）', lines.join('\n'));
+    if (sent === 'ntfy HTTP 200') for (const [it, nw] of pend) it.fired.push(...nw);
+    w.log = (w.log || []).concat([(time || T.hm).slice(0, 5) + ' ' + sent + ' ' + lines.join(' / ')]).slice(-20);
+  }
+  await env.WATCH.put('sell:all', JSON.stringify(w));   // k5也要存
+  return { date: T.date, time, lines, sent, errs };
+}
+
 export default {
   async fetch(request, env) {
     const cors = {
@@ -188,6 +247,25 @@ export default {
       } else if (del) {
         delete w.codes[del];
         await saveWatch(env, T.date, w);
+      }
+      return out({ date: T.date, codes: w.codes, log: w.log || [] });
+    }
+
+    // ---- 該賣沒賣清單(2026/12/17) ----  /sell 看清單、?add=代碼&name=&b=券商&why=理由、?del=代碼、?run=1立刻檢查一次
+    if (url.pathname === '/sell') {
+      if (!env.WATCH) return out({ error: 'Cloudflare還沒綁定KV(名稱要叫 WATCH)' }, 500);
+      const T = tpe();
+      if (sp.get('run')) return out(await checkSell(env, true));
+      const w = await loadSell(env, T.date);
+      const add = (sp.get('add') || '').trim(), del = (sp.get('del') || '').trim();
+      if (add && /^[0-9A-Z]{4,6}$/.test(add)) {
+        const old = w.codes[add];
+        w.codes[add] = Object.assign({ since: T.date, fd: T.date, fired: [] }, old || {},
+          { name: (sp.get('name') || (old && old.name) || '').slice(0, 20), b: (sp.get('b') || (old && old.b) || '').slice(0, 20), why: (sp.get('why') || (old && old.why) || '').slice(0, 40) });
+        await env.WATCH.put('sell:all', JSON.stringify(w));
+      } else if (del) {
+        delete w.codes[del];
+        await env.WATCH.put('sell:all', JSON.stringify(w));
       }
       return out({ date: T.date, codes: w.codes, log: w.log || [] });
     }
@@ -243,5 +321,6 @@ export default {
   async scheduled(event, env, ctx) {
     if (!env.WATCH) return;
     ctx.waitUntil(checkOnce(env, false));
+    ctx.waitUntil(checkSell(env, false));
   },
 };
