@@ -612,7 +612,7 @@ function bindRows(el, again){
   el.querySelectorAll('.wbtn').forEach(b => b.onclick = e => { e.stopPropagation(); wToggle(b.dataset.w, b.dataset.n); });
 }
 // ---- 2026/12/10 RAY要求：AI前五名可勾「盤中追蹤」，漲到3%／5%／7%由Cloudflare中繼站(twse_quote_worker.js)推播 ----
-// 清單存在中繼站(只存當天，隔天自動清空)，所以手機、電腦看到的是同一份
+// 清單存在中繼站，所以手機、電腦看到的是同一份；2026/12/16起一直追蹤到取消(追蹤畫面 watch.html)
 const W_URL = 'https://q7x2-tw-quote.priencewang.workers.dev/watch';
 let WATCH = null, wErr = '', wBusy = false;
 const wRe = () => FOCUS_MODE ? renderFocus() : renderPanel();
@@ -628,8 +628,8 @@ function wBtn(code, name){
 function wNote(){
   if (wErr) return `<div class="wnote">⚠️ 盤中追蹤：${wErr}</div>`;
   const L = Object.entries(WATCH || {});
-  if (!L.length) return `<div class="wnote">按股票右邊「🔔 盤中追蹤」，今天漲到 3%／5%／7% 會推播到手機（只追蹤當天）。</div>`;
-  return `<div class="wnote">🔔 今天盤中追蹤：${L.map(([c, v]) => (v.name || c) + (v.fired && v.fired.length ? `（已通知+${Math.max(...v.fired)}%）` : '')).join('、')}</div>`;
+  if (!L.length) return `<div class="wnote">按股票右邊「🔔 盤中追蹤」，漲到 3%／5%／7% 會推播到手機（一直追蹤到取消）。<a href="watch.html">看追蹤清單 ›</a></div>`;
+  return `<div class="wnote">🔔 盤中追蹤：${L.map(([c, v]) => (v.name || c) + (v.fired && v.fired.length ? `（今天已通知+${Math.max(...v.fired)}%）` : '')).join('、')}　<a href="watch.html">管理 ›</a></div>`;
 }
 async function wToggle(code, name){
   if (wBusy) return; wBusy = true;
