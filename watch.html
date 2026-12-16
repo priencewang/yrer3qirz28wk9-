@@ -38,6 +38,7 @@
   .lv { display:flex; gap:6px; margin-top:8px; flex-wrap:wrap; align-items:center; font-size:12px; color:var(--sub); }
   .lv span.c { padding:2px 8px; border-radius:20px; background:var(--chip); }
   .lv span.c.hit { background:var(--up); color:#fff; }
+  .lv span.c.dn.hit { background:var(--down); color:#fff; }
   .row2 { display:flex; justify-content:space-between; align-items:center; margin-top:8px; color:var(--sub); font-size:12px; }
   .empty { text-align:center; color:var(--sub); padding:24px 8px; }
   .err { color:#c77700; font-size:13px; margin:8px 2px; }
@@ -144,7 +145,7 @@ function render(){
       const px = q && q.p ? `<b class="${cls}">${q.p}</b><div class="${cls}">${p >= 0 ? '+' : ''}${p.toFixed(2)}%</div>` + (hi != null ? `<div class="flat">今天最高 ${hi >= 0 ? '+' : ''}${hi.toFixed(2)}%</div>` : '') : '<div class="flat">還沒有報價</div>';
       return `<div class="card">
         <div class="row1"><div class="nm">${it.name || NAMES[c] || c}<small>${c}</small></div><div class="px">${px}</div></div>
-        <div class="lv">今天已通知：${LEVELS.map(L => `<span class="c${fired.includes(L) ? ' hit' : ''}">+${L}%</span>`).join('')}</div>
+        <div class="lv">今天已通知：${LEVELS.map(L => `<span class="c${fired.includes(L) ? ' hit' : ''}">+${L}%</span>`).join('')}${LEVELS.map(L => `<span class="c dn${fired.includes(-L) ? ' hit' : ''}">−${L}%</span>`).join('')}</div>
         <div class="row2"><span>${it.since ? '追蹤自 ' + it.since.slice(5).replace('-', '/') : ''}</span><button class="del" data-c="${c}">取消追蹤</button></div>
       </div>`;
     }).join('');
