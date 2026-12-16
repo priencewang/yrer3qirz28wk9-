@@ -145,7 +145,7 @@ function render(){
       const px = q && q.p ? `<b class="${cls}">${q.p}</b><div class="${cls}">${p >= 0 ? '+' : ''}${p.toFixed(2)}%</div>` + (hi != null ? `<div class="flat">今天最高 ${hi >= 0 ? '+' : ''}${hi.toFixed(2)}%</div>` : '') : '<div class="flat">還沒有報價</div>';
       return `<div class="card">
         <div class="row1"><div class="nm">${it.name || NAMES[c] || c}<small>${c}</small></div><div class="px">${px}</div></div>
-        <div class="lv">今天已通知：${LEVELS.map(L => `<span class="c${fired.includes(L) ? ' hit' : ''}">+${L}%</span>`).join('')}${LEVELS.map(L => `<span class="c dn${fired.includes(-L) ? ' hit' : ''}">−${L}%</span>`).join('')}</div>
+        <div class="lv">今天已通知：${LEVELS.map(L => `<span class="c${fired.includes(L) ? ' hit' : ''}">+${L}%</span>`).join('')}${LEVELS.map(L => `<span class="c dn${fired.includes(-L) ? ' hit' : ''}">−${L}%</span>`).join('')}<span class="c dn${fired.includes('LDO') ? ' hit' : ''}">跌停打開</span>${''}</div>
         <div class="row2"><span>${it.since ? '追蹤自 ' + it.since.slice(5).replace('-', '/') : ''}</span><button class="del" data-c="${c}">取消追蹤</button></div>
       </div>`;
     }).join('');
