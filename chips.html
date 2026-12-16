@@ -186,8 +186,8 @@ const TZN = {c: '連續買超', b: '大幅加碼', z: '籌碼集中', m: '符合
 const tzHit = (s, k) => !!s.tz && (k === 'm' ? s.tz.hit.length >= 2 : s.tz.hit.includes(k));   // m＝同時符合2種以上
 // 2026/12/15 外資選股(浦男搜股三個XQ策略)：c連續買超(天) b大幅加碼(今天金額萬元) z集中度(%) m符合2種以上(依今天金額)
 const FZN = {c: '連續買超', b: '大幅加碼', z: '集中度買超', m: '符合2種以上', s: '佔外資買超'};
-const fzHit = (s, k) => !!s.fz && (k === 's' ? ((q(s, P) || {}).sp || 0) > 0 : k === 'm' ? s.fz.hit.length >= 2 : s.fz.hit.includes(k));
-const FZV = (s, k) => !s.fz ? 0 : k === 'c' ? s.fz.n : k === 'z' ? (s.fz.zr || 0) : k === 's' ? ((q(s, P) || {}).sp || 0) : (s.fz.a1 || 0);
+const fzHit = (s, k) => !!s.fz && (k === 's' ? ((q(s, FZP) || {}).sp || 0) > 0 : k === 'm' ? s.fz.hit.length >= 2 : s.fz.hit.includes(k));
+const FZV = (s, k) => !s.fz ? 0 : k === 'c' ? s.fz.n : k === 'z' ? (s.fz.zr || 0) : k === 's' ? ((q(s, FZP) || {}).sp || 0) : (s.fz.a1 || 0);
 const TZV = (s, k) => !s.tz ? 0 : k === 'z' ? (s.tz.zr || 0) : k === 'm' ? s.tz.b : s.tz[k];   // 排序/畫條用：c＝3日累積張、b＝5日累積張、z＝集中度%
 // 2026/12/03 AI前五名：全市場模式讀 chips_ai.json 的 market(候選＝全市場前5各格買方名單)
 const AIX = () => scope === 'mkt' && MK ? (DATA.ai && DATA.ai.market) : DATA.ai;
@@ -200,6 +200,10 @@ const V = (s, k) => { const x = q(s, P); return (U === 'amt' ? x[k + 'a'] : x[k]
 const V1 = (s, k) => { const x = q(s, '1'); return (U === 'amt' ? x[k + 'a'] : x[k]) || 0; };  // 今天
 const FL = s => q(s, P).flow || 0;   // 資金流向(萬元)
 const perTxt = () => P === '1' ? '今天' : `近${P}日累積`;
+// 2026/12/16 RAY要求：第18格「佔外資買超」自己的區間(今日／3日／5日，預設5日)，不跟上方區間按鈕、也不影響其他四顆(固定照節目)
+const FZPS = ['1', '3', '5'];
+let FZP = FZPS.includes(st('chip_fzp')) ? st('chip_fzp') : '5';
+const fzpTxt = () => FZP === '1' ? '今天' : `近${FZP}日累積`;
 const fvA = v => (v > 0 ? '+' : v < 0 ? '−' : '') + amtTxt(v);
 const amtTxt = v => { const a = Math.abs(v); return a >= 1e4 ? (a >= 1e6 ? Math.round(a / 1e4) : +(a / 1e4).toFixed(2)) + '億' : nf(a) + '萬'; };
 const fv = v => U === 'amt' ? (v > 0 ? '+' : v < 0 ? '−' : '') + amtTxt(v) : sg(v);
@@ -242,13 +246,13 @@ CATS.push({id:'ext', no:17, t:'極端買超', kind:'ext', subs:[10, 20, 40], mt:
   d:'外資或投信今天的買超，跟過去的買超日比（賣超的日子不算），是近N個買超日以上最大的一天，也就是「破了幾天的紀錄」。依破紀錄的天數由多到少排（≥＝一路到最舊資料都沒有更大的，排最前面）；外資、投信都達標的畫兩條。跟著上方「張數／金額」切換，只看今天。',
   md:'全市場上市上櫃個股中，外資或投信今天買超是近10個買超日以上最大、而且那一家今天買超金額至少5,000萬的，依破紀錄天數取前10名（括號是全市場符合的總檔數）。跟著上方「張數／金額」切換。'});
 CATS.push({id:'fz', no:18, t:'外資選股', kind:'fz', subs:['c', 'b', 'z', 'm', 's'], mt:'外資選股',
-  d:'外資選股（浦男搜股的三個XQ策略＋佔外資買超），上面五顆按鈕切換：連續買超＝外資連續買超5天以上（依連買天數排）；大幅加碼＝外資今天買超金額超過5,000萬（依金額排）；集中度買超＝近5天外資買超 ÷ 5天成交量超過5%（依%排）；符合2種以上＝上面三種同時符合2種或3種；佔外資買超＝區間外資買超金額 ÷ 全市場同區間外資「有買超的股票」買超金額合計（看外資的錢有幾%集中在這檔，只排名、不套營收條件；這顆會跟著上方區間按鈕，選「今日」就只看今天）。前三個策略都另外要求最新一個月營收「月增率 > 0%」且「年增率 > 30%」（單月，不是累計），而且只看今天的資料，不跟上方區間按鈕走。',
-  md:'全市場上市上櫃個股中，符合這個外資策略的前10名（括號是全市場符合的總檔數）。五顆按鈕切換：連續買超（連買≥5天）、大幅加碼（今天買超>5,000萬）、集中度買超（5日外資買超÷成交量>5%）、符合2種以上、佔外資買超（區間外資買超金額佔全市場外資買超合計的%，跟著上方區間按鈕，不套營收條件）。前三個都要最新月營收月增>0%、年增>30%。', gb:''});
+  d:'外資選股（浦男搜股的三個XQ策略＋佔外資買超），上面五顆按鈕切換：連續買超＝外資連續買超5天以上（依連買天數排）；大幅加碼＝外資今天買超金額超過5,000萬（依金額排）；集中度買超＝近5天外資買超 ÷ 5天成交量超過5%（依%排）；符合2種以上＝上面三種同時符合2種或3種；佔外資買超＝區間外資買超金額 ÷ 全市場同區間外資「有買超的股票」買超金額合計（看外資的錢有幾%集中在這檔，只排名、不套營收條件；右邊可切今日／3日／5日，預設5日）。前三個策略都另外要求最新一個月營收「月增率 > 0%」且「年增率 > 30%」（單月，不是累計），而且只看今天的資料，不跟上方區間按鈕走。',
+  md:'全市場上市上櫃個股中，符合這個外資策略的前10名（括號是全市場符合的總檔數）。五顆按鈕切換：連續買超（連買≥5天）、大幅加碼（今天買超>5,000萬）、集中度買超（5日外資買超÷成交量>5%）、符合2種以上、佔外資買超（預設近5日外資買超金額佔全市場外資買超合計的%，右邊可切今日／3日／5日，不套營收條件）。前三個都要最新月營收月增>0%、年增>30%。', gb:''});
 const R = (s, k) => (q(s, P) || {})[k + 'p'];   // 外本比(k=f)／投本比(k=t)，%
 const pct = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(Math.abs(v) >= 10 ? 1 : 2) + '%';
 const pool = () => DATA.stocks.filter(s => withEtf || !s.etf);
 const visCats = () => scope === 'mkt' && MK ? CATS.filter(c => MCATS.includes(c.id)) : CATS;
-const getTop = c => c.id === 'ext' ? {b: ((MK.top.ext || {})[U] || []), s: []} : c.id === 'retail' ? {b: MK.top[P].retail.s, s: MK.top[P].retail.b} : c.id === 'big' ? MK.top.big : c.id === 'tz' ? {b: (MK.top.tz || {})[subOf(c)] || [], s: []} : c.id === 'fz' ? {b: subOf(c) === 's' ? (((MK.top.fz || {}).s || {})[P] || []) : (MK.top.fz || {})[subOf(c)] || [], s: []} : c.id === 'ratio' ? MK.top[P].ratio : c.kind === 'streak' ? MK.top.s[U][c.id] : c.id === 'flow' ? MK.top[P].flow : MK.top[P][U][c.id];
+const getTop = c => c.id === 'ext' ? {b: ((MK.top.ext || {})[U] || []), s: []} : c.id === 'retail' ? {b: MK.top[P].retail.s, s: MK.top[P].retail.b} : c.id === 'big' ? MK.top.big : c.id === 'tz' ? {b: (MK.top.tz || {})[subOf(c)] || [], s: []} : c.id === 'fz' ? {b: subOf(c) === 's' ? (((MK.top.fz || {}).s || {})[FZP] || []) : (MK.top.fz || {})[subOf(c)] || [], s: []} : c.id === 'ratio' ? MK.top[P].ratio : c.kind === 'streak' ? MK.top.s[U][c.id] : c.id === 'flow' ? MK.top[P].flow : MK.top[P][U][c.id];
 const tie = (s, c) => c.amt === 'both' ? V1(s, 'f') + V1(s, 't') : V1(s, c.amt);
 const val = (s, c) => c.kind === 'flow' ? FL(s) : V(s, c.key);
 // 散戶動向：區間的外資＋投信(張)、融資增減(張)
@@ -504,8 +508,8 @@ function buildPanel(c, sv){
   const tx = t => perK ? t.replace(/今天/g, perTxt()) : t, pt = perK && P !== '1' ? `（近${P}日）` : '';
   let html = FOC ? `<div class="ph"><h2>${FOC.title}</h2><p>${FOC.desc || tx(c.d)}</p></div>` : mkt ? `<div class="ph"><h2>${c.no}．${c.mt || c.t}${pt}（全市場）</h2><p>上市上櫃個股 ${MK.n} 檔（不含ETF），${tx(c.md)}</p></div>`
                   : `<div class="ph"><h2>${c.no}．${c.t}${pt}</h2><p>${tx(c.d)}</p></div>`;
-  if (c.subs && (!mkt || c.kind === 'tz' || c.kind === 'fz') && !FOC) html += `<div class="subt">${c.subs.map(v => `<button data-v="${v}" class="${String(v) === String(sv) ? 'on' : ''}">${c.kind === 'tz' ? TZN[v] : c.kind === 'fz' ? FZN[v] : c.kind === 'big' || c.kind === 'ext' ? '近' + v + '買超日↑' : '連續' + v + '日↑'}</button>`).join('')}</div>`;
-  if (c.kind === 'fz' && mkt) html += `<p style="color:var(--ink2);font-size:12.5px;margin:6px 0 0">${sv === 's' ? `全市場${perTxt()}外資買超的股票共 ${(((MK.top.fz || {}).n || {}).s || {})[P] || 0} 檔，買超金額合計 ${fvA(((MK.top.fz || {}).tot || {})[P] || 0)}，下面列佔最多的前10名（跟著上方區間按鈕）。` : `全市場符合「${FZN[sv]}」的共 ${((MK.top.fz || {}).n || {})[sv] || 0} 檔，下面列前10名。`}</p>`;
+  if (c.subs && (!mkt || c.kind === 'tz' || c.kind === 'fz') && !FOC) html += `<div class="subt">${c.subs.map(v => `<button data-v="${v}" class="${String(v) === String(sv) ? 'on' : ''}">${c.kind === 'tz' ? TZN[v] : c.kind === 'fz' ? FZN[v] : c.kind === 'big' || c.kind === 'ext' ? '近' + v + '買超日↑' : '連續' + v + '日↑'}</button>`).join('')}${c.kind === 'fz' && sv === 's' ? `<span style="margin-left:auto;display:flex;gap:6px">${FZPS.map(v => `<button data-fzp="${v}" class="${v === FZP ? 'on' : ''}">${v === '1' ? '今日' : v + '日'}</button>`).join('')}</span>` : ''}</div>`;
+  if (c.kind === 'fz' && mkt) html += `<p style="color:var(--ink2);font-size:12.5px;margin:6px 0 0">${sv === 's' ? `全市場${fzpTxt()}外資買超的股票共 ${(((MK.top.fz || {}).n || {}).s || {})[FZP] || 0} 檔，買超金額合計 ${fvA(((MK.top.fz || {}).tot || {})[FZP] || 0)}，下面列佔最多的前10名（右邊可切今日／3日／5日）。` : `全市場符合「${FZN[sv]}」的共 ${((MK.top.fz || {}).n || {})[sv] || 0} 檔，下面列前10名。`}</p>`;
   if (c.kind === 'tz' && mkt) html += `<p style="color:var(--ink2);font-size:12.5px;margin:6px 0 0">全市場符合「${TZN[sv]}」的共 ${((MK.top.tz || {}).n || {})[sv] || 0} 檔，下面列前10名。</p>`;
   if (c.kind === 'branch') {
     if (!ms.length) html += `<div class="empty">還沒有匯入任何分點資料。做法：到證交所「買賣日報表查詢系統」（bsr.twse.com.tw/bshtm）或櫃買中心「券商買賣證券日報表」查股票、自己輸入驗證碼、按下載CSV，把檔案丟進電腦專案裡的「分點CSV」資料夾，再點兩下 run_branch_import.bat（每天17:30排程也會順便匯入）。</div>`;
@@ -581,7 +585,7 @@ function buildPanel(c, sv){
         const why = sv === 'c' ? `外資連買 <b>${z.n}</b> 天・今天 ${fvA(z.a1)}（${sg(z.f1)} 張）`
           : sv === 'b' ? `今天外資買超 <b>${fvA(z.a1)}</b>（${sg(z.f1)} 張）`
           : sv === 'z' ? `近5日外資買超 ${sg(z.z)} 張，佔成交量 <b>${z.zr}%</b>`
-          : sv === 's' ? `${perTxt()}外資買超 ${fvA((q(s, P) || {}).fa || 0)}，佔全市場外資買超合計 ${fvA(((MK.top.fz || {}).tot || {})[P] || 0)} 的 <b>${v}%</b>`
+          : sv === 's' ? `${fzpTxt()}外資買超 ${fvA((q(s, FZP) || {}).fa || 0)}，佔全市場外資買超合計 ${fvA(((MK.top.fz || {}).tot || {})[FZP] || 0)} 的 <b>${v}%</b>`
           : `符合 <b>${z.hit.length} 種</b>：${z.hit.split('').map(x => FZN[x]).join('、')}・今天 ${fvA(z.a1)}`;
         const also = sv === 'm' ? [] : (z.hit || '').split('').filter(x => x !== sv).map(x => FZN[x]);
         const rv = z.mm != null ? `｜${z.rm ? (+String(z.rm).slice(-2)) + '月' : ''}營收 月增 ${z.mm}%・年增 ${z.my}%` : '';
@@ -645,7 +649,8 @@ function renderPanel(scroll){
   const c = CATS.find(x => x.id === cat) || CATS[0], sv = subOf(c);
   $('panel').style.setProperty('--lw', LW());
   $('panel').innerHTML = buildPanel(c, sv);
-  $('panel').querySelectorAll('.subt button').forEach(b => b.onclick = () => { sub[c.id] = isNaN(+b.dataset.v) ? b.dataset.v : +b.dataset.v; st('chip_sub', JSON.stringify(sub)); renderGrid(); renderPanel(); });
+  $('panel').querySelectorAll('.subt button:not([data-fzp])').forEach(b => b.onclick = () => { sub[c.id] = isNaN(+b.dataset.v) ? b.dataset.v : +b.dataset.v; st('chip_sub', JSON.stringify(sub)); renderGrid(); renderPanel(); });
+  $('panel').querySelectorAll('.subt button[data-fzp]').forEach(b => b.onclick = () => { FZP = b.dataset.fzp; st('chip_fzp', FZP); renderPanel(); });
   bindRows($('panel'), renderPanel);
   if (scroll && window.innerWidth < 720) $('panel').scrollIntoView({behavior: 'smooth', block: 'start'});
 }
