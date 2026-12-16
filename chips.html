@@ -532,7 +532,7 @@ function buildPanel(c, sv){
     // 2026/12/04 RAY：籌碼集中分頁的AI前五可切「我的股票／全市場」(FAI)
     const FM = FOC ? FAI === 'mkt' && MK : mkt;
     const A = FOC ? (FM ? DATA.ai && DATA.ai.market : DATA.ai) : AIX();
-    if (!A || !A.picks || !A.picks.length) html += `<div class="empty">AI還沒產出今天的分析（每天17:30抓完籌碼後跑一次）。</div>`;
+    if (!A || !A.picks || !A.picks.length) html += `<div class="empty">AI還沒產出今天的分析（每天17:00抓完籌碼後跑一次）。</div>`;
     else {
       html += `<p style="color:var(--ink2);font-size:12.5px;margin:6px 0 0">${A.date === DATA.date ? '' : '⚠️ 這份是 ' + A.date + ' 的資料分析的，'}${FM ? `候選 ${A.candidates || ''} 檔＝全市場各格買方前5合起來，` : ''}只根據法人籌碼（今天、近5日、連續天數），不看新聞跟基本面，請當參考。${A.summary ? '<br>' + A.summary : ''}</p>`;
       html += wNote();
