@@ -24,7 +24,7 @@
   .add input { flex:1; min-width:0; font-size:16px; padding:9px 10px; border:1px solid var(--border); border-radius:8px; background:var(--bg); color:var(--text); }
   button { font-family:inherit; font-size:14px; border-radius:8px; border:1px solid var(--border); background:var(--chip); color:var(--text); padding:8px 12px; cursor:pointer; }
   button.pri { background:var(--accent); color:#fff; border-color:var(--accent); }
-  button.del { color:var(--up); background:transparent; border-color:var(--up); padding:6px 10px; font-size:13px; }
+  button.del, button.sdel { color:var(--up); background:transparent; border-color:var(--up); padding:6px 10px; font-size:13px; }
   button:disabled { opacity:.5; }
   .bar { display:flex; justify-content:space-between; align-items:center; margin:14px 2px 8px; color:var(--sub); font-size:13px; }
   .st { display:flex; align-items:center; gap:10px; }
@@ -83,6 +83,8 @@
   <div class="err" id="err" style="display:none"></div>
   <div id="list"></div>
 
+  <div id="sell-box"></div>
+
   <h2 id="hot">🔥 整點大戶進場</h2>
   <div class="note" style="margin-top:2px">每小時算持股／長線／鎖股「剛結束那一小時」大戶淨買（單筆≥100萬，外盤−內盤），是近 10 個交易日每一小時裡最大才入選。🟡10日↑ 🟠15日↑ 🔴20日↑。<span id="hot-upd"></span></div>
   <div class="tabs" id="hot-tabs"></div>
@@ -117,9 +119,41 @@ async function wCall(q){
   } catch (e) { showErr('err', '連不上中繼站，等一下再試（或新版還沒部署）'); return false; }
 }
 
+// 2026/12/17 該賣沒賣清單(出清/止損區、還沒賣的)：中繼站 /sell
+let SELL = {};
+async function sCall(q){
+  try {
+    const r = await fetch(BASE + '/sell' + (q ? q + '&' : '?') + '_=' + Date.now(), { cache: 'no-store' });
+    const j = await r.json();
+    SELL = j.error ? {} : (j.codes || {});
+  } catch (e) { SELL = {}; }
+}
+function renderSell(){
+  const codes = Object.keys(SELL);
+  if (!codes.length) { $('sell-box').innerHTML = ''; return; }
+  const TAG = [['K5','5分K黑'],['FLAT','破平盤'],['M2','−2%'],[-3,'−3%'],[-5,'−5%'],[-7,'−7%'],[-9,'−9%'],['LDO','跌停打開']];
+  $('sell-box').innerHTML = `<h2>🚨 該賣沒賣（${codes.length}）</h2><div class="note" style="margin-top:2px">持股體檢進了出清區／止損區、還沒賣的股票。隔天開盤起盯：開盤5分K收黑就通知務必賣出；紅K跌到平盤以下才通知；−2%務必賣出；還沒賣−3／−5／−7／−9%各通知一次；跌停打開往上也通知（趁反彈賣）。賣光後電腦每5分鐘查庫存自動移除，也可以按「已賣出」。</div>` +
+    codes.map(c => {
+      const it = SELL[c], q = Q[c], f = it.fired || [];
+      const p = q && q.p && q.y ? (q.p - q.y) / q.y * 100 : null;
+      const cls = p == null ? 'flat' : p > 0 ? 'up' : p < 0 ? 'down' : 'flat';
+      const px = p != null ? `<b class="${cls}">${q.p}</b><div class="${cls}">${p >= 0 ? '+' : ''}${p.toFixed(2)}%</div>` : '<div class="flat">還沒有報價</div>';
+      return `<div class="card" style="border-color:#C0392B">
+        <div class="row1"><div class="nm">${it.name || NAMES[c] || c}<small>${c}</small></div><div class="px">${px}</div></div>
+        <div class="lv">${it.b ? it.b + '｜' : ''}${it.why || ''}｜今天已通知：${TAG.map(([k, t]) => `<span class="c dn${f.includes(k) ? ' hit' : ''}">${t}</span>`).join('')}</div>
+        <div class="row2"><span>${it.since ? '加入 ' + it.since.slice(5).replace('-', '/') + '（隔天開盤起盯）' : ''}</span><button class="sdel" data-c="${c}">已賣出</button></div>
+      </div>`;
+    }).join('');
+  $('sell-box').querySelectorAll('.sdel').forEach(b => b.onclick = async () => {
+    const c = b.dataset.c;
+    if (!confirm(`${(SELL[c] && SELL[c].name) || c} 已經賣掉了？移出該賣清單後就不再通知`)) return;
+    await sCall('?del=' + encodeURIComponent(c)); renderSell();
+  });
+}
+
 // 查追蹤股票的即時價(中繼站原本給水位表用的入口)
 async function loadQuotes(){
-  const codes = Object.keys(W);
+  const codes = [...new Set(Object.keys(W).concat(Object.keys(SELL)))];
   if (!codes.length) { Q = {}; return; }
   try {
     const r = await fetch(BASE + '/?codes=' + codes.join(',') + '&_=' + Date.now(), { cache: 'no-store' });
@@ -158,8 +192,10 @@ function render(){
 async function refresh(){
   if (busy) return; busy = true; $('ref-btn').disabled = true;
   lastRef = Date.now();
+  await sCall('');
   if (await wCall('')) await loadQuotes();
   render();
+  renderSell();
   loadHot();
   busy = false;
   setTimeout(() => { $('ref-btn').disabled = false; }, 5000);   // 證交所不喜歡太頻繁
