@@ -459,7 +459,8 @@
   // ---- 警告 ----
   const warns = [];
   if (!DATA.cash_ok) warns.push(`⚠️ 今天交割戶現金沒有查到（${DATA.cash_note || '原因不明'}），水位沒辦法計算，只顯示持股部分。`);
-  else if (DATA.cash_stale) warns.push(`⚠️ 現金是 ${DATA.cash_date} 查的，持股是 ${DATA.date} 的，兩個日期對不上，水位可能不準。`);
+  // 2026/12/16：合併版沒有單一的現金查詢日(cash_date是null)，原本會顯示「現金是 null 查的」；改成說是哪家資料舊
+  else if (DATA.cash_stale) warns.push(DATA.cash_date ? `⚠️ 現金是 ${DATA.cash_date} 查的，持股是 ${DATA.date} 的，兩個日期對不上，水位可能不準。` : `⚠️ 有券商的現金或持股不是 ${DATA.date} 的（某家當天沒查到，沿用前一份），合併水位可能不準。`);
   if (DATA.stale) warns.push(`⚠️ ${DATA.broker_label}的持股資料日期跟永豐不同，數字可能不是同一天的。`);
   if (DATA.cash_ok && DATA.cash_note) warns.push(`⚠️ ${DATA.cash_note}`);
   if (DATA.broker_label === '元大' || DATA.broker_label === '玉山' || (DATA.balance_parts || []).length) warns.push('ℹ️ 元大／玉山的資金收回試算照先進先出逐批算（元大沒給買進日期的批次當最早那批，顯示「—」）；合併版好幾家都有的股票照平均成本算。');
