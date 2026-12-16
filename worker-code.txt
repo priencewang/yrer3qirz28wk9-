@@ -6,12 +6,13 @@
 // 安全：只接受股票代碼(數字/英文，最多120檔)，只讓RAY的GitHub Pages網站讀，不能拿來當萬用轉送站。
 //
 // 2026/12/10新增「盤中漲幅追蹤」(RAY要求)：
-//   持股籌碼頁AI前五名按「🔔 盤中追蹤」→ 呼叫 /watch?add=代碼&name=名稱 存進KV(只存當天)
+//   持股籌碼頁AI前五名按「🔔 盤中追蹤」→ 呼叫 /watch?add=代碼&name=名稱 存進KV
+//   (2026/12/16起一直追蹤到按取消；追蹤畫面 watch.html 可以看清單、取消、新增)
 //   Cloudflare每分鐘自動跑 scheduled()：開盤時間查追蹤股票的股價，
 //   跟昨收比漲到 3%／5%／7% 就用ntfy推播(每一關當天只通知一次，同一分鐘的合成一則)。
 //   需要在Cloudflare設定：KV綁定名稱 WATCH、變數 NTFY_TOPIC、Cron「* 1-5 * * 2-6」(UTC，＝台北9~13點；Cloudflare星期1＝週日，2-6才是週一~五)。
 // 2026/12/14新增 /mis：盤中族群頁(sector.html)全市場報價，一次最多80檔，頁面自己分批平行呼叫。
-//   其他網址：/watch(看今天追蹤清單)、/watch?del=代碼、/watch?test=1(送一則測試通知)、/watch?run=1(立刻檢查一次)
+//   其他網址：/watch(看追蹤清單)、/watch?del=代碼、/watch?test=1(送一則測試通知)、/watch?run=1(立刻檢查一次)
 
 const ALLOW_ORIGIN = 'https://priencewang.github.io';
 const LEVELS = [3, 5, 7];   // 漲幅門檻(%)，要改就改這裡
@@ -74,7 +75,7 @@ async function notify(env, title, message) {
     const hd = env.NTFY_TOKEN ? { Authorization: 'Bearer ' + env.NTFY_TOKEN } : {};
     const r = await fetch('https://ntfy.sh/', {
       method: 'POST', headers: hd,
-      body: JSON.stringify({ topic: env.NTFY_TOPIC, title, message, tags: ['bell'], click: ALLOW_ORIGIN + '/yrer3qirz28wk9-/chips.html' }),
+      body: JSON.stringify({ topic: env.NTFY_TOPIC, title, message, tags: ['bell'], click: ALLOW_ORIGIN + '/yrer3qirz28wk9-/watch.html' }),
     });
     st = r.status;
     if (st !== 429) break;
@@ -82,14 +83,22 @@ async function notify(env, title, message) {
   return 'ntfy HTTP ' + st;
 }
 
-// 今天的追蹤清單：{codes:{代碼:{name, fired:[已通知的門檻]}}}
+// 追蹤清單：{codes:{代碼:{name, since:加入日期, fd:通知日期, fired:[fd那天已通知的門檻]}}, log:[...]}
+// 2026/12/16 RAY要求：按一次就一直追蹤，直到按取消(原本只存當天，隔天清空，世芯12/16因此沒通知)
+//   清單存在KV「watch:all」不過期；每天開盤重新從3%/5%/7%算(fd不是今天就把fired清空)
 async function loadWatch(env, date) {
-  const raw = await env.WATCH.get('watch:' + date);
-  return raw ? JSON.parse(raw) : { codes: {} };
+  let raw = await env.WATCH.get('watch:all');
+  if (!raw) raw = await env.WATCH.get('watch:' + date);   // 舊版只存當天的清單，第一次讀時接過來
+  const w = raw ? JSON.parse(raw) : { codes: {} };
+  for (const c in w.codes) {
+    const it = w.codes[c];
+    if (!it.since) it.since = date;
+    if (it.fd !== date) { it.fd = date; it.fired = []; }
+  }
+  return w;
 }
 async function saveWatch(env, date, w) {
-  // 只存2天，隔天自動作廢(RAY要求只追蹤當天)
-  await env.WATCH.put('watch:' + date, JSON.stringify(w), { expirationTtl: 2 * 86400 });
+  await env.WATCH.put('watch:all', JSON.stringify(w));
 }
 
 // 檢查一次：漲過門檻就推播；force=true不管是不是開盤時間都檢查(測試用)
@@ -98,7 +107,7 @@ async function checkOnce(env, force) {
   if (!force && (T.dow === 0 || T.dow === 6 || T.hm < '09:00' || T.hm > '13:31')) return { skip: '非開盤時間 ' + T.hm };
   const w = await loadWatch(env, T.date);
   const codes = Object.keys(w.codes);
-  if (!codes.length) return { skip: '今天沒有追蹤的股票' };
+  if (!codes.length) return { skip: '沒有追蹤的股票' };
   const errs = [];
   const { quotes, time } = await fetchQuotes(codes, errs);
   const hits = {};   // 門檻 → ["台光電 +5.3%", ...]
@@ -158,13 +167,13 @@ export default {
       const add = (sp.get('add') || '').trim(), del = (sp.get('del') || '').trim();
       if (add && /^[0-9A-Z]{4,6}$/.test(add)) {
         if (!w.codes[add] && Object.keys(w.codes).length >= 30) return out({ error: '最多追蹤30檔' }, 400);
-        w.codes[add] = w.codes[add] || { name: (sp.get('name') || '').slice(0, 20), fired: [] };
+        w.codes[add] = w.codes[add] || { name: (sp.get('name') || '').slice(0, 20), since: T.date, fd: T.date, fired: [] };
         await saveWatch(env, T.date, w);
       } else if (del) {
         delete w.codes[del];
         await saveWatch(env, T.date, w);
       }
-      return out({ date: T.date, codes: w.codes });
+      return out({ date: T.date, codes: w.codes, log: w.log || [] });
     }
 
     // ---- 盤中族群(2026/12/14新增，RAY要求)：全市場一次查一批，頁面分批平行呼叫 ----
