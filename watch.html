@@ -51,7 +51,7 @@
   .hot .row1 { align-items:center; }
   .tag { font-size:11px; border:1px solid var(--accent); color:var(--accent); border-radius:6px; padding:0 4px; margin-left:6px; vertical-align:2px; }
   .hrs { margin-top:6px; font-size:13px; line-height:1.8; }
-  .hrs span.t { display:inline-block; min-width:62px; color:var(--sub); }
+  .hrs span.t { display:inline-block; min-width:84px; color:var(--sub); }
   .tier { display:inline-block; font-size:12px; border-radius:20px; padding:0 7px; margin-left:4px; color:#1d2430; }
   .t10 { background:#f2d14b; } .t15 { background:#f39a3d; } .t20 { background:#e5483b; color:#fff; }
   button.wadd { padding:5px 10px; font-size:13px; }
@@ -228,13 +228,13 @@ function renderHot(){
   const rows = hotRows(sel);
   if (!rows.length) {
     const hrs = hotSel === 'all' ? [] : Object.keys(HOT.days[hotSel] || {}).map(Number).sort((a, b) => a - b);
-    $('hot-list').innerHTML = `<div class="card empty">這天沒有股票入選${hrs.length ? `（已查 ${hrs.map(h => h + '~' + (+h + 1) + '點').join('、')}）` : ''}</div>`;
+    $('hot-list').innerHTML = `<div class="card empty">這天沒有股票入選${hrs.length ? `（已查 ${hrs.map(hrTxt).join('、')}）` : ''}</div>`;
     return;
   }
   $('hot-list').innerHTML = rows.map(x => {
     const on = W[x.code];
     const hs = x.hits.sort((a, b) => (b.d + b.h).localeCompare(a.d + a.h)).map(t =>
-      `<div><span class="t">${hotSel === 'all' ? fmtD(t.d) + ' ' : ''}${t.h}~${+t.h + 1}點</span>+${t.vol.toLocaleString()}張${t.amt ? `，約${(t.amt / 1e8).toFixed(2)}億` : ''}${tierHtml(t.days, t.capped)}</div>`).join('');
+      `<div><span class="t">${hotSel === 'all' ? fmtD(t.d) + ' ' : ''}${hrTxt(t.h)}</span>+${t.vol.toLocaleString()}張${t.amt ? `，約${(t.amt / 1e8).toFixed(2)}億` : ''}${tierHtml(t.days, t.capped)}</div>`).join('');
     return `<div class="card hot">
       <div class="row1"><div class="nm">${x.name}<small>${x.code}</small>${x.src && x.src !== '持股' ? `<span class="tag">${x.src === '長線標的' ? '長線' : x.src === '鎖股觀察' ? '鎖股' : x.src}</span>` : ''}</div>
       <button class="wadd${on ? ' on' : ''}" data-c="${x.code}" data-n="${x.name}">${on ? '🔔 追蹤中' : '🔔 加入追蹤'}</button></div>
@@ -258,6 +258,8 @@ function inMarket(){
   const d = new Date(Date.now() + 8 * 3600e3), hm = d.toISOString().slice(11, 16), dw = d.getUTCDay();
   return dw >= 1 && dw <= 5 && hm >= '09:00' && hm <= '13:35';
 }
+// 2026/12/16 13點那段只算到13:16(尾盤)
+function hrTxt(h) { return +h === 13 ? '13:00~13:16' : h + '~' + (+h + 1) + '點'; }
 setInterval(() => { if (!document.hidden && inMarket()) refresh(); }, 60000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - lastRef > 20000) refresh(); });
 refresh().then(() => { if (location.hash === '#hot') setTimeout(() => $('hot').scrollIntoView(), 300); });
