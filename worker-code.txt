@@ -16,6 +16,8 @@
 
 const ALLOW_ORIGIN = 'https://priencewang.github.io';
 const LEVELS = [3, 5, 7];   // 漲幅門檻(%)，要改就改這裡
+// 2026/12/17 RAY要求：跌幅也要通知(-3/-5/-7%)，跌深(例如跌停打開往上反轉)才不會沒注意到；fired裡用負數記
+const DOWN_LEVELS = [3, 5, 7];
 
 // 台北時間(UTC+8)
 function tpe() {
@@ -55,7 +57,7 @@ async function fetchQuotes(codes, errs) {
         if (p == null && bid && ask) { p = Math.round((bid + ask) / 2 * 100) / 100; src = '買賣中價'; }
         if (p == null) { p = bid || ask; src = '委買賣價'; }
         if (p == null) { p = num(m.y); src = '昨收'; }
-        if (p != null) quotes[m.c] = { p, src, w: num(m.w), y: num(m.y), h: num(m.h), n: m.n || '' };   // w跌停價、y昨收、h今天最高、n名稱
+        if (p != null) quotes[m.c] = { p, src, w: num(m.w), y: num(m.y), h: num(m.h), l: num(m.l), n: m.n || '' };   // w跌停價、y昨收、h今天最高、l今天最低、n名稱
         if (m.t && m.t > time) time = m.t;
       }
     } catch (e) { errs.push('第' + (i / 60 + 1) + '批 ' + e.message); }
@@ -85,7 +87,7 @@ async function notify(env, title, message) {
 
 // 追蹤清單：{codes:{代碼:{name, since:加入日期, fd:通知日期, fired:[fd那天已通知的門檻]}}, log:[...]}
 // 2026/12/16 RAY要求：按一次就一直追蹤，直到按取消(原本只存當天，隔天清空，世芯12/16因此沒通知)
-//   清單存在KV「watch:all」不過期；每天開盤重新從3%/5%/7%算(fd不是今天就把fired清空)
+//   清單存在KV「watch:all」不過期；每天開盤重新從±3%/5%/7%算(fd不是今天就把fired清空)
 async function loadWatch(env, date) {
   let raw = await env.WATCH.get('watch:all');
   if (!raw) raw = await env.WATCH.get('watch:' + date);   // 舊版只存當天的清單，第一次讀時接過來
@@ -130,12 +132,20 @@ async function checkOnce(env, force) {
       pend.push([item, newly]);   // 等推播真的送出去(HTTP 200)才記成已通知
       (hits[top] = hits[top] || []).push((item.name || q.n || c) + ' 現在' + (pctNow >= 0 ? '+' : '') + pctNow.toFixed(1) + '%（' + q.p + '）' + (pct > pctNow + 0.05 ? '，今天最高+' + pct.toFixed(1) + '%' : ''));
     }
+    // 跌幅：也看今天最低價(最低曾跌到門檻就算)，一口氣跌好幾關只報最深那關
+    const pctLow = Math.min(pctNow, q.l ? (q.l - q.y) / q.y * 100 : 99);
+    const newlyDn = DOWN_LEVELS.filter(L => pctLow <= -L && !item.fired.includes(-L)).map(L => -L);
+    if (newlyDn.length) {
+      const bot = Math.min(...newlyDn);
+      pend.push([item, newlyDn]);
+      (hits[bot] = hits[bot] || []).push((item.name || q.n || c) + ' 現在' + (pctNow >= 0 ? '+' : '') + pctNow.toFixed(1) + '%（' + q.p + '）' + (pctLow < pctNow - 0.05 ? '，今天最低' + pctLow.toFixed(1) + '%' : ''));
+    }
   }
   let sent = '';
   const lv = Object.keys(hits).map(Number).sort((a, b) => b - a);
   if (lv.length) {
-    const msg = lv.map(L => '+' + L + '%：' + hits[L].join('、')).join('\n');
-    sent = await notify(env, '🔔 盤中漲幅提醒（' + (time || T.hm).slice(0, 5) + '）', msg);
+    const msg = lv.map(L => (L > 0 ? '+' : '') + L + '%：' + hits[L].join('、')).join('\n');
+    sent = await notify(env, (lv[0] > 0 ? '🔔 盤中漲幅提醒（' : '⚠️ 盤中跌幅提醒（') + (time || T.hm).slice(0, 5) + '）', msg);
     // 2026/12/15：原本不管有沒有送成功都記成已通知，ntfy回429時就永遠不會再推(臻鼎案例)
     // 改成送成功才記；失敗的話下一分鐘會再試，並把最後一次結果存在log方便查
     if (sent === 'ntfy HTTP 200') { for (const [it, nw] of pend) it.fired.push(...nw); }
