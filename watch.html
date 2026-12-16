@@ -43,6 +43,19 @@
   .err { color:#c77700; font-size:13px; margin:8px 2px; }
   .log { font-size:12px; color:var(--sub); line-height:1.7; word-break:break-all; }
   details summary { cursor:pointer; color:var(--sub); font-size:13px; }
+  /* 整點大戶進場(2026/12/16) */
+  h2 { font-size:17px; margin:22px 2px 4px; }
+  .tabs { display:flex; gap:6px; overflow-x:auto; padding:2px 0 8px; }
+  .tabs button { flex:0 0 auto; padding:6px 11px; font-size:13px; border-radius:20px; }
+  .tabs button.on { background:var(--accent); color:#fff; border-color:var(--accent); }
+  .hot .row1 { align-items:center; }
+  .tag { font-size:11px; border:1px solid var(--accent); color:var(--accent); border-radius:6px; padding:0 4px; margin-left:6px; vertical-align:2px; }
+  .hrs { margin-top:6px; font-size:13px; line-height:1.8; }
+  .hrs span.t { display:inline-block; min-width:44px; color:var(--sub); }
+  .tier { display:inline-block; font-size:12px; border-radius:20px; padding:0 7px; margin-left:4px; color:#1d2430; }
+  .t10 { background:#f2d14b; } .t15 { background:#f39a3d; } .t20 { background:#e5483b; color:#fff; }
+  button.wadd { padding:5px 10px; font-size:13px; }
+  button.wadd.on { color:var(--accent); border-color:var(--accent); background:transparent; }
 </style>
 </head>
 <body>
@@ -68,6 +81,11 @@
   </div>
   <div class="err" id="err" style="display:none"></div>
   <div id="list"></div>
+
+  <h2 id="hot">🔥 整點大戶進場</h2>
+  <div class="note" style="margin-top:2px">每小時算持股／長線／鎖股「剛結束那一小時」大戶淨買（單筆≥100萬，外盤−內盤），是近 10 個交易日每一小時裡最大才入選。🟡10日↑ 🟠15日↑ 🔴20日↑。<span id="hot-upd"></span></div>
+  <div class="tabs" id="hot-tabs"></div>
+  <div id="hot-list"></div>
 
   <div class="card">
     <details><summary>最近推播紀錄</summary><div class="log" id="log"></div></details>
@@ -132,6 +150,7 @@ function render(){
     }).join('');
   }
   $('list').querySelectorAll('.del').forEach(b => b.onclick = () => del(b.dataset.c));
+  if (HOT) renderHot();
   $('log').innerHTML = LOG.length ? LOG.slice().reverse().map(s => s.replace(/</g, '&lt;')).join('<br>') : '還沒有推播紀錄';
 }
 
@@ -140,6 +159,7 @@ async function refresh(){
   lastRef = Date.now();
   if (await wCall('')) await loadQuotes();
   render();
+  loadHot();
   busy = false;
   setTimeout(() => { $('ref-btn').disabled = false; }, 5000);   // 證交所不喜歡太頻繁
 }
@@ -170,6 +190,65 @@ async function add(){
   $('add-btn').disabled = false;
   render();
 }
+
+// ---- 2026/12/16 RAY要求：整點大戶進場(hourly_pressure_alert.py)入選的股票整理在這裡 ----
+// 資料：網站 hot-hits.json ＝ {updated, days:{日期:{小時:[{code,name,src,vol,amt,days,capped}]}}}
+let HOT = null, hotSel = null;
+const fmtD = d => d.slice(5).replace('-', '/');
+async function loadHot(){
+  try { const r = await fetch('hot-hits.json?_=' + Date.now(), { cache: 'no-store' }); HOT = await r.json(); }
+  catch (e) { HOT = null; }
+  renderHot();
+}
+function tierHtml(n, cap){
+  const c = n >= 20 ? 't20' : n >= 15 ? 't15' : 't10';
+  return `<span class="tier ${c}">${cap ? '≥' : ''}${n}日</span>`;
+}
+function hotRows(dates){
+  // 同一檔股票合併：列出每次入選(日期/小時)，依入選次數→最大日數排
+  const m = {};
+  for (const d of dates) for (const [h, items] of Object.entries(HOT.days[d] || {})) for (const it of items) {
+    const x = m[it.code] = m[it.code] || { code: it.code, name: it.name, src: it.src, hits: [], best: 0 };
+    x.hits.push({ d, h: +h, ...it });
+    x.best = Math.max(x.best, it.days);
+  }
+  return Object.values(m).sort((a, b) => b.hits.length - a.hits.length || b.best - a.best);
+}
+function renderHot(){
+  if (!HOT || !HOT.days) { $('hot-list').innerHTML = '<div class="card empty">還沒有資料</div>'; return; }
+  const dates = Object.keys(HOT.days).sort().reverse();
+  $('hot-upd').textContent = HOT.updated ? `（更新：${HOT.updated.slice(5).replace('-', '/')}）` : '';
+  if (!hotSel || (hotSel !== 'all' && !dates.includes(hotSel))) hotSel = dates[0];
+  $('hot-tabs').innerHTML = dates.map(d => {
+    const n = new Set(Object.values(HOT.days[d]).flat().map(x => x.code)).size;
+    return `<button data-d="${d}" class="${hotSel === d ? 'on' : ''}">${fmtD(d)}（${n}）</button>`;
+  }).join('') + `<button data-d="all" class="${hotSel === 'all' ? 'on' : ''}">近${dates.length}天彙整</button>`;
+  $('hot-tabs').querySelectorAll('button').forEach(b => b.onclick = () => { hotSel = b.dataset.d; renderHot(); });
+  const sel = hotSel === 'all' ? dates : [hotSel];
+  const rows = hotRows(sel);
+  if (!rows.length) {
+    const hrs = hotSel === 'all' ? [] : Object.keys(HOT.days[hotSel] || {}).map(Number).sort((a, b) => a - b);
+    $('hot-list').innerHTML = `<div class="card empty">這天沒有股票入選${hrs.length ? `（已查 ${hrs.map(h => h + '點').join('、')}）` : ''}</div>`;
+    return;
+  }
+  $('hot-list').innerHTML = rows.map(x => {
+    const on = W[x.code];
+    const hs = x.hits.sort((a, b) => (b.d + b.h).localeCompare(a.d + a.h)).map(t =>
+      `<div><span class="t">${hotSel === 'all' ? fmtD(t.d) + ' ' : ''}${t.h}點</span>+${t.vol.toLocaleString()}張${t.amt ? `，約${(t.amt / 1e8).toFixed(2)}億` : ''}${tierHtml(t.days, t.capped)}</div>`).join('');
+    return `<div class="card hot">
+      <div class="row1"><div class="nm">${x.name}<small>${x.code}</small>${x.src && x.src !== '持股' ? `<span class="tag">${x.src === '長線標的' ? '長線' : x.src === '鎖股觀察' ? '鎖股' : x.src}</span>` : ''}</div>
+      <button class="wadd${on ? ' on' : ''}" data-c="${x.code}" data-n="${x.name}">${on ? '🔔 追蹤中' : '🔔 加入追蹤'}</button></div>
+      ${hotSel === 'all' ? `<div class="lv">入選 ${x.hits.length} 次</div>` : ''}
+      <div class="hrs">${hs}</div>
+    </div>`;
+  }).join('');
+  $('hot-list').querySelectorAll('.wadd').forEach(b => b.onclick = async () => {
+    const c = b.dataset.c;
+    if (W[c]) { await del(c); }
+    else if (await wCall('?add=' + c + '&name=' + encodeURIComponent(b.dataset.n))) { await loadQuotes(); render(); }
+    renderHot();
+  });
+}
 $('add-btn').onclick = add;
 $('q').addEventListener('keydown', e => { if (e.key === 'Enter') add(); });
 $('ref-btn').onclick = refresh;
@@ -181,7 +260,7 @@ function inMarket(){
 }
 setInterval(() => { if (!document.hidden && inMarket()) refresh(); }, 60000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - lastRef > 20000) refresh(); });
-refresh();
+refresh().then(() => { if (location.hash === '#hot') setTimeout(() => $('hot').scrollIntoView(), 300); });
 </script>
 </body>
 </html>
