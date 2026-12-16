@@ -458,7 +458,8 @@ function detail(s){
                 : [rr(s.fr, s.frc, s.frp, '外資'), rr(s.tr, s.trc, s.trp, '投信')].filter(Boolean).join('<br>');
   const r5 = q(s, '5') || {}, r20 = q(s, '20') || {};
   const rat = r20.fp !== undefined ? `<div class="dt">佔股本（股本 ${nf(s.sh || 0)} 張）　外本比 近5日 <b style="${col(r5.fp || 0)}">${pct(r5.fp || 0)}</b>／近20日 <b style="${col(r20.fp)}">${pct(r20.fp)}</b>｜投本比 近5日 <b style="${col(r5.tp || 0)}">${pct(r5.tp || 0)}</b>／近20日 <b style="${col(r20.tp)}">${pct(r20.tp)}</b></div>` : '';
-  return `<div class="detail">${branchHtml(s.code)}${rec ? `<div class="dt">${rec}</div>` : ''}${rat}${xtraHtml(s)}<div class="dt">近5日合計　外資 <b style="color:${(A ? q(s, '5').fa : s.f5) >= 0 ? 'var(--buy)' : 'var(--sell)'}">${A ? fvA(q(s, '5').fa) : sg(s.f5) + '</b> 張<b>'}</b>（${sk(s.fs, s.fcap)}）｜投信 <b style="color:${(A ? q(s, '5').ta : s.t5) >= 0 ? 'var(--buy)' : 'var(--sell)'}">${A ? fvA(q(s, '5').ta) : sg(s.t5) + '</b> 張<b>'}</b>（${sk(s.ts, s.tcap)}）</div>
+  const qp = q(s, P) || {};   // 2026/12/16 RAY：點開股票那行合計跟著上方區間按鈕(原本寫死近5日)
+  return `<div class="detail">${branchHtml(s.code)}${rec ? `<div class="dt">${rec}</div>` : ''}${rat}${xtraHtml(s)}<div class="dt">${P === '1' ? '今日' : '近' + P + '日合計'}　外資 <b style="color:${(A ? qp.fa : qp.f) >= 0 ? 'var(--buy)' : 'var(--sell)'}">${A ? fvA(qp.fa) : sg(qp.f) + '</b> 張<b>'}</b>（${sk(s.fs, s.fcap)}）｜投信 <b style="color:${(A ? qp.ta : qp.t) >= 0 ? 'var(--buy)' : 'var(--sell)'}">${A ? fvA(qp.ta) : sg(qp.t) + '</b> 張<b>'}</b>（${sk(s.ts, s.tcap)}）</div>
     <button class="dlbtn${hasD ? ' on' : ''}">${hasD ? '隱藏自營商 ▴' : '顯示自營商 ▾'}</button>${fsum}
     <div class="spark${hasD ? ' dl' : ''}"><div class="h">日期</div><div class="h">外資</div><div class="h">投信</div>${hasD ? '<div class="h">自營商</div>' : ''}${rows}</div></div>`;
 }
