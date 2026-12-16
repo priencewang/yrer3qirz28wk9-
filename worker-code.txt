@@ -116,6 +116,7 @@ async function checkOnce(env, force) {
   const now = {};
   let changed = false;
   const pend = [];
+  const ldHits = [];   // 跌停打開
   for (const c of codes) {
     const q = quotes[c];
     if (!q || !q.y || q.src === '昨收') continue;   // 還沒有成交/報價就不判斷
@@ -140,12 +141,17 @@ async function checkOnce(env, force) {
       pend.push([item, newlyDn]);
       (hits[bot] = hits[bot] || []).push((item.name || q.n || c) + ' 現在' + (pctNow >= 0 ? '+' : '') + pctNow.toFixed(1) + '%（' + q.p + '）' + (pctLow < pctNow - 0.05 ? '，今天最低' + pctLow.toFixed(1) + '%' : ''));
     }
+    // 2026/12/17 RAY要求：跌停打開提醒——今天最低曾到跌停價、現在價格已經高於跌停價(打開往上)，每天只通知一次(fired記'LDO')
+    if (q.w && q.l && q.l <= q.w && q.p > q.w && q.src !== '昨收' && !item.fired.includes('LDO')) {
+      pend.push([item, ['LDO']]);
+      ldHits.push((item.name || q.n || c) + ' 現在' + pctNow.toFixed(1) + '%（' + q.p + '），跌停價 ' + q.w);
+    }
   }
   let sent = '';
   const lv = Object.keys(hits).map(Number).sort((a, b) => b - a);
-  if (lv.length) {
-    const msg = lv.map(L => (L > 0 ? '+' : '') + L + '%：' + hits[L].join('、')).join('\n');
-    sent = await notify(env, (lv[0] > 0 ? '🔔 盤中漲幅提醒（' : '⚠️ 盤中跌幅提醒（') + (time || T.hm).slice(0, 5) + '）', msg);
+  if (lv.length || ldHits.length) {
+    const msg = (ldHits.length ? ['🟢 跌停打開：' + ldHits.join('、')] : []).concat(lv.map(L => (L > 0 ? '+' : '') + L + '%：' + hits[L].join('、'))).join('\n');
+    sent = await notify(env, (ldHits.length ? '🟢 跌停打開提醒（' : lv[0] > 0 ? '🔔 盤中漲幅提醒（' : '⚠️ 盤中跌幅提醒（') + (time || T.hm).slice(0, 5) + '）', msg);
     // 2026/12/15：原本不管有沒有送成功都記成已通知，ntfy回429時就永遠不會再推(臻鼎案例)
     // 改成送成功才記；失敗的話下一分鐘會再試，並把最後一次結果存在log方便查
     if (sent === 'ntfy HTTP 200') { for (const [it, nw] of pend) it.fired.push(...nw); }
