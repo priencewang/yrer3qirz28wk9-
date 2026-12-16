@@ -250,10 +250,6 @@
         <p id="hdr-sub"></p>
       </div>
       <div style="flex:1 1 300px;display:flex;align-items:center;justify-content:space-between;gap:8px 10px;flex-wrap:wrap;">
-        <div style="display:flex;flex-direction:column;align-items:flex-start;gap:4px;">
-          <a class="history-link" href="../history.html">查看歷史報告 ›</a>
-          <a class="history-link" href="../etf-cost.html">ETF真實成本 ›</a>
-        </div>
         <!-- 2026/12/14：原本flex:0 0 auto在手機上不會換行、超出畫面被切掉(RAY滑不動)，改成佔滿整行自動換行 -->
         <!-- 2026/12/14 RAY嫌沒對齊、右邊空太多：改成3欄等寬格子，兩排對齊、佔滿整行 -->
         <div class="nav-grid">
@@ -261,6 +257,11 @@
         <a href="../sector.html" class="nav-tile">
           <span class="nav-t">盤中族群 ›</span>
           <span class="nav-s">強勢族群・強勢股</span>
+        </a>
+        <!-- 盤中追蹤入口(2026/12/16新增，RAY要求)：追蹤清單＋整點大戶進場 -->
+        <a href="../watch.html" class="nav-tile">
+          <span class="nav-t">盤中追蹤 ›</span>
+          <span class="nav-s">追蹤清單・大戶進場</span>
         </a>
         <!-- 資產走勢入口(2026/11/04新增，RAY要求：原本首頁裡的資產走勢卡片搬到獨立頁面trend.html) -->
         <a href="../trend.html" class="nav-tile">
@@ -286,6 +287,15 @@
         <a href="../fin-screen.html" class="nav-tile">
           <span class="nav-t">財務選股 ›</span>
           <span class="nav-s">EPS・本益比・營收</span>
+        </a>
+        <!-- 2026/12/16：原本兩個文字連結改成格子，湊滿3的倍數 -->
+        <a href="../history.html" class="nav-tile">
+          <span class="nav-t">歷史報告 ›</span>
+          <span class="nav-s">每天的存檔</span>
+        </a>
+        <a href="../etf-cost.html" class="nav-tile">
+          <span class="nav-t">ETF真實成本 ›</span>
+          <span class="nav-s">原始投入本金</span>
         </a>
         </div>
       </div>
