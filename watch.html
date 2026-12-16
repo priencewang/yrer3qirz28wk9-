@@ -228,13 +228,13 @@ function renderHot(){
   const rows = hotRows(sel);
   if (!rows.length) {
     const hrs = hotSel === 'all' ? [] : Object.keys(HOT.days[hotSel] || {}).map(Number).sort((a, b) => a - b);
-    $('hot-list').innerHTML = `<div class="card empty">這天沒有股票入選${hrs.length ? `（已查 ${hrs.map(h => h + '點').join('、')}）` : ''}</div>`;
+    $('hot-list').innerHTML = `<div class="card empty">這天沒有股票入選${hrs.length ? `（已查 ${hrs.map(h => h + '~' + (+h + 1) + '點').join('、')}）` : ''}</div>`;
     return;
   }
   $('hot-list').innerHTML = rows.map(x => {
     const on = W[x.code];
     const hs = x.hits.sort((a, b) => (b.d + b.h).localeCompare(a.d + a.h)).map(t =>
-      `<div><span class="t">${hotSel === 'all' ? fmtD(t.d) + ' ' : ''}${t.h}點</span>+${t.vol.toLocaleString()}張${t.amt ? `，約${(t.amt / 1e8).toFixed(2)}億` : ''}${tierHtml(t.days, t.capped)}</div>`).join('');
+      `<div><span class="t">${hotSel === 'all' ? fmtD(t.d) + ' ' : ''}${t.h}~${+t.h + 1}點</span>+${t.vol.toLocaleString()}張${t.amt ? `，約${(t.amt / 1e8).toFixed(2)}億` : ''}${tierHtml(t.days, t.capped)}</div>`).join('');
     return `<div class="card hot">
       <div class="row1"><div class="nm">${x.name}<small>${x.code}</small>${x.src && x.src !== '持股' ? `<span class="tag">${x.src === '長線標的' ? '長線' : x.src === '鎖股觀察' ? '鎖股' : x.src}</span>` : ''}</div>
       <button class="wadd${on ? ' on' : ''}" data-c="${x.code}" data-n="${x.name}">${on ? '🔔 追蹤中' : '🔔 加入追蹤'}</button></div>
