@@ -71,8 +71,52 @@ async function fetchQuotes(codes, errs) {
   return { quotes, time };
 }
 
-// ntfy推播(用JSON格式，標題可以放中文)
+// 2026/12/18 改成優先走Telegram機器人(ntfy.sh依IP限頻，Cloudflare共用IP常回429，12/17世芯−5%通知因此沒送到)。
+//   Cloudflare要設Secret TG_TOKEN(@BotFather給的機器人代碼)；RAY先跟機器人說過一句話，
+//   程式會自己用getUpdates找出聊天室編號、存進KV「tg:chat」(也可以手動設變數TG_CHAT)。
+//   Telegram送失敗才退回ntfy，不會兩邊都響。
+async function tgChat(env) {
+  if (env.TG_CHAT) return env.TG_CHAT;
+  const saved = await env.WATCH.get('tg:chat');
+  if (saved) return saved;
+  const r = await fetch('https://api.telegram.org/bot' + env.TG_TOKEN + '/getUpdates');
+  const j = await r.json().catch(() => ({}));
+  for (const u of (j.result || []).reverse()) {
+    const ch = (u.message || u.edited_message || {}).chat;
+    if (ch && ch.type === 'private') { await env.WATCH.put('tg:chat', String(ch.id)); return String(ch.id); }
+  }
+  return null;
+}
+async function notifyTG(env, title, message) {
+  const chat = await tgChat(env);
+  if (!chat) return 'tg 找不到聊天室(請先跟機器人說一句話)';
+  let st = 0;
+  for (let t = 0; t < 3; t++) {
+    if (t) await new Promise(ok => setTimeout(ok, 2000 * t));
+    const r = await fetch('https://api.telegram.org/bot' + env.TG_TOKEN + '/sendMessage', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id: chat, text: title + '\n' + message, disable_web_page_preview: true,
+        reply_markup: { inline_keyboard: [[{ text: '打開盤中追蹤', url: ALLOW_ORIGIN + '/yrer3qirz28wk9-/watch.html' }]] } }),
+    });
+    st = r.status;
+    if (st === 200 || (st >= 400 && st < 429)) break;   // 400~428是設定錯誤，重試沒用
+  }
+  return 'tg HTTP ' + st;
+}
+const sentOk = s => /HTTP 200$/.test(s || '');
+
 async function notify(env, title, message) {
+  if (env.TG_TOKEN) {
+    const s = await notifyTG(env, title, message);
+    if (sentOk(s)) return s;
+    if (!env.NTFY_TOPIC) return s;
+    return s + '；改送' + await notifyNtfy(env, title, message);
+  }
+  return notifyNtfy(env, title, message);
+}
+
+// ntfy推播(用JSON格式，標題可以放中文)
+async function notifyNtfy(env, title, message) {
   if (!env.NTFY_TOPIC) return 'no NTFY_TOPIC';
   // ntfy.sh 依IP限制頻率，Cloudflare的出口IP是很多人共用的，偶爾會回429(太頻繁)
   // 所以碰到429就等幾秒再送，最多試4次(2026/12/14實測一半機率429)
@@ -186,7 +230,7 @@ async function checkOnce(env, force) {
     sent = await notify(env, head + (time || T.hm).slice(0, 5) + '）', msg);
     // 2026/12/15：原本不管有沒有送成功都記成已通知，ntfy回429時就永遠不會再推(臻鼎案例)
     // 改成送成功才記；失敗的話下一分鐘會再試，並把最後一次結果存在log方便查
-    if (sent === 'ntfy HTTP 200') { for (const [it, nw, fn] of pend) { it.fired.push(...nw); if (fn) fn(it); } }
+    if (sentOk(sent)) { for (const [it, nw, fn] of pend) { it.fired.push(...nw); if (fn) fn(it); } }
     w.log = (w.log || []).concat([(time || T.hm).slice(0, 5) + ' ' + sent + ' ' + msg.replace(/\n/g, ' / ')]).slice(-20);
     changed = true;
   }
@@ -248,7 +292,7 @@ async function checkSell(env, force) {
   let sent = '';
   if (lines.length) {
     sent = await notify(env, '🚨 該賣沒賣提醒（' + (time || T.hm).slice(0, 5) + '）', lines.join('\n'));
-    if (sent === 'ntfy HTTP 200') for (const [it, nw] of pend) it.fired.push(...nw);
+    if (sentOk(sent)) for (const [it, nw] of pend) it.fired.push(...nw);
     w.log = (w.log || []).concat([(time || T.hm).slice(0, 5) + ' ' + sent + ' ' + lines.join(' / ')]).slice(-20);
   }
   const offHours = T.dow === 0 || T.dow === 6 || T.hm < '09:05' || T.hm > '13:31';
