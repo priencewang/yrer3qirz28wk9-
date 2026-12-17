@@ -34,6 +34,17 @@
   .px { text-align:right; }
   .px b { font-size:18px; }
   .px div { font-size:13px; }
+  /* 2026/12/17 RAY要求：追蹤卡片可以收合，預設收著 */
+  .wc .row1 { cursor:pointer; }
+  .wc:not(.open) { padding-top:10px; padding-bottom:10px; }
+  .wc:not(.open) .lv, .wc:not(.open) .row2, .wc:not(.open) .hi { display:none; }
+  .wc:not(.open) .px { display:flex; align-items:baseline; gap:8px; }
+  .wc:not(.open) .px b { font-size:16px; }
+  .wc .arr { color:var(--muted, #8f8e88); font-size:12px; margin-left:6px; }
+  .wc.open .sum { display:none; }
+  .sum { font-size:11.5px; margin-top:2px; color:#8f8e88; }
+  .sum b { color:#fff; background:#e34948; border-radius:6px; padding:0 5px; margin-right:3px; font-weight:600; font-size:11px; }
+  .sum b.dn { background:#16a571; }
   .up { color:var(--up); } .down { color:var(--down); } .flat { color:var(--sub); }
   .lv { display:flex; gap:6px; margin-top:8px; flex-wrap:wrap; align-items:center; font-size:12px; color:var(--sub); }
   .lv span.c { padding:2px 8px; border-radius:20px; background:var(--chip); }
@@ -162,6 +173,7 @@ async function loadQuotes(){
   } catch (e) { QT = ''; }
 }
 
+const OPEN = new Set();  // 展開中的追蹤卡片(重新整理頁面就全部收回去)
 function render(){
   const codes = Object.keys(W);
   $('cnt').textContent = `追蹤中 ${codes.length} 檔`;
@@ -176,15 +188,17 @@ function render(){
       const cls = p == null ? 'flat' : p > 0 ? 'up' : p < 0 ? 'down' : 'flat';
       const hi = q && q.h && q.y ? (q.h - q.y) / q.y * 100 : null;
       const fired = it.fired || [];
-      const px = q && q.p ? `<b class="${cls}">${q.p}</b><div class="${cls}">${p >= 0 ? '+' : ''}${p.toFixed(2)}%</div>` + (hi != null ? `<div class="flat">今天最高 ${hi >= 0 ? '+' : ''}${hi.toFixed(2)}%</div>` : '') : '<div class="flat">還沒有報價</div>';
-      return `<div class="card">
-        <div class="row1"><div class="nm">${it.name || NAMES[c] || c}<small>${c}</small></div><div class="px">${px}</div></div>
+      const px = q && q.p ? `<b class="${cls}">${q.p}</b><div class="${cls}">${p >= 0 ? '+' : ''}${p.toFixed(2)}%</div>` + (hi != null ? `<div class="flat hi">今天最高 ${hi >= 0 ? '+' : ''}${hi.toFixed(2)}%</div>` : '') : '<div class="flat">還沒有報價</div>';
+      const hits = fired.map(k => k === 'LDO' ? '<b class="dn">跌停打開</b>' : k > 0 ? `<b>+${k}%</b>` : `<b class="dn">−${-k}%</b>`).join('');
+      return `<div class="card wc${OPEN.has(c) ? ' open' : ''}" data-c="${c}">
+        <div class="row1"><div class="nm">${it.name || NAMES[c] || c}<small>${c}</small><span class="arr">${OPEN.has(c) ? '▴' : '▾'}</span>${hits ? `<div class="sum">已通知 ${hits}</div>` : ''}</div><div class="px">${px}</div></div>
         <div class="lv">今天已通知：${LEVELS.map(L => `<span class="c${fired.includes(L) ? ' hit' : ''}">+${L}%</span>`).join('')}${LEVELS.map(L => `<span class="c dn${fired.includes(-L) ? ' hit' : ''}">−${L}%</span>`).join('')}<span class="c dn${fired.includes('LDO') ? ' hit' : ''}">跌停打開</span>${''}</div>
         <div class="row2"><span>${it.since ? '追蹤自 ' + it.since.slice(5).replace('-', '/') : ''}</span><button class="del" data-c="${c}">取消追蹤</button></div>
       </div>`;
     }).join('');
   }
   $('list').querySelectorAll('.del').forEach(b => b.onclick = () => del(b.dataset.c));
+  $('list').querySelectorAll('.wc .row1').forEach(r => r.onclick = () => { const c = r.parentNode.dataset.c; OPEN.has(c) ? OPEN.delete(c) : OPEN.add(c); render(); });
   if (HOT) renderHot();
   $('log').innerHTML = LOG.length ? LOG.slice().reverse().map(s => s.replace(/</g, '&lt;')).join('<br>') : '還沒有推播紀錄';
 }
