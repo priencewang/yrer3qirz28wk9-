@@ -430,12 +430,11 @@
         const up = chg.filter(x => x.c > 0).sort((x, y) => y.c - x.c), dn = chg.filter(x => x.c < 0).sort((x, y) => x.c - y.c);
         const line = x => x.name + ' ' + x.code + (x.isNew ? '（新買）' : x.isGone ? '（賣光）' : (x.c < 0 && /^00/.test(x.code) ? '（多半是配息扣成本）' : '')) + '　' + (x.c > 0 ? '+' : '−') + fmtMoney(Math.abs(x.c));
         tile.classList.add('tile-click');
-        const hint = document.createElement('div'); hint.className = 'tile-hint'; hint.textContent = '點我看買了哪些 ▾'; tile.appendChild(hint);
         const box = document.createElement('div'); box.className = 'tile-list'; box.style.display = 'none';
         box.innerHTML = (up.length ? '<div><b class="gain-c">成本增加（買進／加碼）' + up.length + ' 檔</b><br>' + up.map(line).join('<br>') + '</div>' : '') +
           (dn.length ? '<div><b class="loss-c">成本減少（賣出／減碼／配息）' + dn.length + ' 檔</b><br>' + dn.map(line).join('<br>') + '</div>' : '');
         tile.appendChild(box);
-        tile.addEventListener('click', () => { const open = box.style.display === 'none'; box.style.display = open ? '' : 'none'; hint.textContent = open ? '收起 ▴' : '點我看買了哪些 ▾'; });
+        tile.addEventListener('click', () => { const open = box.style.display === 'none'; box.style.display = open ? '' : 'none'; });  // RAY要求總成本不要提示小字
       }
     }
     if (t.count && (gone.length || added.length)) {
