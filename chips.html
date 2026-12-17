@@ -112,6 +112,9 @@ h1{font-size:21px;margin:6px 0 2px}
 .sec .sh .rt{margin-left:auto;font-size:16px;font-weight:800}
 .sec .sm{font-size:12.5px;color:var(--ink2);margin:4px 0 2px}
 .sec .ai{margin:8px 0 0;padding:10px}
+.sec .sh{cursor:pointer}
+.sec .sh .ar{font-size:12px;color:var(--ink3);transition:transform .15s}
+.sec.op .sh .ar{transform:rotate(90deg)}
 .ai p{margin:8px 0 6px;line-height:1.65;color:var(--ink2);font-size:13.5px}
 .chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{font-size:11.5px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--ink2)}
@@ -260,6 +263,7 @@ CATS.push({id:'sector', no:19, t:'產業選股', kind:'sector', mt:'產業選股
 const SEC = DATA.sector || null;
 const SECPS = SEC ? SEC.periods : [];
 let SECP = SECPS.includes(st('chip_secp')) ? st('chip_secp') : (SEC ? SEC.default : '3');
+const SECO = new Set();   // 產業選股展開中的族群(預設全部收合)
 const secStock = code => (MK && MK.stocks[code]) || DATA.stocks.find(s => s.code === code);
 const R = (s, k) => (q(s, P) || {})[k + 'p'];   // 外本比(k=f)／投本比(k=t)，%
 const pct = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v).toFixed(Math.abs(v) >= 10 ? 1 : 2) + '%';
@@ -538,8 +542,9 @@ function buildPanel(c, sv){
     const pr = v => v == null ? '—' : (v > 0 ? '+' : '') + v.toFixed(1) + '%';
     (SEC.strength[SECP] || []).forEach((g, gi) => {
       const T = SEC.themes[g.name] || {picks: []};
-      html += `<div class="sec"><div class="sh"><span class="rk" style="display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--card);align-items:center;justify-content:center;font-size:13px">${gi + 1}</span>${g.name}<small>${g.group}・漲${g.up}跌${g.dn}</small><span class="rt" style="${rc(g.ret)}">${pr(g.ret)}</span></div>${T.summary ? `<div class="sm">籌碼總評：${T.summary}</div>` : ''}`;
-      T.picks.forEach((p, i) => {
+      const so = SECO.has(g.name);   // 2026/12/18 RAY要求：每個族群預設收合，點標題展開
+      html += `<div class="sec${so ? ' op' : ''}"><div class="sh" data-seco="${g.name}"><span class="ar">▶</span><span class="rk" style="display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--ink);color:var(--card);align-items:center;justify-content:center;font-size:13px">${gi + 1}</span>${g.name}<small>${g.group}・漲${g.up}跌${g.dn}</small><span class="rt" style="${rc(g.ret)}">${pr(g.ret)}</span></div>${T.summary ? `<div class="sm">籌碼總評：${T.summary}</div>` : ''}`;
+      if (so) T.picks.forEach((p, i) => {
         const s = secStock(p.code) || {}, key = 'sec' + gi + '_' + p.code, op = openCode === key && s.code;
         const r = ((SEC.ret || {})[p.code] || {})[SECP];
         html += `<div class="ai" data-code="${key}" style="cursor:pointer"><div class="hd"><span class="rk" style="width:22px;height:22px;font-size:12px">${i + 1}</span>${p.name || s.name}<small>${p.code}</small><small style="${rc(r)};font-weight:700">${pr(r)}</small>${wBtn(p.code, p.name || s.name)}</div>${p.reason ? `<p>${p.reason}</p>` : ''}
@@ -688,6 +693,7 @@ function renderPanel(scroll){
   const c = CATS.find(x => x.id === cat) || CATS[0], sv = subOf(c);
   $('panel').style.setProperty('--lw', LW());
   $('panel').innerHTML = buildPanel(c, sv);
+  $('panel').querySelectorAll('[data-seco]').forEach(b => b.onclick = () => { const k = b.dataset.seco; SECO.has(k) ? SECO.delete(k) : SECO.add(k); renderPanel(); });
   $('panel').querySelectorAll('.subt button[data-secp]').forEach(b => b.onclick = () => { SECP = b.dataset.secp; st('chip_secp', SECP); openCode = null; renderGrid(); renderPanel(); });
   $('panel').querySelectorAll('.subt button:not([data-fzp]):not([data-secp])').forEach(b => b.onclick = () => { sub[c.id] = isNaN(+b.dataset.v) ? b.dataset.v : +b.dataset.v; st('chip_sub', JSON.stringify(sub)); renderGrid(); renderPanel(); });
   $('panel').querySelectorAll('.subt button[data-fzp]').forEach(b => b.onclick = () => { FZP = b.dataset.fzp; st('chip_fzp', FZP); renderPanel(); });
