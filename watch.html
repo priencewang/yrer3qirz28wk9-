@@ -65,7 +65,7 @@
   .hrs { margin-top:6px; font-size:13px; line-height:1.8; }
   .hrs span.t { display:inline-block; min-width:84px; color:var(--sub); }
   .tier { display:inline-block; font-size:12px; border-radius:20px; padding:0 7px; margin-left:4px; color:#1d2430; }
-  .t10 { background:#f2d14b; } .t15 { background:#f39a3d; } .t20 { background:#e5483b; color:#fff; } .t30 { background:#8e44ad; color:#fff; }
+  .t10 { background:#f2d14b; } .t15 { background:#f39a3d; } .t20 { background:#e5483b; color:#fff; } .t30 { background:#8e44ad; color:#fff; } .t40 { background:#1c1c1c; color:#f5c542; border:1px solid #f5c542; }
   button.wadd { padding:5px 10px; font-size:13px; }
   button.wadd.on { color:var(--accent); border-color:var(--accent); background:transparent; }
 </style>
@@ -97,7 +97,7 @@
   <div id="sell-box"></div>
 
   <h2 id="hot">🔥 整點大戶進場</h2>
-  <div class="note" style="margin-top:2px">每小時算持股／長線／鎖股「剛結束那一小時」大戶淨買（單筆≥100萬，外盤−內盤），是近 10 個交易日每一小時裡最大才入選。🟡10日↑ 🟠15日↑ 🔴20日↑ 🟣30日↑。<span id="hot-upd"></span></div>
+  <div class="note" style="margin-top:2px">每小時算持股／長線／鎖股「剛結束那一小時」大戶淨買（單筆≥100萬，外盤−內盤），是近 10 個交易日每一小時裡最大才入選。🟡10日↑ 🟠15日↑ 🔴20日↑ 🟣30日↑ ⚫40日↑。<span id="hot-upd"></span></div>
   <div class="tabs" id="hot-tabs"></div>
   <div id="hot-list"></div>
 
@@ -252,7 +252,7 @@ async function loadHot(){
   renderHot();
 }
 function tierHtml(n, cap){
-  const c = n >= 30 ? 't30' : n >= 20 ? 't20' : n >= 15 ? 't15' : 't10';
+  const c = n >= 40 ? 't40' : n >= 30 ? 't30' : n >= 20 ? 't20' : n >= 15 ? 't15' : 't10';
   return `<span class="tier ${c}">${cap ? '≥' : ''}${n}日</span>`;
 }
 function hotRows(dates){
