@@ -16,6 +16,8 @@
 
 const ALLOW_ORIGIN = 'https://priencewang.github.io';
 const LEVELS = [3, 5, 7];   // 漲幅門檻(%)，要改就改這裡
+// 2026/12/22 RAY要求：開盤半小時內(09:00~09:30)多一關+2%，開盤漲太快沒買到的先提醒
+const EARLY_LEVEL = 2, EARLY_END = '09:30';
 // 2026/12/17 RAY要求：跌幅也要通知(-3/-5/-7%)，跌深(例如跌停打開往上反轉)才不會沒注意到；fired裡用負數記
 const DOWN_LEVELS = [3, 5, 7];
 // 2026/12/18 RAY要求：A轉(從高點回落)／V轉(從低點反彈)通知，之前通知過也要再通知；小範圍震盪不通知。
@@ -178,7 +180,8 @@ async function checkOnce(env, force) {
     const item = w.codes[c];
     item.fired = item.fired || [];
     // 一口氣跳過好幾關(例如直接漲5.5%)只通知最高那關，但低的也記成已通知
-    const newly = LEVELS.filter(L => pct >= L && !item.fired.includes(L));
+    const lvls = T.hm <= EARLY_END ? [EARLY_LEVEL].concat(LEVELS) : LEVELS;   // 開盤半小時內多+2%
+    const newly = lvls.filter(L => pct >= L && !item.fired.includes(L));
     if (newly.length) {
       const top = Math.max(...newly);
       pend.push([item, newly]);   // 等推播真的送出去(HTTP 200)才記成已通知
