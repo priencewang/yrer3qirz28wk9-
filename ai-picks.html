@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI前五名績效</title>
+<style>
+  /* 2026/12/24新增(RAY要求)：全市場AI前五名 隔天開盤買、收盤跌破10日線賣。資料由 ai_pick_tracker.py 每天17:00後產生 */
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin:0; padding:0; overflow-x:hidden; }
+  :root { --bg:#f6f7f9; --card:#fff; --text:#1d2430; --sub:#6b7380; --border:#e1e4ea; --up:#d0342c; --down:#1e8c4e; --accent:#3d6fd8; --chip:#eef1f6; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#14171c; --card:#1d2127; --text:#e6e9ee; --sub:#9aa3b0; --border:#2e333b; --up:#ff5a50; --down:#3cc47a; --accent:#6d9bff; --chip:#2a2f37; }
+  }
+  body { background:var(--bg); color:var(--text); font-family:"Microsoft JhengHei","PingFang TC",sans-serif; font-size:15px; }
+  .wrap { max-width:640px; margin:0 auto; padding:14px 12px 40px; }
+  .top { display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+  h1 { font-size:20px; margin:4px 0; }
+  h2 { font-size:17px; margin:22px 2px 8px; }
+  .links a { color:var(--accent); text-decoration:none; font-size:13px; margin-left:10px; }
+  .sub { color:var(--sub); font-size:13px; margin:2px 2px 10px; line-height:1.6; }
+  .kpi { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .k { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:10px; }
+  .k .t { font-size:12px; color:var(--sub); } .k .v { font-size:19px; font-weight:700; margin-top:2px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:10px 12px; margin-bottom:8px; }
+  .row1 { display:flex; justify-content:space-between; align-items:center; gap:8px; cursor:pointer; }
+  .nm { font-size:16px; font-weight:700; } .nm small { font-weight:400; color:var(--sub); font-size:12.5px; margin-left:6px; }
+  .st { font-size:11.5px; padding:1px 8px; border-radius:20px; background:var(--chip); color:var(--sub); margin-left:6px; font-weight:400; }
+  .st.hold { background:#3d6fd8; color:#fff; }
+  .r { text-align:right; font-weight:700; font-size:16px; }
+  .up { color:var(--up); } .down { color:var(--down); } .flat { color:var(--sub); }
+  .det { font-size:13px; color:var(--sub); margin-top:6px; line-height:1.7; display:none; }
+  .card.open .det { display:block; }
+  .day { font-size:13.5px; color:var(--sub); margin:14px 2px 6px; font-weight:700; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><h1>📈 AI前五名績效</h1><div class="links"><a href="chips.html">‹ 持股籌碼</a><a href="index.html">首頁</a></div></div>
+  <div class="sub" id="rule"></div>
+  <div class="kpi" id="kpi"></div>
+  <div id="list"></div>
+</div>
+<script type="application/json" id="ap-data">{"updated": "2026-12-23", "ma": 10, "cost": 0.585, "stats": {"n_out": 0, "n_hold": 0, "n_wait": 5, "n_miss": 0}, "rows": [{"date": "2026-12-23", "code": "3596", "name": "智易", "reason": "同時出現在同買、外資連買3天、投信連買6天、土洋同步連買3天、外資與投信極端買超等6格。外資買2040張、投信買3073張，投本比4.25%，近10天由賣轉買，融資僅增105張，沒有賣方警示格。", "st": "wait"}, {"date": "2026-12-23", "code": "6446", "name": "藥華藥", "reason": "同時出現在同買、外資連買3天、投信連買6天、土洋同步連買3天、籌碼集中、外資選股、外資極端買超等8格。今天外資買998張、投信買359張，近5日外資買2533張，融資減85張，沒有賣方警示格。", "st": "wait"}, {"date": "2026-12-23", "code": "5388", "name": "中磊", "reason": "同時出現在同買、外資連買6天、外資與投信極端買超、外資選股等5格以上。今天外資大買22087張、投信買963張，近5日外資買3.4萬張，外本比12.8%，沒有賣方警示格。但融資增1138張，要留意散戶追價。", "st": "wait"}, {"date": "2026-12-23", "code": "2609", "name": "陽明", "reason": "同時出現在同買、外資連買5天、投信連買6天、土洋同步連買5天、籌碼集中、外資選股等6格。外資買729張、投信買2452張，近5日外資買1.13萬張、投信買1.19萬張，融資減99張，沒有賣方警示格。", "st": "wait"}, {"date": "2026-12-23", "code": "9939", "name": "宏全", "reason": "同時出現在同買、外資連買5天、投信連買6天、土洋同步連買5天等4格。外資買376張、投信買165張，近5日外資買1999張、投信買1113張，外資與投信同步加碼，融資僅增93張，沒有出現在賣方警示格。", "st": "wait"}]}</script>
+<script>
+const D = JSON.parse(document.getElementById('ap-data').textContent);
+const S = D.stats || {};
+const md = d => d ? +d.slice(5, 7) + '/' + +d.slice(8) : '';
+const pc = v => v == null ? '—' : `<span class="${v > 0 ? 'up' : v < 0 ? 'down' : 'flat'}">${v > 0 ? '+' : ''}${v.toFixed(2)}%</span>`;
+document.getElementById('rule').innerHTML =
+  `持股籌碼頁第10格「全市場」AI前五名，隔天開盤價買進，收盤跌破${D.ma}日線就用當天收盤價賣出（沒有天數上限）。每筆一樣金額；報酬已扣手續費＋證交稅約${D.cost}%。開盤一字漲停買不到的不算。價格資料到 ${md(D.updated)}。`;
+const kp = [['已出場', (S.n_out || 0) + ' 筆'], ['勝率', S.win != null ? S.win + '%' : '—'], ['平均每筆', pc(S.avg)],
+  ['持有中', (S.n_hold || 0) + ' 筆'], ['持有中平均', pc(S.hold_avg)], ['平均抱幾天', S.days != null ? S.days + ' 天' : '—']];
+if (S.n_out) kp.push(['合計(每筆加總)', pc(S.sum)], ['最好一筆', pc(S.best)], ['最差一筆', pc(S.worst)]);
+document.getElementById('kpi').innerHTML = kp.map(([t, v]) => `<div class="k"><div class="t">${t}</div><div class="v">${v}</div></div>`).join('');
+const by = {};
+(D.rows || []).forEach(r => (by[r.date] = by[r.date] || []).push(r));
+const STN = {wait: '等開盤', miss: '一字漲停買不到', nodata: '沒有價格', hold: '持有中', out: '已出場'};
+let h = '';
+Object.keys(by).sort().reverse().forEach(d => {
+  h += `<div class="day">${md(d)} 選出</div>`;
+  by[d].forEach(r => {
+    let det = '';
+    if (r.buy) det += `${md(r.buy_date)} 開盤買 ${r.buy}`;
+    if (r.st === 'out') det += `　→　${md(r.sell_date)} 收盤 ${r.sell} 跌破${D.ma}日線(${r.ma}) 賣出，抱 ${r.hold} 天，未扣費 ${r.ret > 0 ? '+' : ''}${r.ret}%`;
+    if (r.st === 'hold') det += `　→　${md(r.now_date)} 收盤 ${r.now}（${D.ma}日線 ${r.ma ?? '—'}），已抱 ${r.hold} 天`;
+    if (r.reason) det += `<br>AI理由：${r.reason}`;
+    h += `<div class="card"><div class="row1"><div class="nm">${r.name}<small>${r.code}</small><span class="st ${r.st}">${STN[r.st] || r.st}</span></div><div class="r">${r.net != null ? pc(r.net) : ''}</div></div><div class="det">${det}</div></div>`;
+  });
+});
+document.getElementById('list').innerHTML = h;
+document.querySelectorAll('.card').forEach(c => c.addEventListener('click', () => c.classList.toggle('open')));
+</script>
+</body>
+</html>
