@@ -605,6 +605,8 @@ function buildPanel(c, sv){
     else {
       html += `<p style="color:var(--ink2);font-size:12.5px;margin:6px 0 0">${A.date === DATA.date ? '' : '⚠️ 這份是 ' + A.date + ' 的資料分析的，'}${FM ? `候選 ${A.candidates || ''} 檔＝全市場各格買方前5合起來，` : ''}只根據法人籌碼（今天、近5日、連續天數），不看新聞跟基本面，請當參考。${A.summary ? '<br>' + A.summary : ''}</p>`;
       html += wNote();
+      // 2026/12/24 RAY：全市場AI前五名 隔天開盤買、跌破10日線賣 的績效追蹤頁
+      if (FM) html += `<div class="wnote"><a href="ai-picks.html">📈 看全市場AI前五名績效（隔天開盤買、跌破10日線賣）›</a></div>`;
       A.picks.slice(0, FOC ? FOC.lim : 99).forEach((p, i) => {
         const s = (FOC ? (FM ? MK.stocks[p.code] : DATA.stocks.find(x => x.code === p.code)) : aiStock(p.code)) || {};
         const sk = (n, cap, w) => n ? `<span class="chip ${n > 0 ? 'b' : 's'}">${w}連${dayTxt(n, cap)}${n > 0 ? '買' : '賣'}</span>` : '';
