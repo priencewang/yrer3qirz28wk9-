@@ -211,8 +211,9 @@ const LV = DATA.live;
 if (LV && LV.date > DATA.date) {
   const n = (LV.themes || []).length;
   $('th-live').innerHTML = '<div class="sub" style="margin:6px 0 4px"><b>🕐 今天盤中（' + LV.date.slice(5).replace('-', '/') + ' ' + LV.time + ' 報價）</b>　13:10推播就是看這份；17:00收盤後會換成正式結果</div>' +
-    (n ? LV.themes.map(t => thCard(t, n)).join('') : '<div class="card empty">盤中沒有資金明顯集中的族群</div>') +
-    '<div class="sub" style="margin:14px 0 4px"><b>📋 昨天收盤（' + DATA.date.slice(5).replace('-', '/') + '）的結果</b></div>';
+    (n ? LV.themes.map(t => thCard(t, n)).join('') : '<div class="card empty">盤中沒有資金明顯集中的族群</div>');
+  $('th').innerHTML = '';   // 2026/12/24 RAY：有盤中結果時，昨天收盤的卡片不顯示
+  $('th-h').textContent = '🧭 族群領頭羊（' + n + '個族群）';
 }
 // 同一檔同時是兩個族群的領頭羊時，msg id重複不影響，按鈕各自可按
 
