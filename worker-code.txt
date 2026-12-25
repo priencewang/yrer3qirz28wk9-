@@ -37,7 +37,7 @@ function tpe() {
 async function fetchQuotes(codes, errs) {
   const keys = codes.flatMap(c => ['tse_' + c + '.tw', 'otc_' + c + '.tw']);
   const quotes = {};
-  let time = '';
+  let time = '', qd = '';   // qd＝報價日期yyyymmdd(休市日證交所回的是上一個交易日)
   // 一次問太多證交所會回空的，分批每批60個
   for (let i = 0; i < keys.length; i += 60) {
     const api = 'https://mis.twse.com.tw/stock/api/getStockInfo.jsp?json=1&delay=0&_=' + Date.now() +
@@ -67,10 +67,11 @@ async function fetchQuotes(codes, errs) {
         if (p == null) { p = num(m.y); src = '昨收'; }
         if (p != null) quotes[m.c] = { p, src, w: num(m.w), y: num(m.y), h: num(m.h), l: num(m.l), o: num(m.o), n: m.n || '' };   // w跌停價、y昨收、h今天最高、l今天最低、n名稱
         if (m.t && m.t > time) time = m.t;
+        if (m.d && m.d > qd) qd = m.d;
       }
     } catch (e) { errs.push('第' + (i / 60 + 1) + '批 ' + e.message); }
   }
-  return { quotes, time };
+  return { quotes, time, qd };
 }
 
 // 2026/12/18 改成優先走Telegram機器人(ntfy.sh依IP限頻，Cloudflare共用IP常回429，12/17世芯−5%通知因此沒送到)。
@@ -163,7 +164,9 @@ async function checkOnce(env, force) {
   const codes = Object.keys(w.codes);
   if (!codes.length) return { skip: '沒有追蹤的股票' };
   const errs = [];
-  const { quotes, time } = await fetchQuotes(codes, errs);
+  const { quotes, time, qd } = await fetchQuotes(codes, errs);
+  // 2026/12/25 國定假日證交所回的是上一個交易日的報價，會被當成今天又推一輪；報價日期不是今天就整個跳過、不存檔
+  if (!force && qd && qd !== T.date.replace(/-/g, '')) return { skip: '休市（報價日期 ' + qd + '）' };
   const hits = {};   // 門檻 → ["台光電 +5.3%", ...]
   const now = {};
   let changed = false;
@@ -262,7 +265,9 @@ async function checkSell(env, force) {
   const codes = Object.keys(w.codes).filter(c => (w.codes[c].since || '') < T.date);   // 今天才加的從明天開始
   if (!codes.length) return { skip: '沒有該賣的股票' };
   const errs = [];
-  const { quotes, time } = await fetchQuotes(codes, errs);
+  const { quotes, time, qd } = await fetchQuotes(codes, errs);
+  // 2026/12/25 國定假日證交所回的是上一個交易日的報價，會被當成今天又推一輪；報價日期不是今天就整個跳過、不存檔
+  if (!force && qd && qd !== T.date.replace(/-/g, '')) return { skip: '休市（報價日期 ' + qd + '）' };
   const lines = [], pend = [];
   for (const c of codes) {
     const q = quotes[c], it = w.codes[c];
