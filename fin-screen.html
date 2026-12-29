@@ -42,6 +42,12 @@ input[type=number]{width:64px;font-family:inherit;font-size:13px;padding:3px 6px
 .dt b{color:var(--ink)}
 .note{font-size:11.5px;color:var(--ink2);line-height:1.7;margin-top:14px}
 .empty{color:var(--ink3);padding:20px;text-align:center}
+.ctl{position:relative;padding-bottom:30px}
+.qbtn{position:absolute;right:10px;bottom:8px;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--accent);background:var(--card);color:var(--accent);font-weight:800;font-size:13px;cursor:pointer;font-family:inherit;line-height:1}
+.qbtn.on{background:var(--accent);color:#fff}
+.help{display:none;margin-top:8px;border-top:1px dashed var(--line);padding-top:8px;font-size:12.5px;line-height:1.75;color:var(--ink2)}
+.help.on{display:block}.help b{color:var(--ink)}.help h4{margin:8px 0 2px;font-size:13px;color:var(--ink)}
+.help .f{background:var(--surface);border-radius:8px;padding:4px 8px;margin:3px 0;font-variant-numeric:tabular-nums}
 </style></head><body><div class="wrap">
 <a class="back" href="index.html">‹ 回到單日持股明細</a>
 <h1>財務選股</h1>
@@ -61,6 +67,41 @@ input[type=number]{width:64px;font-family:inherit;font-size:13px;padding:3px 6px
   <div class="row"><span class="lb">排序</span><select class="sortsel" id="sortby"></select></div>
   <div class="row"><span class="lb">計分</span>每項取前<input type="number" id="cap" min="5" step="1">名<span style="font-size:11.5px;color:var(--ink3)">（第1名得N分、第N名得1分，之後0分）</span></div>
   <div class="row"><span class="lb">顯示前</span><input type="number" id="topn" min="5" step="1">名</div>
+  <div class="help" id="help">
+    <h4>篩選條件</h4>
+    <b>EPS＞0（虧損股排除）</b>：EPS是近四季（最近四個已公布財報的季度）每股盈餘加總，是過去實際賺的，不是法人預估。
+    <div class="f">EPS ＝ 收盤價 ÷ 官方本益比</div>
+    虧損公司官方不給本益比，直接排除。<br>
+    <b>累計營收年增＞30%</b>：今年1月到最新公布月份的營收合計，跟去年同期比。
+    <div class="f">（今年累計營收 − 去年同期累計營收）÷ 去年同期累計營收 × 100%</div>
+    <b>單月營收 月增＞0%、年增＞30%</b>：只看最新一個月的營收（節目XQ的條件），兩個都要符合。
+    <div class="f">月增率 ＝（本月營收 − 上月營收）÷ 上月營收 × 100%<br>年增率 ＝（本月營收 − 去年同月營收）÷ 去年同月營收 × 100%</div>
+    來源：證交所／櫃買中心每月10號前後公布的月營收。<br>
+    <b>均量≥N張</b>：近5個交易日平均每天成交張數，太冷門、買賣不方便的排除。<br>
+    <b>排除業外佔比＞50%</b>：
+    <div class="f">業外佔比 ＝ 營業外收支 ÷（營業利益 ＋ 營業外收支）（今年累計）</div>
+    超過50%代表賺的錢大多不是本業（賣土地、處分投資等），EPS和本益比會失真；本業虧損靠業外賺錢的當100%。<br>
+    <b>節目門檻</b>：節目XQ程式裡的限制，沒有數值的不擋。
+    <div class="f">本益比 ≤ 150　潛在漲幅 ＞ 0　負債比 ≤ 100%　股價淨值比 ≤ 20</div>
+    <h4>七項指標</h4>
+    <div class="f">本益比 ＝ 收盤價 ÷ 近四季EPS（官方公布，用已公布的財報，不是預估）<br>
+    潛在漲幅B ＝ 近一年最高收盤價 ÷ 現價 − 1（分割減資會還原）<br>
+    潛在漲幅A ＝ 近四季EPS × 合理本益比 ÷ 現價 − 1（合理本益比＝近3年每月底本益比中位數）<br>
+    ROE（單季）＝ 單季歸屬母公司淨利 ÷［（上季底＋本季底 歸屬母公司權益）÷ 2］× 100%<br>
+    負債比 ＝ 負債總計 ÷ 資產總計 × 100%<br>
+    股價淨值比 ＝ 股價 ÷ 每股淨值（官方公布）</div>
+    排名方向：EPS、營收年增、潛在漲幅、ROE 越高越好；本益比、負債比、股價淨值比 越低越好。<br>
+    <b>七項總分</b>（照節目XQ）：每項第1名得N分、第2名N−1分…第N名1分，N名以後或沒數值0分，7項加總，越高越好（N＝每項取前N名，預設100）。
+    <h4>RS 相對強度</h4>
+    <div class="f">RSn ＝ 個股近n日漲幅% − 加權指數近n日漲幅%（n ＝ 5、10、20、60）</div>
+    RS＞0代表這段期間比大盤強。股價逐日連乘，碰到分割減資（隔天變動超過11%）跳過那一天。
+    <div class="f">RS加權分數 ＝ RS5×0.4 ＋ RS10×0.3 ＋ RS20×0.2 ＋ RS60×0.1</div>
+    越近期權重越大，看的是「最近」比大盤強多少。
+    <div class="f">RS排名分數 ＝（M − 名次 ＋ 1）÷ M × 100</div>
+    M＝七項總分前100名的檔數，在這些股票裡依RS加權分數排名（第1名100分、第100名1分）。<br>
+    <b>雙重篩選</b>：七項總分前100名 → 留RS排名分數≥85 ＝ 基本面好、又比大盤強。
+  </div>
+  <button class="qbtn" id="qbtn" type="button" aria-label="名詞解釋">?</button>
 </div>
 <div class="cnt" id="cnt"></div>
 <div id="list"></div>
@@ -175,5 +216,6 @@ $('note').innerHTML = `• <b>EPS（近四季）</b>＝收盤價 ÷ 官方本益
 • <b>RS相對強度</b>：RSn＝個股近n日漲幅 − 加權指數近n日漲幅（%），RS>0代表比大盤強。<b>RS加權分數</b>＝RS5×0.4＋RS10×0.3＋RS20×0.2＋RS60×0.1（越近期權重越大）。<b>雙重篩選</b>：先取七項總分前100名，在這100檔裡依RS加權分數排名換成<b>RS排名分數</b>（第1名100分、第100名1分），留85分以上＝基本面好又比大盤強。股價逐日連乘，碰到分割／減資（隔天變動超過11%）會跳過那一天。<br>
 • <b>業外佔比</b>＝營業外收支 ÷ 稅前淨利（今年累計）。超過50%代表賺的錢大多不是本業（例如賣土地、處分投資），EPS和本益比會失真；本業虧損、靠業外賺錢的當作100%。<br>
 • 均量＝近5個交易日平均成交張數（${md(D.vol_date)}止）。全部是官方公開資料由程式算的，不花AI額度；每天15:30更新。`;
+$('qbtn').onclick = () => { const h = $('help'); h.classList.toggle('on'); $('qbtn').classList.toggle('on', h.classList.contains('on')); };
 render();
 </script></body></html>
