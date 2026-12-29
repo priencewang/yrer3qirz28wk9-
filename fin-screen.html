@@ -54,6 +54,7 @@ input[type=number]{width:64px;font-family:inherit;font-size:13px;padding:3px 6px
   <div class="row"><span class="lb">篩選</span>
     <label class="ck"><input type="checkbox" id="f-eps">EPS&gt;0（虧損股排除）</label>
     <label class="ck"><input type="checkbox" id="f-rev">累計營收年增&gt;30%</label>
+    <label class="ck"><input type="checkbox" id="f-mrev">單月營收 月增&gt;0%、年增&gt;30%</label>
     <label class="ck"><input type="checkbox" id="f-vol">均量≥<input type="number" id="f-voln" min="0" step="100">張</label>
     <label class="ck"><input type="checkbox" id="f-no">排除業外佔比&gt;50%</label>
     <label class="ck"><input type="checkbox" id="f-xq">節目門檻（本益比≤150、潛在漲幅&gt;0、負債比≤100%、股價淨值比≤20）</label></div>
@@ -70,7 +71,7 @@ input[type=number]{width:64px;font-family:inherit;font-size:13px;padding:3px 6px
 const D = JSON.parse(document.getElementById('fin-data').textContent);
 const $ = id => document.getElementById(id);
 const st = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } };
-const DEF = {mkt: {eps: 1, rev: 1, vol: 1, voln: 500, no: 1, xq: 1, cap: 100, topn: 56, dtop: 100, rsmin: 85}, mine: {eps: 0, rev: 0, vol: 0, voln: 500, no: 0, xq: 0, cap: 100, topn: 100, dtop: 100, rsmin: 85}};
+const DEF = {mkt: {eps: 1, rev: 1, mrev: 1, vol: 1, voln: 500, no: 1, xq: 1, cap: 100, topn: 56, dtop: 100, rsmin: 85}, mine: {eps: 0, rev: 0, mrev: 0, vol: 0, voln: 500, no: 0, xq: 0, cap: 100, topn: 100, dtop: 100, rsmin: 85}};
 let MODE = st('fin_mode') === 'dual' ? 'dual' : 'seven';
 // RS加權分數＝RS5×0.4＋RS10×0.3＋RS20×0.2＋RS60×0.1(4個都要有)
 const rsw = s => s.rs && s.rs.every(v => v != null) ? Math.round((s.rs[0] * .4 + s.rs[1] * .3 + s.rs[2] * .2 + s.rs[3] * .1) * 100) / 100 : null;
@@ -101,7 +102,7 @@ function ranks(pool, get, asc){
 let open = null;
 function render(){
   const c = cfg();
-  ['eps', 'rev', 'vol', 'no', 'xq'].forEach(k => $('f-' + k).checked = !!c[k]);
+  ['eps', 'rev', 'mrev', 'vol', 'no', 'xq'].forEach(k => $('f-' + k).checked = !!c[k]);
   $('f-voln').value = c.voln; $('topn').value = c.topn; $('cap').value = c.cap; $('sortby').value = SORT;
   $('dtop').value = c.dtop; $('rsmin').value = c.rsmin; $('dual-row').style.display = MODE === 'dual' ? '' : 'none';
   document.querySelectorAll('#mode button').forEach(b => b.classList.toggle('on', b.dataset.v === MODE));
@@ -110,6 +111,8 @@ function render(){
   let pool = D.stocks.filter(s => scope === 'mkt' || s.mine);
   if (c.eps) pool = pool.filter(s => s.eps > 0);
   if (c.rev) pool = pool.filter(s => s.ry > 30);
+  // 2026/12/30 節目XQ條件：最新單月營收 月增率>0、年增率>30
+  if (c.mrev) pool = pool.filter(s => s.mm > 0 && s.my > 30);
   if (c.vol) pool = pool.filter(s => (s.vol || 0) >= c.voln);
   if (c.no) pool = pool.filter(s => !(s.no > 50));
   // 節目XQ程式的input門檻(MaxPE 150、MinUpside 0、MaxDebt 100、PB 0~20)；沒數值的不擋
@@ -145,14 +148,14 @@ function render(){
       ${op ? `<div class="dt">現價 <b>${nf(s.px)}</b>（${md(D.date)}）｜${s.ind || ''}${s.vol != null ? `｜近5日均量 ${nf(s.vol, 0)} 張` : ''}<br>
         A 合理本益比 <b>${s.pem == null ? '資料不足' : nf(s.pem) + ' 倍'}</b>（近${s.pen}個月本益比中位數）${s.fair ? `→ 合理價 <b>${nf(s.fair)}</b>（EPS ${nf(s.eps)} × ${nf(s.pem)}），潛在漲幅 <b>${pc(s.ua)}</b>` : ''}<br>
         B 前波高點 <b>${nf(s.hi)}</b>（${md(s.hid)}，近${D.hi_days}個交易日最高收盤${s.hadj ? '，<b>已還原分割／減資／除權</b>' : ''}），潛在漲幅 <b>${pc(s.ub)}</b><br>
-        毛利率 ${s.gm == null ? '—' : nf(s.gm, 1) + '%'}｜業外佔比 ${s.no == null ? '—' : `<b style="color:${s.no > 50 ? 'var(--warn)' : 'inherit'}">${nf(s.no, 1)}%</b>`}（${D.quarter || ''}今年累計）｜營收 ${s.rm || ''}</div>` : ''}</div>`;
+        毛利率 ${s.gm == null ? '—' : nf(s.gm, 1) + '%'}｜業外佔比 ${s.no == null ? '—' : `<b style="color:${s.no > 50 ? 'var(--warn)' : 'inherit'}">${nf(s.no, 1)}%</b>`}（${D.quarter || ''}今年累計）｜營收 ${s.rm || ''}（單月 月增 ${pc(s.mm)}、年增 ${pc(s.my)}）</div>` : ''}</div>`;
   }).join('') : '<div class="empty">沒有符合條件的股票，放寬上面的篩選試試。</div>';
   document.querySelectorAll('.card').forEach(el => el.onclick = () => { open = open === el.dataset.c ? null : el.dataset.c; render(); });
 }
 function save(k, v){ S[scope] = Object.assign({}, S[scope] || {}, {[k]: v}); st('fin_set', JSON.stringify(S)); render(); }
 document.querySelectorAll('#scope button').forEach(b => b.onclick = () => { scope = b.dataset.v; st('fin_scope', scope); open = null; render(); });
 document.querySelectorAll('#up button').forEach(b => b.onclick = () => { UP = b.dataset.v; st('fin_up7', UP); render(); });
-['eps', 'rev', 'vol', 'no', 'xq'].forEach(k => $('f-' + k).onchange = e => save(k, e.target.checked ? 1 : 0));
+['eps', 'rev', 'mrev', 'vol', 'no', 'xq'].forEach(k => $('f-' + k).onchange = e => save(k, e.target.checked ? 1 : 0));
 document.querySelectorAll('#mode button').forEach(b => b.onclick = () => { MODE = b.dataset.v; st('fin_mode', MODE); render(); });
 $('dtop').onchange = e => save('dtop', Math.max(1, Math.round(+e.target.value) || 100));
 $('rsmin').onchange = e => save('rsmin', Math.min(100, Math.max(0, Math.round(+e.target.value) || 0)));
@@ -163,7 +166,7 @@ $('topn').onchange = e => save('topn', Math.max(1, Math.round(+e.target.value) |
 $('sub').innerHTML = `股價／本益比 <b>${D.date}</b>｜累計營收 ${D.rev_month || '—'}｜季報 ${D.fund_q || D.quarter || '—'}｜更新 ${D.updated}`;
 $('note').innerHTML = `• <b>EPS（近四季）</b>＝收盤價 ÷ 官方本益比（證交所／櫃買中心公布的本益比就是用近四季EPS合計算的）。虧損股官方不給本益比，這裡顯示「虧損」。<br>
 • <b>本益比</b>＝股價 ÷ 近四季EPS，越低代表用現在的價格買越便宜（幾年賺回本）。景氣循環股賺最多時本益比反而最低，要小心。<br>
-• <b>累計營收年增率</b>＝今年1月到最新月份的營收，跟去年同期比，每月10號前後公布。<br>
+• <b>累計營收年增率</b>＝今年1月到最新月份的營收，跟去年同期比，每月10號前後公布。<b>單月營收</b>月增率＝最新一個月比上個月、年增率＝比去年同月。<br>
 • <b>潛在漲幅A</b>＝近四季EPS × 合理本益比 ÷ 現價 − 1。合理本益比＝這檔股票近${D.pe_months}個月（${D.pe_from ? md(D.pe_from).replace('/', '月') : ''}起每月最後一個交易日）本益比的中位數，也就是「市場平常願意給它幾倍」；不到12個月資料的不算。<br>
 • <b>潛在漲幅B</b>＝前波高點 ÷ 現價 − 1，前波高點＝近${D.hi_days}個交易日（約一年）最高收盤價。碰到股票分割、減資或大幅除權（隔天股價變動超過11%，台股一天最多漲跌10%），之前的價格會按比例還原再比。大跌後跌最深的會排前面，要搭配其他3項看。<br>
 • <b>ROE（單季）</b>＝最新一季歸屬母公司稅後淨利 ÷（上一季底＋這一季底歸屬母公司股東權益）÷ 2，跟節目XQ「股東權益報酬率」同算法（不是年化，單季數字）。<br>
