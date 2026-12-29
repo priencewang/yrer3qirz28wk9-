@@ -38,6 +38,12 @@ input[type=number]{width:64px;font-family:inherit;font-size:13px;padding:3px 6px
 .it{background:var(--surface);border-radius:10px;padding:5px 8px}
 .it .k{font-size:10.5px;color:var(--ink3)}.it .v{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}.it .r{font-size:10.5px;color:var(--ink2)}
 .it.top .r{color:var(--buy);font-weight:700}
+.it.hi{background:color-mix(in srgb,var(--buy) 13%,var(--surface));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--buy) 55%,transparent)}
+.it.hi .v,.it.hi .r{color:var(--buy)}.it.hi .r{font-weight:700}
+.it.top{background:color-mix(in srgb,var(--buy) 24%,var(--surface));box-shadow:inset 0 0 0 1.5px var(--buy)}
+.it.zero .v{opacity:.5}
+.up{color:var(--buy)}.dn{color:var(--sell)}.up.big{font-weight:800}
+.tot b.red{color:var(--buy)}
 .dt{margin-top:8px;font-size:12.5px;color:var(--ink2);line-height:1.7;border-top:1px dashed var(--line);padding-top:6px}
 .dt b{color:var(--ink)}
 .note{font-size:11.5px;color:var(--ink2);line-height:1.7;margin-top:14px}
@@ -100,6 +106,8 @@ input[type=number]{width:64px;font-family:inherit;font-size:13px;padding:3px 6px
     <div class="f">RS排名分數 ＝（M − 名次 ＋ 1）÷ M × 100</div>
     M＝七項總分前100名的檔數，在這些股票裡依RS加權分數排名（第1名100分、第100名1分）。<br>
     <b>雙重篩選</b>：七項總分前100名 → 留RS排名分數≥85 ＝ 基本面好、又比大盤強。
+    <h4>顏色</h4>
+    指標格子：前5名深紅框、得分≥N的80%（預設前20名）淺紅框、0分（排不進前N名或沒資料）數字變淡。RS數字：正的紅、負的綠，≥＋20加粗。右上分數：RS排名≥95或七項總分≥滿分的60%顯示紅色。
   </div>
   <button class="qbtn" id="qbtn" type="button" aria-label="名詞解釋">?</button>
 </div>
@@ -178,13 +186,13 @@ function render(){
     dualTxt = `雙重篩選：七項總分前 <b>${M}</b> 名裡，RS排名分數 ≥ ${c.rsmin} 的有 <b>${list.length}</b> 檔（依${sx ? sx.n : 'RS排名分數由高到低'}）。`;
   }
   $('cnt').innerHTML = (dualTxt || `篩完候選 <b>${pool.length}</b> 檔，列出前 <b>${list.length}</b> 名（依${sx ? sx.n + (sx.asc ? '由低到高' : '由高到低') : '七項總分由高到低'}）。`) + `7項各自排名，第1名得 ${CAP} 分、第 ${CAP} 名得1分，之後或沒數值0分；滿分 ${CAP * 7}。`;
-  const it = (x, v, r, n) => `<div class="it${r <= 5 ? ' top' : ''}${x.k === SORT ? ' on' : ''}"><div class="k">${x.n}${x.k === 'up' ? (UP === 'a' ? 'A' : 'B') : ''}</div><div class="v">${v}</div><div class="r">${r > n ? '沒有資料（0分）' : '第 ' + r + ' 名（' + sc(r) + '分）'}</div></div>`;
+  const it = (x, v, r, n) => `<div class="it${r <= 5 ? ' top hi' : sc(r) >= CAP * .8 ? ' hi' : sc(r) === 0 ? ' zero' : ''}${x.k === SORT ? ' on' : ''}"><div class="k">${x.n}${x.k === 'up' ? (UP === 'a' ? 'A' : 'B') : ''}</div><div class="v">${v}</div><div class="r">${r > n ? '沒有資料（0分）' : '第 ' + r + ' 名（' + sc(r) + '分）'}</div></div>`;
   $('list').innerHTML = list.length ? list.map((s, i) => {
     const n = pool.length, op = open === s.c;
     const tags = (s.mine ? `<span class="tag">${s.mine === '持股' ? '持股' : s.mine === '長線標的' ? '長線' : '鎖股'}</span>` : '') + (s.no > 50 ? '<span class="tag w">業外高</span>' : '');
-    const rr = RSS.get(s.c), w = rsw(s), rsv = v => v == null ? '—' : (v > 0 ? '+' : '') + nf(v);
+    const rr = RSS.get(s.c), w = rsw(s), rsv = v => v == null ? '—' : `<span class="${v > 0 ? 'up' : v < 0 ? 'dn' : ''}${v >= 20 ? ' big' : ''}">${(v > 0 ? '+' : '') + nf(v)}</span>`;
     const rsLine = s.rs ? `<div class="rsl">RS加權 <b>${rsv(w)}</b>｜RS5 ${rsv(s.rs[0])}｜RS10 ${rsv(s.rs[1])}｜RS20 ${rsv(s.rs[2])}｜RS60 ${rsv(s.rs[3])}</div>` : '';
-    return `<div class="card" data-c="${s.c}"><div class="hd"><span class="rk">${i + 1}</span><span class="nm">${s.n}<small>${s.c}</small>${tags}</span><span class="tot">${rr ? 'RS排名' : '總分'}<b>${rr ? rr.sc : tot(s)}</b>${rr ? `<i>七項 ${tot(s)}</i>` : ''}</span></div>
+    return `<div class="card" data-c="${s.c}"><div class="hd"><span class="rk">${i + 1}</span><span class="nm">${s.n}<small>${s.c}</small>${tags}</span><span class="tot">${rr ? 'RS排名' : '總分'}<b class="${rr ? (rr.sc >= 95 ? 'red' : '') : (tot(s) >= CAP * 7 * .6 ? 'red' : '')}">${rr ? rr.sc : tot(s)}</b>${rr ? `<i>七項 ${tot(s)}</i>` : ''}</span></div>
       ${rsLine}<div class="its">${IT.map(x => it(x, x.f(s), R[x.k].get(s.c), n)).join('')}</div>
       ${op ? `<div class="dt">現價 <b>${nf(s.px)}</b>（${md(D.date)}）｜${s.ind || ''}${s.vol != null ? `｜近5日均量 ${nf(s.vol, 0)} 張` : ''}<br>
         A 合理本益比 <b>${s.pem == null ? '資料不足' : nf(s.pem) + ' 倍'}</b>（近${s.pen}個月本益比中位數）${s.fair ? `→ 合理價 <b>${nf(s.fair)}</b>（EPS ${nf(s.eps)} × ${nf(s.pem)}），潛在漲幅 <b>${pc(s.ua)}</b>` : ''}<br>
