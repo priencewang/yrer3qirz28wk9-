@@ -190,7 +190,7 @@ function renderLu(){
   $('cnt').innerHTML = `七項排名前 <b>${L.pool}</b> 名（財務資料 ${md(L.fin_date)}）用 <b>${md(L.date)}</b> 收盤算八招，≥${L.pass}分 <b>${L.n_pass}</b> 檔，全部列出；前 ${L.pick} 名記進績效追蹤（右上角「漲停八招績效」）。大戶逐筆查到 ${L.big_n}/${L.pool} 檔。`;
   const cls = v => v > 0 ? 'up' : v < 0 ? 'dn' : '';
   if (!L.stocks.length) { $('list').innerHTML = `<div class="empty">${md(L.date)} 沒有八招總分≥${L.pass}分的股票。</div>`; return; }
-  const it = (k, x, s) => { const sc = x[0], mx = LU_MAX[k]; return `<div class="it${sc === mx ? ' top' : sc > 0 ? ' hi' : ' zero'}"><div class="k"><b>${k}</b>${LU_NM[k]}</div><div class="v">${luVal(k, x, s, L)}</div><div class="r">${sc} / ${mx} 分</div></div>`; };
+  const it = (k, x, s) => { const sc = x[0], mx = LU_MAX[k]; return `<div class="it${sc === mx ? ' top' : sc > 0 ? '' : ' zero'}"><div class="k"><b>${k}</b>${LU_NM[k]}</div><div class="v">${luVal(k, x, s, L)}</div><div class="r">${sc} / ${mx} 分</div></div>`; };
   $('list').innerHTML = L.stocks.map((s, i) => {
     const tags = (s.mine ? `<span class="tag">${s.mine === '持股' ? '持股' : s.mine === '長線標的' ? '長線' : '鎖股'}</span>` : '') + (i < L.pick ? '<span class="lu-pick">追蹤</span>' : '');
     return `<div class="card" style="cursor:default"><div class="hd"><span class="rk">${i + 1}</span><span class="nm">${s.n}<small>${s.c}</small>${tags}</span><span class="tot">八招總分<b class="${s.tot >= L.pass ? 'red' : ''}">${s.tot}</b><i>七項 ${s.t7}</i></span></div>
