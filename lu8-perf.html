@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>漲停八招績效</title>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;overflow-x:hidden}
+:root{--surface:#f6f5f2;--card:#fff;--line:#e4e3df;--ink:#0b0b0b;--ink2:#52514e;--ink3:#8a8984;--buy:#e34948;--sell:#16a571;--track:#efeeea;--accent:#2a78d6;--warn:#c77700;--hl:#fff4dc}
+@media (prefers-color-scheme:dark){:root{--surface:#161615;--card:#21211f;--line:#363633;--ink:#f0efec;--ink2:#c3c2b7;--ink3:#8f8e88;--buy:#ef5b5a;--sell:#22b77f;--track:#2c2c29;--accent:#5598e7;--warn:#f0a030;--hl:#3a3220}}
+body{background:var(--surface);color:var(--ink);font-family:"Microsoft JhengHei","PingFang TC",sans-serif;font-size:14px}
+.wrap{max-width:860px;margin:0 auto;padding:16px}
+a.back{font-size:12.5px;color:var(--accent);text-decoration:none}
+a.pbtn{font-size:12px;color:var(--accent);text-decoration:none;border:1px solid var(--accent);border-radius:999px;padding:3px 10px;white-space:nowrap}
+h1{font-size:21px;margin:6px 0 2px}
+.sub{color:var(--ink2);font-size:12.5px;line-height:1.6;margin-bottom:10px}
+.ctl{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:12px}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:5px 0}
+.row>.lb{font-size:12.5px;color:var(--ink2);min-width:64px}
+.toggle{display:inline-flex;background:var(--track);border-radius:999px;padding:3px}
+.toggle button{border:0;background:transparent;color:var(--ink2);font-family:inherit;font-size:12.5px;padding:5px 12px;border-radius:999px;cursor:pointer}
+.toggle button.on{background:var(--card);color:var(--ink);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.ck{font-size:12.5px;color:var(--ink);display:inline-flex;align-items:center;gap:4px;margin-right:6px}
+input[type=number]{width:64px;font-family:inherit;font-size:13px;padding:3px 6px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.cnt{font-size:12.5px;color:var(--ink2);margin:4px 2px 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px;cursor:pointer}
+.hd{display:flex;align-items:center;gap:8px}
+.rk{min-width:26px;height:26px;border-radius:50%;background:var(--track);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px}
+.nm{font-weight:700;font-size:15px}.nm small{color:var(--ink3);font-weight:400;margin-left:4px;font-size:12px}
+.tot{margin-left:auto;text-align:right;font-size:11px;color:var(--ink3)}.tot b{display:block;font-size:18px;color:var(--ink)}
+.tag{font-size:10.5px;border:1px solid var(--accent);color:var(--accent);border-radius:6px;padding:0 4px;margin-left:4px}
+.tag.w{border-color:var(--warn);color:var(--warn)}
+.its{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
+.sortsel{font-family:inherit;font-size:13px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
+.it.on{outline:2px solid var(--accent)}
+.rsl{font-size:12px;color:var(--ink2);margin-top:6px;line-height:1.6}.rsl b{color:var(--ink)}
+.rsb{background:var(--buy);color:#fff;border-radius:6px;padding:1px 6px;margin-right:6px;font-size:11.5px}.rsb b{color:#fff}
+.tot i{display:block;font-style:normal;font-size:10.5px}
+@media (max-width:520px){.its{grid-template-columns:repeat(2,1fr)}}
+.it{background:var(--surface);border-radius:10px;padding:5px 8px}
+.it .k{font-size:10.5px;color:var(--ink3)}.it .v{font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}.it .r{font-size:10.5px;color:var(--ink2)}
+.it.top .r{color:var(--buy);font-weight:700}
+.it.hi{background:color-mix(in srgb,var(--buy) 13%,var(--surface));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--buy) 55%,transparent)}
+.it.hi .v,.it.hi .r{color:var(--buy)}.it.hi .r{font-weight:700}
+.it.top{background:color-mix(in srgb,var(--buy) 24%,var(--surface));box-shadow:inset 0 0 0 1.5px var(--buy)}
+.it.zero .v{opacity:.5}
+.up{color:var(--buy)}.dn{color:var(--sell)}.up.big{font-weight:800}
+.tot b.red{color:var(--buy)}
+.dt{margin-top:8px;font-size:12.5px;color:var(--ink2);line-height:1.7;border-top:1px dashed var(--line);padding-top:6px}
+.dt b{color:var(--ink)}
+.note{font-size:11.5px;color:var(--ink2);line-height:1.7;margin-top:14px}
+.empty{color:var(--ink3);padding:20px;text-align:center}
+.ctl{position:relative;padding-bottom:30px}
+.qbtn{position:absolute;right:10px;bottom:8px;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--accent);background:var(--card);color:var(--accent);font-weight:800;font-size:13px;cursor:pointer;font-family:inherit;line-height:1}
+.qbtn.on{background:var(--accent);color:#fff}
+.help{display:none;margin-top:8px;border-top:1px dashed var(--line);padding-top:8px;font-size:12.5px;line-height:1.75;color:var(--ink2)}
+.help.on{display:block}.help b{color:var(--ink)}.help h4{margin:8px 0 2px;font-size:13px;color:var(--ink)}
+.lu-pass{font-size:10.5px;background:var(--buy);color:#fff;border-radius:6px;padding:0 5px;margin-left:4px}
+.lu-pick{font-size:10.5px;border:1px solid var(--warn);color:var(--warn);border-radius:6px;padding:0 4px;margin-left:4px}
+.its.lu .it .k b{color:var(--buy);margin-right:3px}
+.perf{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:14px 0 8px}
+.perf h3{margin:0 0 6px;font-size:15px}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+@media (max-width:520px){.kp{grid-template-columns:repeat(2,1fr)}}
+.kp div{background:var(--surface);border-radius:10px;padding:5px 8px;font-size:10.5px;color:var(--ink3)}.kp b{display:block;font-size:15px;color:var(--ink);font-variant-numeric:tabular-nums}
+.pr{display:flex;gap:8px;align-items:baseline;border-top:1px dashed var(--line);padding:6px 0;font-size:12.5px}
+.pr .d{color:var(--ink3);min-width:38px}.pr .s{color:var(--ink2);flex:1}.pr .m{font-weight:700;font-variant-numeric:tabular-nums}
+.help .f{background:var(--surface);border-radius:8px;padding:4px 8px;margin:3px 0;font-variant-numeric:tabular-nums}
+</style>
+</head><body><div class="wrap">
+<a class="back" href="fin-screen.html">‹ 回到財務選股</a>
+<h1>漲停八招 績效追蹤</h1>
+<div class="sub" id="sub"></div>
+<div id="list"></div>
+<div class="note">• 規則：每天八招總分≥70分裡的前5名，隔一個交易日開盤價買進（開盤一字漲停買不到，不算），每筆固定10萬。<br>
+• 收盤漲到買價+30%（停利）或跌到−10%（停損），下一個交易日開盤價賣出（同節目XQ回測「出場價格：下期開盤價」，盤中碰到不算）；沒有持有天數上限。<br>
+• 還沒賣的用最新收盤價估（扣賣出費用）＝未實現。費用：買賣手續費各0.1425%、證交稅0.3%。每天17:00後更新。</div>
+</div>
+<script type="application/json" id="lu-data">{"perf": {"summary": {"n": 5, "out": 0, "live": 0, "win": 0, "real": 0, "unreal": 0, "wait": 5, "miss": 0, "tp": 0, "sl": 0, "tot": 0, "ret": null}, "rows": [{"date": "2026-12-30", "c": "6214", "n": "精誠", "tot": 87, "st": "wait"}, {"date": "2026-12-30", "c": "3147", "n": "大綜", "tot": 82, "st": "wait"}, {"date": "2026-12-30", "c": "4979", "n": "華星光", "tot": 82, "st": "wait"}, {"date": "2026-12-30", "c": "6579", "n": "研揚", "tot": 78, "st": "wait"}, {"date": "2026-12-30", "c": "4541", "n": "晟田", "tot": 78, "st": "wait"}], "last": "2026-12-30"}, "updated": "2026-12-31 02:10", "pick": 5, "pass": 70}</script>
+<script>
+const L = JSON.parse(document.getElementById('lu-data').textContent);
+const $ = id => document.getElementById(id);
+const nf = (v, d) => v == null ? '—' : (+v).toLocaleString('zh-TW', {maximumFractionDigits: d == null ? 2 : d});
+const pc = v => v == null ? '—' : (v > 0 ? '+' : '') + nf(v, 1) + '%';
+const md = s => s ? +s.slice(5, 7) + '/' + +s.slice(8, 10) : '—';
+const money = v => v == null ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '') + '$' + Math.abs(Math.round(v)).toLocaleString('zh-TW');
+const cls = v => v > 0 ? 'up' : v < 0 ? 'dn' : '';
+function stTxt(r){
+  if (r.st === 'wait') return '等下個交易日開盤買';
+  if (r.st === 'nodata') return '查不到開盤價';
+  if (r.st === 'miss') return `${md(r.buy_date)} 開盤一字漲停，沒買到`;
+  const b = `${md(r.buy_date)} 開盤買 ${nf(r.buy)}`;
+  if (r.st === 'hold') return `${b}，持有中（現價 ${nf(r.now)}，${pc(r.pct)}）`;
+  if (r.st === 'exit_next') return `${b}，${md(r.hit)} 收盤 ${nf(r.hit_px)} 碰到${r.why}，下個交易日開盤賣`;
+  return `${b} → ${md(r.hit)} 收盤碰到${r.why} → ${md(r.sell_date)} 開盤賣 ${nf(r.sell)}（${pc(r.pct)}）`;
+}
+const P = L.perf, S = P.summary;
+const first = P.rows.map(r => r.date).sort()[0];
+$('sub').innerHTML = `${first ? md(first) + ' 起' : ''}，價格更新到 ${md(P.last)} 收盤｜更新 ${L.updated}`;
+$('list').innerHTML = `<div class="perf">
+  <div class="kp"><div>總損益<b class="${cls(S.tot)}">${money(S.tot)}</b></div><div>總報酬<b class="${cls(S.ret)}">${S.ret == null ? '—' : pc(S.ret)}</b></div>
+  <div>已實現（${S.out}筆）<b class="${cls(S.real)}">${money(S.real)}</b></div><div>未實現（${S.live}筆）<b class="${cls(S.unreal)}">${money(S.unreal)}</b></div>
+  <div>勝率<b>${S.out ? Math.round(S.win / S.out * 100) + '%' : '—'}</b></div><div>停利／停損<b>${S.tp}／${S.sl}</b></div>
+  <div>等開盤買<b>${S.wait}</b></div><div>沒買到<b>${S.miss}</b></div></div>
+  ${P.rows.map(r => `<div class="pr"><span class="d">${md(r.date)}</span><span class="s"><b style="color:var(--ink)">${r.n}</b> ${r.c}（${r.tot}分）<br>${stTxt(r)}</span><span class="m ${cls(r.pnl)}">${r.pnl == null ? '' : money(r.pnl)}</span></div>`).join('') || '<div class="empty">還沒有紀錄</div>'}</div>`;
+</script></body></html>
