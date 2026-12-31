@@ -33,6 +33,10 @@ input[type=number]{width:64px;font-family:inherit;font-size:13px;padding:3px 6px
 .sortsel{font-family:inherit;font-size:13px;padding:4px 8px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink)}
 .it.on{outline:2px solid var(--accent)}
 .rsl{font-size:12px;color:var(--ink2);margin-top:6px;line-height:1.6}.rsl b{color:var(--ink)}
+.rsl.lu{display:flex;align-items:center;gap:8px}
+.wbtn{margin-left:auto;flex:none;border:1px solid var(--line);background:transparent;color:var(--ink2);border-radius:999px;padding:4px 10px;font-size:12px;font-family:inherit;cursor:pointer}
+.wbtn.on{background:var(--buy);border-color:var(--buy);color:#fff;font-weight:700}
+.wnote{font-size:12px;color:var(--ink3);margin:6px 0 0;line-height:1.6}.wnote a{color:var(--accent)}
 .rsb{background:var(--buy);color:#fff;border-radius:6px;padding:1px 6px;margin-right:6px;font-size:11.5px}.rsb b{color:#fff}
 .tot i{display:block;font-style:normal;font-size:10.5px}
 @media (max-width:520px){.its{grid-template-columns:repeat(2,1fr)}}
@@ -194,10 +198,34 @@ function renderLu(){
   $('list').innerHTML = L.stocks.map((s, i) => {
     const tags = (s.mine ? `<span class="tag">${s.mine === '持股' ? '持股' : s.mine === '長線標的' ? '長線' : '鎖股'}</span>` : '') + (i < L.pick ? '<span class="lu-pick">追蹤</span>' : '');
     return `<div class="card" style="cursor:default"><div class="hd"><span class="rk">${i + 1}</span><span class="nm">${s.n}<small>${s.c}</small>${tags}</span><span class="tot">八招總分<b class="${s.tot >= L.pass ? 'red' : ''}">${s.tot}</b><i>七項 ${s.t7}</i></span></div>
-      <div class="rsl">收盤 <b>${nf(s.px)}</b>（${md(L.date)} ${s.chg == null ? '' : `<span class="${cls(s.chg)}">${pc(s.chg)}</span>`}）</div>
+      <div class="rsl lu"><span>收盤 <b>${nf(s.px)}</b>（${md(L.date)} ${s.chg == null ? '' : `<span class="${cls(s.chg)}">${pc(s.chg)}</span>`}）</span>${wBtn(s.c, s.n)}</div>
       <div class="its lu">${Object.keys(LU_MAX).map(k => it(k, s.it[k], s)).join('')}</div></div>`;
-  }).join('');
+  }).join('') + wNote();
+  $('list').querySelectorAll('.wbtn').forEach(b => b.onclick = e => { e.stopPropagation(); wToggle(b.dataset.w, b.dataset.n); });
 }
+// ---- 2026/12/31 RAY要求：漲停八招每檔也有「🔔 盤中追蹤」，跟持股籌碼頁AI前五名同一份中繼站清單(watch.html) ----
+const W_URL = 'https://q7x2-tw-quote.priencewang.workers.dev/watch';
+let WATCH = null, wErr = '', wBusy = false;
+async function wCall(q){
+  try { const r = await fetch(W_URL + (q || '') + (q ? '&' : '?') + '_=' + Date.now(), { cache: 'no-store' }); const j = await r.json();
+    if (j.error) wErr = j.error; else { WATCH = j.codes || {}; wErr = ''; } }
+  catch (e) { wErr = '連不上中繼站'; }
+}
+function wBtn(code, name){
+  const on = WATCH && WATCH[code];
+  return `<button class="wbtn${on ? ' on' : ''}" data-w="${code}" data-n="${(name || '').replace(/"/g, '')}">${on ? '🔔 追蹤中' : '🔔 盤中追蹤'}</button>`;
+}
+function wNote(){
+  if (wErr) return `<div class="wnote">⚠️ 盤中追蹤：${wErr}</div>`;
+  return `<div class="wnote">按「🔔 盤中追蹤」，漲跌到關卡、急殺急拉會推播到手機（一直追蹤到取消）。<a href="watch.html">看追蹤清單 ›</a></div>`;
+}
+async function wToggle(code, name){
+  if (wBusy) return; wBusy = true;
+  const on = WATCH && WATCH[code];
+  await wCall(on ? '?del=' + code : '?add=' + code + '&name=' + encodeURIComponent(name || ''));
+  wBusy = false; if (MODE === 'lu8') renderLu();
+}
+wCall('').then(() => { if (MODE === 'lu8') renderLu(); });
 function render(){
   document.querySelectorAll('#mode button').forEach(b => b.classList.toggle('on', b.dataset.v === MODE));
   document.querySelectorAll('.r7').forEach(el => el.style.display = MODE === 'lu8' ? 'none' : '');
